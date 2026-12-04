@@ -493,6 +493,7 @@ function validateMethodrailStructure(root: string, skillPaths: string[]): Valida
   if (typeof packageJson.version === "string") {
     issues.push(...validateZcodeHost(root, packageJson.version));
     issues.push(...validateClaudeHost(root, packageJson.version));
+    issues.push(...validateKimiHost(root, packageJson.version));
   }
 
   const lockPath = join(root, "package-lock.json");
@@ -850,6 +851,42 @@ function validateClaudeHost(root: string, packageVersion: string): ValidationIss
     }
   } catch (error) {
     issues.push(issue(marketPath, `Claude Code marketplace.json is not valid JSON: ${(error as Error).message}`));
+  }
+  return issues;
+}
+
+function validateKimiHost(root: string, packageVersion: string): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const pluginPath = join(root, ".kimi-plugin", "plugin.json");
+  if (!existsSync(pluginPath)) {
+    return [issue(pluginPath, "Missing Kimi Code plugin manifest")];
+  }
+  let plugin: Record<string, unknown>;
+  try {
+    const value: unknown = JSON.parse(readFileSync(pluginPath, "utf8"));
+    if (!isRecord(value)) return [issue(pluginPath, "Kimi Code plugin.json must contain a JSON object")];
+    plugin = value;
+  } catch (error) {
+    return [issue(pluginPath, `Kimi Code plugin.json is not valid JSON: ${(error as Error).message}`)];
+  }
+  if (plugin.name !== "methodrail") issues.push(issue(pluginPath, "Kimi Code plugin name must be methodrail"));
+  if (plugin.version !== packageVersion) {
+    issues.push(issue(pluginPath, "Kimi Code plugin and package versions must agree"));
+  }
+  if (plugin.skills !== "./skills/") {
+    issues.push(issue(pluginPath, "Kimi Code plugin must use the canonical skills tree"));
+  }
+  // systemPromptPath injects the projected family invariant; a Kimi session
+  // hook would duplicate the Claude/Z Code hook's job.
+  if (plugin.systemPromptPath !== "./adapters/kimi/AGENTS.md") {
+    issues.push(
+      issue(pluginPath, "Kimi Code plugin must inject the projected invariant through systemPromptPath"),
+    );
+  }
+  for (const key of ["hooks", "commands", "agents", "mcpServers", "sessionStart"]) {
+    if (plugin[key] !== undefined) {
+      issues.push(issue(pluginPath, `Kimi Code plugin must not declare ${key}`));
+    }
   }
   return issues;
 }

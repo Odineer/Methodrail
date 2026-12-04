@@ -1,6 +1,6 @@
 # Install Methodrail
 
-Methodrail is a Cursor plugin and a portable Agent Skills family. Consuming projects do not install an npm dependency, run a daemon, or use a Methodrail CLI. Claude Code and Z Code load the same skills through `.claude-plugin/plugin.json` and `.zcode-plugin/plugin.json`.
+Methodrail is a Cursor plugin and a portable Agent Skills family. Consuming projects do not install an npm dependency, run a daemon, or use a Methodrail CLI. Claude Code, Z Code, and Kimi Code load the same skills through `.claude-plugin/plugin.json`, `.zcode-plugin/plugin.json`, and `.kimi-plugin/plugin.json`.
 
 Three supported installs:
 
@@ -36,7 +36,7 @@ npm run doctor
 
 Doctor must report `status: identical` (the plugin copy matches this checkout). Run `link-plugin` again after changing skills, rules, or hooks. `stale` means the copy drifted or is still made of symlinks. `missing` means nothing is installed. `rejected` means the plugin directory itself is a symlink to a checkout outside the local plugins folder. `linked` means this checkout is the plugin directory.
 
-## 3. Claude Code, Codex, Z Code, and Kilo Code
+## 3. Claude Code, Codex, Z Code, Kilo Code, and Kimi Code
 
 Reusable skills stay compatible with Agent Skills-oriented hosts. Do not copy skill bodies.
 
@@ -44,6 +44,7 @@ Reusable skills stay compatible with Agent Skills-oriented hosts. Do not copy sk
 - Codex: [adapters/codex/README.md](../adapters/codex/README.md) — expose selected skills through `.agents/skills/` and the projected invariant in `adapters/codex/AGENTS.md`.
 - Z Code: [adapters/zcode/README.md](../adapters/zcode/README.md) — install the plugin from `marketplace.json`, or symlink skills into `~/.zcode/skills/` (plus `references/` and `templates/` beside that root, one skill root only) and use `adapters/zcode/AGENTS.md`.
 - Kilo Code: [adapters/kilo/README.md](../adapters/kilo/README.md) — symlink every skill into `~/.kilo/skills/` (plus `references/` and `templates/` beside it, one skill root only) and put `adapters/kilo/methodrail.md` in `~/.kilo/rules/`. Kilo has no plugin bundle or session hook.
+- Kimi Code: [adapters/kimi/README.md](../adapters/kimi/README.md) — `/plugins install https://github.com/Odineer/Methodrail`, then `/reload`. Plugin skills are qualified (`/skill:methodrail:methodrail-init`) and the plugin injects the projected invariant through `systemPromptPath`. Or symlink every skill into `~/.kimi-code/skills/` (plus `references/` and `templates/` beside it, one skill root only) and use `adapters/kimi/AGENTS.md`.
 
 Change `references/methodrail-family-invariant.md` and run `npm run project-hosts` rather than editing those copies by hand.
 

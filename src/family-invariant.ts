@@ -72,6 +72,22 @@ export function renderZcode(body: string): string {
   ].join("\n");
 }
 
+// Kimi Code reads `disable-model-invocation` and `when_to_use` from
+// frontmatter, so the explicit-invocation guard needs no projected skill list;
+// the projection adds only the plugin skill-namespace note.
+export function renderKimi(body: string): string {
+  return [
+    "# Methodrail",
+    "",
+    body,
+    "",
+    "Use installed Methodrail skills only when their descriptions match the task.",
+    "",
+    "Under the plugin install, Methodrail skills are qualified `methodrail:<name>`, and a skill named inside a Methodrail skill means that one; invoke one directly with `/skill:methodrail:<name>`. A bare skill name never resolves to a plugin skill. Kimi Code honors `disable-model-invocation` and `when_to_use`, so explicit skills stay explicit.",
+    "",
+  ].join("\n");
+}
+
 // Kilo Code reads only `name` and `description`, so the explicit-invocation
 // guard that other hosts take from frontmatter lives in the projected rule.
 export function renderKilo(body: string): string {
@@ -97,5 +113,6 @@ export function hostProjections(body: string): Record<string, string> {
     "adapters/codex/AGENTS.md": renderCodex(body),
     "adapters/zcode/AGENTS.md": renderZcode(body),
     "adapters/kilo/methodrail.md": renderKilo(body),
+    "adapters/kimi/AGENTS.md": renderKimi(body),
   };
 }

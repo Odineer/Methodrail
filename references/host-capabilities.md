@@ -4,7 +4,7 @@ Imported skills should degrade when a host lacks an optional facility. Do not pr
 
 ## Portable
 
-Methodology that needs only read/write, search, and command execution. Usable in Cursor, Claude Code, Codex, Z Code, Kilo Code, and other Agent Skills hosts.
+Methodology that needs only read/write, search, and command execution. Usable in Cursor, Claude Code, Codex, Z Code, Kilo Code, Kimi Code, and other Agent Skills hosts.
 
 ## Optional facilities
 
@@ -98,6 +98,20 @@ Kilo Code (the 7.x extension and the Kilo CLI it bundles) loads symlinked skill 
 | `disable-model-invocation` | Ignored, and so is `when_to_use`; Kilo reads only `name` and `description`. The projected rule lists every explicit skill and carries the guard. |
 | Skill names | Every skill is also `/<name>`. A name that collides with a Kilo command becomes `/<name>:skill`. |
 | Shared files | Reading `../../references/<file>` outside the project asks for `external_directory` permission. |
+| Session ledger | Cursor hook only (`hooks/cursor.json`). |
+
+## Kimi Code
+
+Kimi Code loads `skills/` from this plugin through `.kimi-plugin/plugin.json`; plugin skills are qualified `methodrail:<name>` and invoked `/skill:methodrail:<name>`. The manifest's `systemPromptPath` injects the projected family invariant, so there is no session hook on this host. A skills-only install symlinks into `~/.kimi-code/skills/` or project `.kimi-code/skills/`; Kimi Code also scans the shared `~/.agents/skills/` and `.agents/skills/` roots, so install from one root only. Its instruction files are workspace `AGENTS.md`, `.kimi-code/AGENTS.md`, `$KIMI_CODE_HOME/AGENTS.md`, and `~/.agents/AGENTS.md`. See [the Kimi Code adapter](../adapters/kimi/README.md).
+
+| Cursor | Kimi Code |
+| --- | --- |
+| Task tool, cloud agents | Built-in `coder` / `explore` / `plan` sub-agents or custom agents; built-in sub-agents cannot dispatch further sub-agents. Without them, do the slice in this context. |
+| AskQuestion | Ask in the conversation. |
+| Browser / CDP | Repository CLI, tests, or headless harness. Record the gap. |
+| Model ids and `~/.cursor/rules/pstack-models.mdc` | Ignore them. Agent files ignore a `model` field; the session model comes from `config.toml` or `/model`. Omit `model`. |
+| `disable-model-invocation` | Enforced (Kimi Code spells it `disableModelInvocation` and accepts the hyphenated form). `when_to_use` is also read, so both guards reach the model. |
+| Skill names | Plugin skills are qualified `methodrail:<name>` and run through `/skill:methodrail:<name>`; a bare name never resolves to a plugin skill. |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
 
 ## Cursor
