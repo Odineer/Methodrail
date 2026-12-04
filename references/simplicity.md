@@ -51,11 +51,20 @@ When the request explicitly requires complex behavior, deliver that behavior. Do
 
 ## Comments
 
-Default to clear names, straightforward control flow, and executable constraints (types, tests, assertions). Add comments or docstrings only to record non-obvious rationale or constraints, document a public contract, or meet a tooling or legal requirement.
+Default to clear names, straightforward control flow, and executable constraints (types, tests, assertions). Agents copy what the code around them does, so a comment that justifies a workaround teaches the workaround.
+
+The **keep-list** is the only prose that stays in code:
+
+- license or legal headers, and tool or compiler directives;
+- docstrings that define a public contract;
+- behavior forced by a dependency, platform, vendor, or protocol the project cannot change;
+- a link to an issue, RFC, or decision record that explains a constraint the code cannot express.
+
+Everything else has a better home. Make a surprise in the project's own code obvious by renaming, extracting, or typing it. Turn a constraint that protects behavior into a type, test, lint rule, or verification journey. Move a design rationale that passes the [decision-record](protocols/decision-record.md) test into a decision record and keep a one-line link. Fix the shortcut an excuse defends, or report it as open work; do not reword the excuse.
 
 Do not add comments that restate visible code, narrate ordinary operations, add decorative section labels, or explain confusing naming that should instead be improved. Do not add branded source markers or speculative TODOs.
 
-When editing code, revisit the comments and docstrings that describe the affected behavior, including relevant prose outside the diff. Delete redundant prose and stale notes that have lost their purpose. Update prose that still carries a contract, constraint, or non-obvious reason. Preserve license notices and tool/compiler directives.
+When editing code, revisit the comments and docstrings that describe the affected behavior, including relevant prose outside the diff. Delete redundant prose and stale notes that have lost their purpose. Update prose that still carries a keep-list contract or constraint. Preserve license notices and tool/compiler directives. `clear-comments` applies this rule to a whole selected scope.
 
 Before removing a docstring, check whether API documentation, doctests, generated help, or runtime introspection rely on it. Keep cleanup scoped to the affected behavior or the selected audit findings. Use comment counts to locate candidates and verify removals by checking what readers and tools rely on.
 

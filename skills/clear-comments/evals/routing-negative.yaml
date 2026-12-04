@@ -1,0 +1,9 @@
+id: skill.clear-comments.routing-negative
+kind: routing
+skill: clear-comments
+description: "A small fix that touches one stale comment applies the comment rule inside develop, not the scope-wide skill."
+input:
+  prompt: "Fix the off-by-one in nextIndex. The comment above it still describes the old boundary."
+expected:
+  skills:
+    forbidden: [clear-comments]

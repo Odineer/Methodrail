@@ -70,6 +70,7 @@ const REQUIRED_SKILLS = new Set([
   "handoff",
   "refresh-model-routing",
   "maintain-project",
+  "clear-comments",
 ]);
 export const WORKFLOW_SKILLS = [
   "methodrail-init",
@@ -143,6 +144,7 @@ const REQUIRED_BEHAVIORAL_SKILLS = [
   "methodrail-init",
   "refresh-model-routing",
   "maintain-project",
+  "clear-comments",
 ];
 const REQUIRED_EVAL_KINDS = [
   "routing",

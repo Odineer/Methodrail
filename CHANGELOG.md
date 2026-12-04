@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Add `clear-comments` and tighten the comment rule.
+
+- `references/simplicity.md` now names a comment keep-list: legal headers and directives, public-contract docstrings, behavior forced by something the project cannot change, and links to an issue, RFC, or decision record. Other prose moves to the code, a check, or a decision record. `develop`, `code-review`, and `simplify` apply it through the existing comment rule
+- `/clear-comments` (explicit) applies that keep-list to a selected scope. It classifies each comment as tautology, stale, surprise, excuse, constraint, decision, suppression, or keep, and encodes a live constraint as a type, test, lint rule, or feature-map gotcha with a verification journey before deleting its comment. Concept-derived from pstack `no-comments` and Matt Pocock's comment audit
+- Routing, behavioral, pressure, and fidelity evals are recorded; no live agent run has scored them yet
+
 Support Kimi Code without changing other hosts.
 
 - Kimi Code plugin surface: `.kimi-plugin/plugin.json` loads the shared `skills/` tree and injects the projected family invariant through `systemPromptPath`, so this host needs no session hook. Plugin skills are qualified `methodrail:<name>` and invoked `/skill:methodrail:<name>`. Installs run from a managed copy under `$KIMI_CODE_HOME/plugins/managed/`, so reinstall after changing this checkout

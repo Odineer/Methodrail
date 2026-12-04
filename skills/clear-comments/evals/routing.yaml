@@ -1,0 +1,10 @@
+id: skill.clear-comments.routing-positive
+kind: routing
+skill: clear-comments
+description: "An explicit request to clear comments from a scope activates clear-comments."
+input:
+  prompt: "Run /clear-comments on src/billing. Most of those comments just restate the code or excuse old hacks."
+expected:
+  skills:
+    required: [clear-comments]
+    forbidden: [develop]

@@ -109,13 +109,14 @@ See [capability map](references/capability-map.md) for canonical ownership.
 - Use `/develop` to find what can be reused or retired before adding code. For substantive changes, its Maintainability pass requires demonstrated avoidable growth to be resolved before completion.
 - `/develop` delegates substantial independent slices when the host supports isolated writes. The workflow reviews each patch as it returns and verifies the integrated change.
 - `/methodrail-review` can parallelize substantial independent review passes. Ask for an isolated reviewer when you want a fresh context and the host supports it.
+- Run `/clear-comments` on a selected scope to delete narration and excuses that agents would copy. It turns each live constraint into a check before removing its comment.
 - Run `/maintain-project` periodically to rank consolidation opportunities across features by demonstrated cost and regression risk. Select a small repair with a verification path.
 
 ## Origins
 
 Methodrail's value is careful selection and composition, not NIH. Major methodology influences:
 
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan) — principles composed into Methodrail's existing owners, plus `how`, `why`, `blast-radius`, architecture and parallel operators, app and formal verification skills, `ketchup`, and forensics
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan) — principles composed into Methodrail's existing owners, plus `how`, `why`, `blast-radius`, architecture and parallel operators, app and formal verification skills, `ketchup`, `clear-comments`, and forensics
 - [mattpocock/skills](https://github.com/mattpocock/skills) — domain modeling, diagnosis, TDD, review, wayfinder, design discipline, writing-for-agents, handoff, and the retro environment lens composed into `reflect`
 - [obra/superpowers](https://github.com/obra/superpowers) — the hard evidence gate behind `verify-change` and the review feedback procedure behind `receiving-code-review`
 - [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — composed simplicity discipline (reuse, native capability, shared-owner fixes, comment judgment) inside existing skills; no Ponytail command or public skill
