@@ -10,6 +10,7 @@ export const EXPLICIT_SKILLS = new Set([
   "develop",
   "debug",
   "simplify",
+  "clear-comments",
   "methodrail-review",
   "prototype",
   "grill-with-docs",

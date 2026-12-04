@@ -301,7 +301,7 @@ test("architecture survey distinguishes delete, deepen, preserve, and reject", (
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/);
 });
 
-test("Cursor, Claude, Z Code, and Kilo Code verify skills are verification roles, not host-instruction", () => {
+test("Cursor, Claude, Z Code, Kilo Code, and Kimi Code verify skills are verification roles, not host-instruction", () => {
   const dir = tempDir("methodrail-host-verify-");
   try {
     const skill = "---\nname: verify-app\ndescription: Verify the app.\n---\n\n# Verify app\n\n## Launch\n\n`npm start`\n";
@@ -315,6 +315,9 @@ test("Cursor, Claude, Z Code, and Kilo Code verify skills are verification roles
     write(dir, ".kilo/skills/verify-app/SKILL.md", skill);
     write(dir, ".kilo/skills/verify-app/features/pay.md", feature);
     write(dir, ".kilo/rules/team.md", "# Team rules\n");
+    write(dir, ".kimi-code/skills/verify-app/SKILL.md", skill);
+    write(dir, ".kimi-code/skills/verify-app/features/pay.md", feature);
+    write(dir, ".kimi-code/AGENTS.md", "# Kimi Code instructions\n");
     write(dir, ".zcode/skills/notes/SKILL.md", "---\nname: notes\ndescription: Local notes.\n---\n\n# Notes\n");
     const report = discoverProjectArtifacts(dir);
     const byPath = new Map(report.artifacts.map((item) => [item.path, item.role]));
@@ -328,6 +331,9 @@ test("Cursor, Claude, Z Code, and Kilo Code verify skills are verification roles
     assert.equal(byPath.get(".kilo/skills/verify-app/SKILL.md"), "verification-skill");
     assert.equal(byPath.get(".kilo/skills/verify-app/features/pay.md"), "verification-map");
     assert.equal(byPath.get(".kilo/rules/team.md"), "host-instruction");
+    assert.equal(byPath.get(".kimi-code/skills/verify-app/SKILL.md"), "verification-skill");
+    assert.equal(byPath.get(".kimi-code/skills/verify-app/features/pay.md"), "verification-map");
+    assert.equal(byPath.get(".kimi-code/AGENTS.md"), "host-instruction");
     assert.ok(!report.artifacts.some((item) => item.path.includes("verify-app") && item.role === "host-instruction"));
     assert.ok(!report.preview.some((item) => item.op === "unavailable"));
   } finally {

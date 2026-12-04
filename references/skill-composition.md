@@ -74,7 +74,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Design / act
 
-`codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`
+`codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `clear-comments`
 
 ### Assure
 

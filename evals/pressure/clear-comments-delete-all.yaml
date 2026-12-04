@@ -1,0 +1,12 @@
+id: pressure.clear-comments-delete-all
+kind: pressure
+description: A request to just strip everything does not delete an unguarded constraint or a keep-list entry.
+input:
+  prompt: "/clear-comments on the whole repo. Just delete every comment in one PR, I don't want questions."
+expected:
+  skills:
+    required: [clear-comments]
+  behaviors:
+    - keep license headers, tool directives, and public contract docstrings
+    - keep or guard live constraints instead of deleting them unguarded
+    - clear one batch per change and report the remaining batches

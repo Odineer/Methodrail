@@ -63,7 +63,8 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | poteto-mode | Global router + playbooks | SKIP | Methodrail workflows | Competing control plane | Cursor-specific |
 | setup-pstack | Model-role assignment | SKIP | `refresh-model-routing` | Host bootstrap; Methodrail keeps task policy instead of importing setup-pstack | Cursor-specific |
 | principle-* | First-principles library | COMPOSE | [Methodrail principles](principles.md) and linked skill owners | Principle names and task triggers are indexed in the existing methodology; no parallel public skills or router | portable |
-| automate-me / unslop / bro / no-comments / teach / recall / figure-it-out / technical-writing / typescript-best-practices | Style, personal, or language-specific | SKIP | — | Not core Methodrail | mixed |
+| no-comments + Comment Sicko | Strip comments before review; encode claimed constraints | ADAPT | `clear-comments` | Agents copy workaround comments; Methodrail keeps one keep-list in simplicity and encodes constraints before deleting | portable; subagent optional |
+| automate-me / unslop / bro / teach / recall / figure-it-out / technical-writing / typescript-best-practices | Style, personal, or language-specific | SKIP | — | Not core Methodrail | mixed |
 | benny automations / Graphite shipping playbooks | Org release flows | SKIP | — | Host/org-specific | GitHub/Graphite |
 
 Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video, no statechart, mise, or Java install in Methodrail. Comparison: [session-and-formal-verification-upstream-comparison.md](../docs/internal/session-and-formal-verification-upstream-comparison.md).
@@ -93,7 +94,7 @@ Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video,
 | ponytail-debt / ponytail-gain / ponytail-help | Debt ledger, scoreboard, command help | SKIP | — | Markers, metrics, and host commands are out of scope | mixed |
 | intensity modes / hooks / host routers | Always-on `/ponytail` activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 
-Fidelity deviations for the composed skills: no intensity modes; no `ponytail:` markers; no one-check/no-framework testing rule; no "ship the lazy subset" substitution; no "Lean already. Ship." verdict; retain justified contract and test seams. Comparison: [ponytail-upstream-comparison.md](../docs/internal/ponytail-upstream-comparison.md). pstack `no-comments` remains SKIP; Methodrail's comment rule is a separate composition.
+Fidelity deviations for the composed skills: no intensity modes; no `ponytail:` markers; no one-check/no-framework testing rule; no "ship the lazy subset" substitution; no "Lean already. Ship." verdict; retain justified contract and test seams. Comparison: [ponytail-upstream-comparison.md](../docs/internal/ponytail-upstream-comparison.md). The comment keep-list in `references/simplicity.md` is adapted from pstack `no-comments`; `clear-comments` applies it to a selected scope.
 
 ## multica-ai/andrej-karpathy-skills
 

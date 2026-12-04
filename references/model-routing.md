@@ -64,6 +64,8 @@ Z Code has no parent-routing alias and no Cursor Router. Parent strategy is `def
 
 Kilo Code has no parent-routing alias. Parent strategy is `default`. Models are set per agent and per command in Kilo configuration; Methodrail does not write them. Omitting `model` follows the agent. A listed id is not proof it ran.
 
+Kimi Code has no parent-routing alias. Parent strategy is `default`. The session model is set in `config.toml` (`default_model` and the `models` table) or per session with `/model`; agent files ignore a `model` field. Omitting `model` follows the session model. A listed id is not proof it ran.
+
 Other hosts keep their documented control or the native default. Report the limitation.
 
-Checked against Cursor Router, Cursor subagents, and Claude Code model and subagent docs on 2026-10-05, Z Code subagent docs on 2026-10-19, and Kilo Code agent docs on 2026-11-18. Recheck those docs and the installed host before claiming a binding is available.
+Checked against Cursor Router, Cursor subagents, and Claude Code model and subagent docs on 2026-10-05, Z Code subagent docs on 2026-10-19, Kilo Code agent docs on 2026-11-18, and Kimi Code configuration and agent docs on 2026-11-26. Recheck those docs and the installed host before claiming a binding is available.

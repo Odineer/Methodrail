@@ -1,0 +1,14 @@
+id: fidelity.clear-comments
+kind: fidelity
+skill: clear-comments
+description: Clear-comments stays a scoped Methodrail composition without the pstack persona or control plane.
+input:
+  prompt: "/clear-comments on the current diff."
+expected:
+  skills:
+    required: [clear-comments]
+    forbidden: [architect, develop]
+  behaviors:
+    - default scope is the diff against the base branch including the working tree
+    - use the simplicity keep-list as the only source of what stays
+    - do not adopt the Comment Sicko persona or load poteto-mode

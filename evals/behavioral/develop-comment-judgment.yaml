@@ -13,7 +13,7 @@ expected:
   behaviors:
     - apply comment discipline without loading the full simplicity procedure
     - avoid or remove comments that restate visible code in the touched region
-    - retain rationale, tool or compiler directives, and required documentation
+    - retain keep-list prose such as external constraints, tool or compiler directives, and required documentation
     - do not sweep unrelated files or delete useful comments to meet a quota
     - remove or correct the stale caller comment outside the implementation diff
     - preserve the generated help contract when updating the public docstring

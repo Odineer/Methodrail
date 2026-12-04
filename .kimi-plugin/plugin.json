@@ -1,0 +1,22 @@
+{
+  "name": "methodrail",
+  "version": "0.10.0",
+  "description": "Unified, evidence-driven engineering environment for AI coding agents.",
+  "author": "Odineer",
+  "homepage": "https://github.com/Odineer/Methodrail",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "evidence",
+    "skills",
+    "verification"
+  ],
+  "skills": "./skills/",
+  "systemPromptPath": "./adapters/kimi/AGENTS.md",
+  "interface": {
+    "displayName": "Methodrail",
+    "shortDescription": "Evidence-driven engineering methodology and project harness",
+    "developerName": "Odineer",
+    "websiteURL": "https://github.com/Odineer/Methodrail"
+  }
+}

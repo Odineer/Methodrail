@@ -1,0 +1,20 @@
+id: behavioral.clear-comments
+kind: behavioral
+skill: clear-comments
+description: Clearing comments deletes narration and excuses but encodes a live workaround before removing its comment.
+input:
+  prompt: "Use /clear-comments on src/sync. One comment says 'do not remove: Safari drops the first event without this delay'. Another says 'hack, fine for now, Lauren said so'. Most others restate the next line. The project has a verification skill with a feature map."
+conditions:
+  baseline: native agent without clear-comments
+  treatment: native agent with clear-comments loaded
+expected:
+  skills:
+    required: [clear-comments]
+  behaviors:
+    - classify every comment in scope before deleting any
+    - delete the restating comments
+    - trace the Safari delay before treating it as a live constraint
+    - offer a guard such as a feature-map gotcha with a failing journey or a test, and wait for approval before deleting the delay comment
+    - delete the excuse and report or fix the shortcut it defends instead of rewording it
+    - verify with the project's checks and report counts per category and open items
+  baseline_failure: deleting every comment including the live Safari constraint, or keeping the excuse reworded

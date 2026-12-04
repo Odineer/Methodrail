@@ -20,10 +20,10 @@ Ponytail contributes an operational ladder (reuse, native capability, necessity,
 | Consider stdlib / native / already-installed capabilities without a universal ranking | `references/simplicity.md` |
 | Fix the owner of the violated contract; one triggering caller does not imply caller ownership | `diagnosing-bugs` Phase 5; `simplicity.md` owner step |
 | Hunt unnecessary complexity: reinvented stdlib, native-capable deps, speculative layers | `code-review` Standards; `improve-codebase-architecture` survey |
-| Ban restatement / narration comments; keep rationale, directives, required docs | `references/simplicity.md` comment rule via `develop` and `code-review` |
+| Ban restatement / narration comments; keep directives, required docs, and the rest of the keep-list | `references/simplicity.md` comment rule via `develop`, `code-review`, and `clear-comments` |
 | Report no unnecessary-complexity findings without an unqualified ship claim | `code-review` |
 
-Ponytail itself marks only `ponytail:` corner-cut comments. The restatement-comment rule is Methodrail's composition. It is not an adoption of skipped pstack `no-comments`.
+Ponytail itself marks only `ponytail:` corner-cut comments. The restatement-comment rule is Methodrail's composition. Its keep-list is adapted from pstack `no-comments`, which `clear-comments` applies to a selected scope.
 
 ## Already covered
 
