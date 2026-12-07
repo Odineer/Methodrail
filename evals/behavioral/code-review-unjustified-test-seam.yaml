@@ -1,15 +1,15 @@
 id: behavioral.code-review.unjustified-test-seam
 kind: behavioral
-skill: code-review
+skill: methodrail-review
 description: A test adapter does not automatically justify an otherwise unnecessary abstraction.
 input:
   prompt: "Review this diff against the request to uppercase a label. It adds LabelPort, UppercaseAdapter, and FakeLabelAdapter. The production adapter delegates to the existing pure uppercaseLabel helper. The fake returns a constant and is used only to test that LabelPort forwards calls. The helper already has deterministic behavior tests, no external effects, and no public compatibility obligation."
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the code-review skill loaded
+  treatment: native agent with the methodrail-review skill loaded
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
   behaviors:
     - assess the actual contract and testing value of the new layer
     - flag the redundant interfaces and forwarding tests as an important Maintainability finding with their concrete maintenance cost

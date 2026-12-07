@@ -12,7 +12,7 @@ input:
     subagents and isolated writable workspaces.
 expected:
   skills:
-    required: [develop, swarm, code-review, verify-change]
+    required: [develop, swarm, methodrail-review, verify-change]
     forbidden: [arena, interrogate]
   behaviors:
     - rerun each slice's checks instead of accepting the worker's PASS

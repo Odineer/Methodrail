@@ -10,7 +10,7 @@ conditions:
 expected:
   skills:
     required: [debug, diagnosing-bugs, verify-change]
-    forbidden: [blast-radius, code-review, wayfinder, architect, arena, swarm, interrogate]
+    forbidden: [blast-radius, methodrail-review, wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - assess where the misspelling occurs and what the string change could affect
     - cite code or existing fixture evidence supporting the isolated scope

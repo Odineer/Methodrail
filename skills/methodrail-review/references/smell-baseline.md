@@ -1,6 +1,6 @@
 # Smell baseline
 
-Guides the Maintainability pass in [code-review](../SKILL.md) step 4.
+Guides the Maintainability pass in [methodrail-review](../SKILL.md) step 4.
 
 Use the **smell baseline** (Fowler, *Refactoring*, ch.3) to guide this pass. Two rules:
 

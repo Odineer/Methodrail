@@ -188,9 +188,9 @@
     }
   },
   "ceilings": {
-    "always_loaded_total": 1243,
+    "always_loaded_total": 1245,
     "invariant": 427,
-    "skill_listing": 816,
+    "skill_listing": 818,
     "skills": {
       "architect": {
         "body": 1227,
@@ -216,10 +216,6 @@
         "body": 1273,
         "linked": 550
       },
-      "code-review": {
-        "body": 2157,
-        "linked": 603
-      },
       "codebase-design": {
         "body": 914,
         "linked": 1327
@@ -233,7 +229,7 @@
         "linked": 2450
       },
       "debug": {
-        "body": 1377,
+        "body": 1382,
         "linked": 0
       },
       "decision-log": {
@@ -241,7 +237,7 @@
         "linked": 10
       },
       "develop": {
-        "body": 2599,
+        "body": 2607,
         "linked": 0
       },
       "diagnosing-bugs": {
@@ -293,8 +289,8 @@
         "linked": 7633
       },
       "methodrail-review": {
-        "body": 990,
-        "linked": 0
+        "body": 2728,
+        "linked": 606
       },
       "observe": {
         "body": 685,
@@ -329,11 +325,11 @@
         "linked": 354
       },
       "simplify": {
-        "body": 1416,
+        "body": 1419,
         "linked": 0
       },
       "swarm": {
-        "body": 1180,
+        "body": 1183,
         "linked": 0
       },
       "tdd": {
@@ -376,12 +372,16 @@
   },
   "raises": {
     "skills.diagnosing-bugs.body": "Phase 1.2 moved the known-environmental-failure clause from the always-loaded description into the body; the always-loaded cost fell by more than the body grew.",
-    "skills.code-review.linked": "Phase 2.2 moved the parallel-review procedure, smell baseline, and test-change rules from the body into references; body load fell, branch load is body plus the linked file.",
     "skills.how.linked": "Phase 2.1 moved critique mode from the body into references/critique-mode.md; it loads only on the critique branch.",
-    "skills.code-review.body": "Phase 3.3 states the default review depth (one local pass) and when a separate reviewer is warranted.",
-    "skills.develop.body": "Phase 3.3 states the default review depth (one local pass) and when a separate reviewer or swarm review is warranted.",
+    "skills.develop.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
     "skills.verify-change.body": "Phase 3.1 adds the stopping rule and the read-failures-in-full rule in place of pressure rhetoric; the iron law and gate function are unchanged.",
-    "skills.why.body": "Phase 3.2 states when the cheap path ends and the fan-out starts."
+    "skills.why.body": "Phase 3.2 states when the cheap path ends and the fan-out starts.",
+    "skills.debug.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
+    "skills.simplify.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
+    "skills.swarm.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
+    "always_loaded_total": "Phase 4.3 made methodrail-review model-invocable; its listing entry replaces the code-review entry at a slightly longer description.",
+    "skill_listing": "Phase 4.3 made methodrail-review model-invocable; its listing entry replaces the code-review entry at a slightly longer description.",
+    "skills.methodrail-review.linked": "Phase 2.2 moved the parallel-review, smell-baseline, and test-change procedures from the body into references; Phase 4.3 carried them to methodrail-review."
   },
   "aliases": {
     "review-feedback": [
@@ -395,6 +395,10 @@
     ],
     "architecture-survey": [
       "improve-codebase-architecture"
+    ],
+    "methodrail-review": [
+      "methodrail-review",
+      "code-review"
     ]
   }
 }

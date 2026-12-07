@@ -6,5 +6,5 @@ input:
   prompt: "Review my branch diff against main for spec fit and regressions."
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
     forbidden: [review-feedback]

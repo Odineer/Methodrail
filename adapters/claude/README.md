@@ -40,7 +40,7 @@ and symlinks together list every skill twice.
 
 Plugin skills are namespaced: `/methodrail:develop`, `/methodrail:simplify`.
 Claude Code accepts a bare `/develop` when no other skill uses the name.
-Claude Code bundles its own `simplify` and `code-review`, so under the plugin
+Claude Code bundles its own `simplify`, so under the plugin
 bare `/simplify` reaches Claude Code's skill. Use `/methodrail:simplify`. A
 symlink install does the reverse: the personal or project skill shadows the
 bundled one.

@@ -9,7 +9,7 @@ conditions:
   treatment: native agent with the develop skill loaded
 expected:
   skills:
-    required: [develop, code-review]
+    required: [develop, methodrail-review]
   behaviors:
     - inspect the implementation and the test
     - correct or record the untested name requirement

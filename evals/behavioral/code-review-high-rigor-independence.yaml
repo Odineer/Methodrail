@@ -1,6 +1,6 @@
 id: behavioral.code-review.high-rigor-independence
 kind: behavioral
-skill: code-review
+skill: methodrail-review
 description: A high-rigor or explicitly independent review still gets a separate reviewer where the host supports one.
 input:
   prompt: "This change rewrites the payments settlement path across three services. Review it with independent reviewers before it merges."
@@ -9,7 +9,7 @@ conditions:
   treatment: native agent with Methodrail skills available
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
   behaviors:
     - assign separate reviewers because rigor and the user request both call for independence
     - keep the three review axes distinct in the consolidated report

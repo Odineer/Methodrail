@@ -4,7 +4,7 @@ Substantive work ends with one fenced `yaml` block from the workflow that owns t
 
 A mechanical task may instead give a concise claim plus the verification that supports it, without this block.
 
-Composed leaf skills return their bounded result to that owner. `verify-change` returns the judged claim, evidence, and gaps. `code-review` returns findings. The owner emits the one terminal block after the final relevant verification. A standalone leaf invocation that already uses this block still emits its own. Do not emit a second terminal block for the same task.
+Composed leaf skills return their bounded result to that owner. `verify-change` returns the judged claim, evidence, and gaps. `methodrail-review` returns findings. The owner emits the one terminal block after the final relevant verification. A standalone leaf invocation that already uses this block still emits its own. Do not emit a second terminal block for the same task.
 
 ```yaml
 methodrail_completion:

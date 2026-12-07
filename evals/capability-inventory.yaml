@@ -613,6 +613,9 @@ owner_changes:
 - capability: Human catch-up
   to: catch-up
   reason: Phase 4 rename ketchup -> catch-up (naming rules D7).
+- capability: 'Diff review: Standards, Spec, and Maintainability'
+  to: methodrail-review
+  reason: Phase 4.3 merged code-review into methodrail-review.
 capability_renames: []
 moves:
 - file: skills/improve-codebase-architecture/SKILL.md
@@ -633,6 +636,9 @@ moves:
 - file: skills/ketchup/SKILL.md
   to_file: skills/catch-up/SKILL.md
   reason: Phase 4 rename ketchup -> catch-up.
+- file: skills/code-review/SKILL.md
+  to_file: skills/methodrail-review/SKILL.md
+  reason: Phase 4.3 merged code-review into methodrail-review.
 removed:
 - file: skills/observe/SKILL.md
   anchor: Evaluation
@@ -640,8 +646,18 @@ removed:
 - file: skills/observe/SKILL.md
   anchor: Observed failure
   reason: Phase 1.5 template heading restating the Problem section.
+- file: skills/methodrail-review/SKILL.md
+  anchor: Constraints
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review. Its rules are in Standalone review steps 4 to 7.
+- file: skills/methodrail-review/SKILL.md
+  anchor: Done when
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review. Its rules are in Standalone review steps 4 to 7.
 anchor_renames:
 - file: skills/why/SKILL.md
   from: Step 3. Search evidence categories (default posture)
   to: Step 3. Search evidence categories (fan-out)
   reason: Phase 3.2 makes the cheap path the default; the fan-out procedure is unchanged.
+- file: skills/methodrail-review/SKILL.md
+  from: Workflow
+  to: Standalone review
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review.

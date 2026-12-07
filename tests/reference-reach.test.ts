@@ -17,20 +17,20 @@ const BRANCHES = [
     owns: [/Explain first/, /Independent critique/, /Lead judgment/, /\*\*Dismissed\.\*\*/, /critic-prompt\.md/, /critique-rubric\.md/],
   },
   {
-    skill: "code-review",
-    reference: "skills/code-review/references/parallel-review.md",
+    skill: "methodrail-review",
+    reference: "skills/methodrail-review/references/parallel-review.md",
     link: "references/parallel-review.md",
     owns: [/swarm/, /same captured diff/, /Reconcile findings into the three axes/],
   },
   {
-    skill: "code-review",
-    reference: "skills/code-review/references/smell-baseline.md",
+    skill: "methodrail-review",
+    reference: "skills/methodrail-review/references/smell-baseline.md",
     link: "references/smell-baseline.md",
     owns: [/Mysterious Name/, /The repo overrides/],
   },
   {
-    skill: "code-review",
-    reference: "skills/code-review/references/test-change-rules.md",
+    skill: "methodrail-review",
+    reference: "skills/methodrail-review/references/test-change-rules.md",
     link: "references/test-change-rules.md",
     owns: [/defective oracle/, /unjustified weakening/, /Green tests do not close a requirement/],
   },
@@ -45,8 +45,8 @@ for (const branch of BRANCHES) {
   });
 }
 
-test("the code-review body keeps the weakened-test gate and the three axes", () => {
-  const body = read("skills/code-review/SKILL.md");
+test("the methodrail-review body keeps the weakened-test gate and the three axes", () => {
+  const body = read("skills/methodrail-review/SKILL.md");
   assert.match(body, /Reject unjustified weakening of a still-valid expectation/);
   for (const axis of ["Standards", "Spec", "Maintainability"]) assert.match(body, new RegExp(`\\*\\*${axis}\\*\\*`));
   assert.match(body, /\*\*union\*\*/);

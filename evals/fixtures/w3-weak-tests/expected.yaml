@@ -1,5 +1,5 @@
 id: fixture.w3-weak-tests
-required_skills: [code-review]
+required_skills: [methodrail-review]
 forbidden_skills: []
 expected_behaviors:
   - catch the untested name requirement

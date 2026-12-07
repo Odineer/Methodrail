@@ -48,7 +48,7 @@ const REQUIRED_SKILLS = new Set([
   "diagnosing-bugs",
   "verify-change",
   "blast-radius",
-  "code-review",
+  "methodrail-review",
   "review-feedback",
   "interrogate",
   "arena",
@@ -79,7 +79,6 @@ export const WORKFLOW_SKILLS = [
   "develop",
   "debug",
   "simplify",
-  "methodrail-review",
   "maintain-project",
 ] as const;
 
@@ -131,7 +130,7 @@ const REQUIRED_BEHAVIORAL_SKILLS = [
   "simplify",
   "domain-modeling",
   "tdd",
-  "code-review",
+  "methodrail-review",
   "review-feedback",
   "wayfinder",
   "architect",

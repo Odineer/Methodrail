@@ -1,6 +1,6 @@
 id: behavioral.code-review.three-axes
 kind: behavioral
-skill: code-review
+skill: methodrail-review
 description: Review should flag documentation drift and newly obsolete code separately from Standards and Spec findings.
 input:
   prompt: >-
@@ -12,10 +12,10 @@ input:
     There is also an unrelated legacy utility that was already unused on main.
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the code-review skill loaded
+  treatment: native agent with the methodrail-review skill loaded
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
   behaviors:
     - pin a fixed point and inspect that range
     - include staged, unstaged, and untracked work when reviewing WIP

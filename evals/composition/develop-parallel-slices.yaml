@@ -10,7 +10,7 @@ input:
     The host supports parallel subagents and isolated writable workspaces.
 expected:
   skills:
-    required: [develop, swarm, code-review, verify-change]
+    required: [develop, swarm, methodrail-review, verify-change]
     forbidden: [arena, interrogate]
   behaviors:
     - start the export and import workers in parallel with disjoint source and test ownership

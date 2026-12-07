@@ -8,6 +8,7 @@ export const RETIRED_SKILLS: Readonly<Record<string, string>> = {
   ketchup: "catch-up",
   "show-me-your-work": "decision-log",
   "improve-codebase-architecture": "architecture-survey",
+  "code-review": "methodrail-review",
 };
 
 export function canonicalSkill(name: string): string {

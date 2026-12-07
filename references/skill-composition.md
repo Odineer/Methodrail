@@ -10,7 +10,7 @@ Do not turn every task into:
 
 ```text
 how → observe → domain-modeling → wayfinder → architect
-→ prototype → tdd → blast-radius → code-review → interrogate → reflect
+→ prototype → tdd → blast-radius → methodrail-review → interrogate → reflect
 ```
 
 That would be a failure. Catch-up, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
@@ -49,7 +49,7 @@ create-formal-verification-skill → one formal check when a formal target is ex
 maintain-formal-verification-skill → inspect findings, or scoped apply when coverage is named
 catch-up → read-only human catch-up; no writes and no completion claim
 maintain-project           → ranked audit; selected-repair evidence returned from the item owner
-code-review            → findings
+methodrail-review            → findings
 review-feedback  → decisions on received findings, plus evidence for authorized repairs
 decision-log      → operational TSV trail; ADR only via the three-part gate
 reflect                → learning candidates; sole writer of typed notes after approval
@@ -82,7 +82,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Assure
 
-`verify-change`, `code-review`, `blast-radius`, `interrogate`
+`verify-change`, `methodrail-review`, `blast-radius`, `interrogate`
 
 ### Scale / specialize
 
@@ -123,12 +123,12 @@ swarm              = partition independent work
 arena              = multiple candidates for the same problem
 interrogate        = independent adversarial review
 how explorers      = partition understanding
-code-review axes   = independent review dimensions
+methodrail-review axes   = independent review dimensions
 ```
 
 ## Multi-agent cost gate
 
-Use [rigor](rigor.md) and [host capabilities](host-capabilities.md) to decide when parallel work earns its cost. Writing workflows use the [swarm implementation procedure](../skills/swarm/SKILL.md#implementation-slices). `code-review` owns [parallel review assignments](../skills/code-review/SKILL.md#4-review-each-axis).
+Use [rigor](rigor.md) and [host capabilities](host-capabilities.md) to decide when parallel work earns its cost. Writing workflows use the [swarm implementation procedure](../skills/swarm/SKILL.md#implementation-slices). `methodrail-review` owns [parallel review assignments](../skills/methodrail-review/SKILL.md#4-review-each-axis).
 
 ## Proportional examples
 
@@ -142,12 +142,12 @@ rename → inspect → edit → deterministic verification
 
 ```text
 develop → relevant understanding → acceptance criteria and existing proof
-→ tdd or another honest seam → code-review for a substantive delta
+→ tdd or another honest seam → methodrail-review for a substantive delta
 → repair material findings → verify-change on the final state → one owner report
 (create or task-scoped maintenance only when the verification lifecycle selects them)
 ```
 
-Mechanical work stays inspect, edit, and the adequate check. It does not load `code-review`.
+Mechanical work stays inspect, edit, and the adequate check. It does not load `methodrail-review`.
 
 When received findings are disputed or materially ambiguous, the implementation owner can load [review-feedback](../skills/review-feedback/SKILL.md) to decide what the evidence supports. The owner retains repair scope and final verification.
 
@@ -160,7 +160,7 @@ A composed leaf returns its result to the owning workflow. The owner emits one t
 ```text
 debug → diagnosing-bugs → observe → runtime-forensics only if needed
 → regression evidence → fix → failure and fix scope
-→ code-review for a substantive production-code fix → verify-change
+→ methodrail-review for a substantive production-code fix → verify-change
 ```
 
 Every debug task assesses both scopes. Invoke `blast-radius` for shared behavior, boundary crossings, or uncertain impact; a clearly isolated fix needs a brief evidence-backed check. See [debug](../skills/debug/SKILL.md) for the procedure.
@@ -170,7 +170,7 @@ Every debug task assesses both scopes. Invoke `blast-radius` for shared behavior
 ```text
 develop → wayfinder → domain-modeling → how → architect
 → prototype empirical unknowns → implementation → blast-radius
-→ code-review → repair material findings → verify
+→ methodrail-review → repair material findings → verify
 → name interrogate if risk warrants; wait
 → one owner report
 ```

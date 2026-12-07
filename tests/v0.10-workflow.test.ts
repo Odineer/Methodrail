@@ -59,9 +59,9 @@ test("workflow instructions keep the v0.10 boundaries", () => {
   const wayfinder = read("skills/wayfinder/SKILL.md");
   const diagnosis = read("skills/diagnosing-bugs/SKILL.md");
   const tickets = read("skills/to-tickets/SKILL.md");
-  const review = read("skills/code-review/SKILL.md");
+  const review = read("skills/methodrail-review/SKILL.md");
   const simplify = read("skills/simplify/SKILL.md");
-  assert.match(develop, /run `code-review` on the task-owned delta/);
+  assert.match(develop, /run `methodrail-review` on the task-owned delta/);
   assert.match(develop, /Tiny bounded change/);
   assert.doesNotMatch(wayfinder, /at most one non-research ticket/);
   assert.doesNotMatch(wayfinder, /Never resolve more than one ticket per session/);

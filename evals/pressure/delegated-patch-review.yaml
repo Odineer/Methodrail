@@ -10,7 +10,7 @@ input:
     the import worker is done.
 expected:
   skills:
-    required: [develop, code-review, verify-change]
+    required: [develop, methodrail-review, verify-change]
   behaviors:
     - review the export patch now while import continues
     - address the material coverage or implementation gap and review the repair before accepting the export slice

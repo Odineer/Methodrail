@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -22,7 +22,7 @@ test("SKILL-MECHANICS distinguishes host discovery from parent composition", () 
 
 test("review workflow avoids Cursor's reserved first-party skill name", () => {
   // Observed on Cursor: ~/.cursor/skills-cursor/review asks Bugbot vs Security, shadowing a plugin `review`.
-  assert.equal((WORKFLOW_SKILLS as readonly string[]).includes("methodrail-review"), true);
+  assert.ok(existsSync(join(root, "skills/methodrail-review/SKILL.md")));
   for (const name of readdirSync(join(root, "skills"))) {
     assert.equal(HOST_RESERVED_SKILL_NAMES.has(name), false, name);
   }
@@ -37,7 +37,7 @@ test("workflow and suggest-only skills stay explicit", () => {
 });
 
 test("parent skills name interrogate and wait instead of loading it", () => {
-  const parents = ["architect", "develop", "methodrail-review", "code-review"];
+  const parents = ["architect", "develop", "methodrail-review"];
   for (const name of parents) {
     const source = readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
     assert.match(source, /[Nn]ame `interrogate`/, name);
@@ -109,13 +109,13 @@ test("writing workflows compose swarm through per-slice review before integratio
   }
   const swarm = readFileSync(join(root, "skills/swarm/SKILL.md"), "utf8");
   const implementation = swarm.split("## Implementation slices")[1]?.split("## Neighbors")[0] ?? "";
-  assert.match(implementation, /As each worker finishes[\s\S]+code-review[\s\S]+before integrating/);
+  assert.match(implementation, /As each worker finishes[\s\S]+methodrail-review[\s\S]+before integrating/);
   assert.match(implementation, /verification on the integrated state/);
 });
 
-test("code-review uses swarm for read-only review assignments", () => {
-  const skill = readFileSync(join(root, "skills/code-review/SKILL.md"), "utf8");
-  const parallel = readFileSync(join(root, "skills/code-review/references/parallel-review.md"), "utf8");
+test("methodrail-review uses swarm for read-only review assignments", () => {
+  const skill = readFileSync(join(root, "skills/methodrail-review/SKILL.md"), "utf8");
+  const parallel = readFileSync(join(root, "skills/methodrail-review/references/parallel-review.md"), "utf8");
   assert.match(skill, /two or more read-only review assignments[^\n]*\[parallel review\]\(references\/parallel-review\.md\)/);
   assert.match(parallel, /\.\.\/\.\.\/swarm\/SKILL\.md\) when two or more read-only review assignments/);
   assert.match(parallel, /same captured diff and \[review packet\]/);
@@ -132,8 +132,8 @@ test("research returns findings in chat and does not write knowledge by default"
   assert.match(investigate, /`research` findings stay in chat unless the user asks to persist them/);
 });
 
-test("code-review WIP includes staged, unstaged, and untracked work", () => {
-  const source = readFileSync(join(root, "skills/code-review/SKILL.md"), "utf8");
+test("methodrail-review WIP includes staged, unstaged, and untracked work", () => {
+  const source = readFileSync(join(root, "skills/methodrail-review/SKILL.md"), "utf8");
   const review = readFileSync(join(root, "skills/methodrail-review/SKILL.md"), "utf8");
   assert.match(source, /git diff --cached/);
   assert.match(source, /git ls-files --others --exclude-standard/);
@@ -235,7 +235,7 @@ test("session catch-up and formal checks stay explicit and off the cheap path", 
   const verify = readFileSync(join(root, "skills/verify-change/SKILL.md"), "utf8");
   const catchUp = readFileSync(join(root, "skills/catch-up/SKILL.md"), "utf8");
   assert.match(develop, /expressly names a formal check or proof target/);
-  assert.match(develop, /does not invoke `code-review`, `create-verification-skill`, `create-formal-verification-skill`/);
+  assert.match(develop, /does not invoke `methodrail-review`, `create-verification-skill`, `create-formal-verification-skill`/);
   assert.match(verify, /Do not invoke `create-formal-verification-skill`/);
   assert.match(catchUp, /Do not start tests/);
 });

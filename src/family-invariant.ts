@@ -32,7 +32,7 @@ export function renderCursorRule(body: string): string {
 }
 
 // Skills Claude Code bundles under the same names as shipped Methodrail skills.
-export const CLAUDE_BUNDLED_SKILL_NAMES = ["simplify", "code-review"] as const;
+export const CLAUDE_BUNDLED_SKILL_NAMES = ["simplify"] as const;
 
 export function renderClaude(body: string): string {
   const bundled = CLAUDE_BUNDLED_SKILL_NAMES.map((name) => `\`${name}\``).join(" and ");
@@ -43,7 +43,7 @@ export function renderClaude(body: string): string {
     "",
     "Use installed Methodrail skills only when their descriptions match the task.",
     "",
-    `Under the plugin install, Methodrail skills are namespaced \`methodrail:<name>\`, and a skill named inside a Methodrail skill means that one. Claude Code's bundled ${bundled} are different skills.`,
+    `Under the plugin install, Methodrail skills are namespaced \`methodrail:<name>\`, and a skill named inside a Methodrail skill means that one. Claude Code's bundled ${bundled} ${CLAUDE_BUNDLED_SKILL_NAMES.length === 1 ? "is a different skill" : "are different skills"}.`,
     "",
     "The Skill tool cannot load a skill marked `disable-model-invocation: true`. When an active Methodrail skill names one, read `../<name>/SKILL.md` from the active skill's base directory.",
     "",

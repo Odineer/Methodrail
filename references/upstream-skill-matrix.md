@@ -12,7 +12,7 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | diagnosing-bugs | Feedback-loop diagnosis | ADAPT | `diagnosing-bugs` | Won comparative review vs Superpowers and Methodrail | portable; HITL script optional |
 | tdd | Red-green vertical slices at seams | ADAPT | `tdd` | Best seam/anti-pattern guidance; compatible with Methodrail's "not only TDD" rule | portable |
 | codebase-design | Deep modules / seams | ADAPT | `codebase-design` | Distinct from `architect` | portable; DESIGN-IT-TWICE prefers subagents |
-| code-review | Standards vs Spec axes | ADAPT | `code-review` | Preserves both dimensions and adds Maintainability; `/methodrail-review` orchestrates | subagent-optional |
+| code-review | Standards vs Spec axes | ADAPT | `methodrail-review` | Preserves both dimensions and adds Maintainability; `/methodrail-review` orchestrates | subagent-optional |
 | grill-with-docs | Interview + glossary/ADRs | ADAPT | `grill-with-docs` | Composes grilling; explicit only | portable |
 | grilling | Design-tree interview | COMPOSE | inside `grill-with-docs` | Avoid a second interview skill | portable |
 | wayfinder | Decision-ticket map through fog | ADAPT | `wayfinder` | Operational decision frontier | tracker optional; local markdown fallback |
@@ -78,7 +78,7 @@ Fidelity deviations for catch-up and the formal pair: no `bro`, no ketchup-video
 | test-driven-development | Iron-law TDD | COMPOSE | inside `tdd` references | Duplicate TDD; pressure/honesty rules reused | portable |
 | using-superpowers | Global skill bootstrap | SKIP | Methodrail workflows | Competing control plane | — |
 | brainstorming / writing-plans / executing-plans | Planning OS | SKIP | `wayfinder`, `/develop` | Overlapping orchestration | — |
-| requesting-code-review | Request a review | SKIP | `/methodrail-review`, `code-review` | Existing review entrypoints | — |
+| requesting-code-review | Request a review | SKIP | `/methodrail-review`, `methodrail-review` | Existing review entrypoints | — |
 | review-feedback | Assess and address existing review findings | ADAPT | `review-feedback` | Verification before implementation and evidence-backed disposition | portable |
 | subagent-driven-development / dispatching-parallel-agents | Parallel execution OS | SKIP | `swarm`, `arena` | Overlapping orchestration | subagent-required |
 | using-git-worktrees | Worktree isolation | SKIP | arena/swarm output paths | Helper, not a product skill | git |
@@ -89,7 +89,7 @@ Fidelity deviations for catch-up and the formal pair: no `bro`, no ketchup-video
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | ponytail | Reuse, native-capability, and necessity ladder for implementation | COMPOSE | `references/simplicity.md` via `develop`, `codebase-design`, `simplify` | Useful simplicity discipline without a competing workflow | portable |
-| ponytail-review | Diff review for unnecessary complexity | COMPOSE | inside `code-review` Maintainability | Review complexity within the requested diff | portable |
+| ponytail-review | Diff review for unnecessary complexity | COMPOSE | inside `methodrail-review` Maintainability | Review complexity within the requested diff | portable |
 | ponytail-audit | Repo-wide over-engineering survey | COMPOSE | inside `architecture-survey` | Survey owner already exists; rank by benefit and risk, not deleted lines | portable |
 | ponytail-debt / ponytail-gain / ponytail-help | Debt ledger, scoreboard, command help | SKIP | — | Markers, metrics, and host commands are out of scope | mixed |
 | intensity modes / hooks / host routers | Always-on `/ponytail` activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
@@ -100,7 +100,7 @@ Fidelity deviations for the composed skills: no intensity modes; no `ponytail:` 
 
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
-| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `diagnosing-bugs`, `code-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
+| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `diagnosing-bugs`, `methodrail-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
 | CLAUDE.md / CURSOR.md / always-on Cursor rule / plugin marketplace | Host installation and global activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 
 Fidelity deviations: no stop-when-unclear; no single-use-abstraction ban; no 200-to-50 rewrite metric; no skip of "impossible" failure paths; no assumption ledger; `verify-change` stays stronger than compact success-loop examples. Comparison: [karpathy-upstream-comparison.md](../docs/internal/karpathy-upstream-comparison.md).
@@ -115,18 +115,18 @@ Snapshot `6ca0cd7db39b41b1c37e26d335c507ee92382c6d` (reviewed 2026-10-10). MIT, 
 | interview-me | Requirements interview | SKIP | `grill-with-docs` | Keep batched grilling and the shared human-decision rule | — |
 | idea-refine | Ideation | SKIP | — | No new ideation owner in this release | — |
 | spec-driven-development | Spec before code | COMPOSE | `to-spec`, `develop` | Observable criteria, boundaries, and readiness. No per-phase human gate | portable |
-| constraint-driven-development | Check the checks | COMPOSE | `code-review` | Scrutiny of weakened tests and checks. No constraints-setup workflow | portable |
+| constraint-driven-development | Check the checks | COMPOSE | `methodrail-review` | Scrutiny of weakened tests and checks. No constraints-setup workflow | portable |
 | planning-and-task-breakdown | Task graph | COMPOSE | `to-tickets` | Acceptance, dependencies, and existing proof. No routine quiz | portable |
 | incremental-implementation | Verified slices | COMPOSE | `develop` | Meaningful slices. Current commit authority stays | portable |
 | test-driven-development | Red-green commands | COMPOSE | `tdd` | Discover the repository's focused and broader commands | portable |
 | context-engineering | Selective context | COMPOSE | context and composition references | Selective loading and bounded phase continuity. No token planner | portable |
 | source-driven-development | Primary sources | SKIP | `research` | Existing research capability | — |
-| doubt-driven-development | In-flight doubt | SKIP | `code-review`, `interrogate` | No universal adversarial loop. Interrogate stays suggest-only | — |
+| doubt-driven-development | In-flight doubt | SKIP | `methodrail-review`, `interrogate` | No universal adversarial loop. Interrogate stays suggest-only | — |
 | frontend-ui-engineering | UI specialist | SKIP | — | Deferred | — |
 | api-and-interface-design | API specialist | SKIP | — | Deferred | — |
 | browser-testing-with-devtools | Browser checks | SKIP | project verification | Verification stays portable and tool-aware | browser |
 | debugging-and-error-recovery | Debug loop | SKIP | `diagnosing-bugs` | Proportional diagnosis stays Methodrail-native | — |
-| code-review-and-quality | Multi-axis review | COMPOSE | `code-review` | Relevant correctness and verification effectiveness within the existing review axes | portable |
+| code-review-and-quality | Multi-axis review | COMPOSE | `methodrail-review` | Relevant correctness and verification effectiveness within the existing review axes | portable |
 | code-simplification | Simplify | SKIP | `references/simplicity.md` | Existing simplicity owner | — |
 | security-and-hardening | Security specialist | SKIP | — | Deferred. Relevant review concerns still apply | — |
 | performance-optimization | Performance specialist | SKIP | `performance` | Existing measured performance operators | — |

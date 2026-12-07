@@ -36,14 +36,14 @@ test("tdd keeps red before green and states the broad suite once", () => {
   assert.match(text, /already passed in this turn on unchanged state/);
 });
 
-test("code-review keeps three axes and the weakened-test check; one local pass is the default", () => {
-  const text = read("skills/code-review/SKILL.md");
+test("methodrail-review keeps three axes and the weakened-test check; one local pass is the default", () => {
+  const text = read("skills/methodrail-review/SKILL.md");
   for (const axis of ["Standards", "Spec", "Maintainability"]) assert.match(text, new RegExp(`\\*\\*${axis}\\*\\*`));
   assert.match(text, /one local pass over the three axes is the default review/);
   assert.match(text, /rigor\]\(\.\.\/\.\.\/references\/rigor\.md\) 3 or higher/);
   assert.match(text, /Reject unjustified weakening of a still-valid expectation/);
   const develop = read("skills/develop/SKILL.md");
-  assert.match(develop, /run `code-review` on the task-owned delta before completion/);
+  assert.match(develop, /run `methodrail-review` on the task-owned delta before completion/);
   assert.match(develop, /rigor\]\(\.\.\/\.\.\/references\/rigor\.md\) 3 or higher/);
 });
 

@@ -9,7 +9,7 @@ Find what a change breaks somewhere else, before it ships.
 
 Companion to `how` and `why`. Listing the callers is not the job. Grep can do that in a second. The job is the breakage grep won't show you.
 
-This is not generic code review. Do not collapse it into `code-review` or `/methodrail-review`.
+This is not generic code review. Do not collapse it into `methodrail-review`.
 
 ## Don't trust your own writeup
 
