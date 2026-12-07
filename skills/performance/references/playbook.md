@@ -20,7 +20,7 @@
       - **Redundancy.** The wait hangs on one slow instance or attempt. Duplicate the work (replicas, hedged requests, speculative execution) and take the fastest result. This trades extra load for lower tail latency, so the trace has to show the wait dominates and the system has headroom; duplication without that tradeoff only adds load.
    7. **Do it cheaper.**
       - **Indirection.** The hot path does expensive work a cheaper intermediate could absorb: an index instead of a scan, a queue that shifts work off the interactive thread, a handle that lets a cheaper implementation swap in. Add the hop only when it removes more from the critical path than it adds; a layer that sits on the hot path without removing work is pure cost.
-3. Plan the fix from the trace. If it changes a public contract, module boundary, or ownership, `architect` first. Crossing a function is not enough. Delegate implementation to a subagent using the `perf-issue` role in [host capabilities](../../../references/host-capabilities.md), including its selection procedure when a slug is rejected; review the diff. Omit `model` when the host cannot choose one. Capture a post-fix trace.
+3. Plan the fix from the trace. If it changes a public contract, module boundary, or ownership, `architect` first. Crossing a function is not enough. Delegate implementation to a subagent using the `perf-issue` role ([model roles](../../../references/skill-composition.md#model-roles)); review the diff. Capture a post-fix trace.
    Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
 4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass; flag it.
 5. Cite the measurement in the PR.

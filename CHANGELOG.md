@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Move non-default branches into references (v0.11 Phase 2). No capability change.
+
+- `how` critique mode now lives in `skills/how/references/critique-mode.md`; the body keeps one trigger paragraph. `code-review` moves its parallel-review procedure, smell baseline, and test-change rules into `skills/code-review/references/`; the body keeps the three axes, the union-pinning procedure, the severity rule, and the weakened-test gate. Estimated body size falls by about 400 tokens for `how` and 340 for `code-review` (the references load only on their branch)
+- Model-role selection is one shared section in `references/skill-composition.md`; eleven role mentions in `how`, `why`, `arena`, `architect`, `swarm`, `interrogate`, `reflect`, `hillclimb`, and `performance` point at it instead of repeating the selection procedure. `host-capabilities.md` loads only when `.methodrail/MODELS.yaml` exists or the user asks for a model choice
+- `tests/reference-reach.test.ts` and two new behavioral evals (`how-critique-reference`, `code-review-test-change-rules`) check that each moved branch is still linked from the body and keeps its procedure. The evals are constructed; no live run has scored them
+
 Remove redundant skill text (v0.11 Phase 1). No capability or gate changes.
 
 - The 13 model-invoked skills drop `when_to_use`; their descriptions already carry the triggers. `when_to_use` stays required on explicit skills, where Z Code needs the guard. Always-loaded listing falls by about 500 estimated tokens on hosts that list both fields. Z Code and Kimi Code read the description for these skills (conformance-tested only; no live check)

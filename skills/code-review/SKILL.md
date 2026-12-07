@@ -11,7 +11,7 @@ Review the requested range since a fixed point, including uncommitted work when 
 - **Spec**: does the code faithfully implement the originating issue, spec, or request?
 - **Maintainability**: does the change leave affected documentation accurate and avoid adding or worsening debt?
 
-Keep the axes distinct. Use local passes for bounded changes. Assign a separate reviewer when [rigor](../../references/rigor.md) or the user calls for independent review and the host supports it. Use the parallel procedure below for substantial independent assignments.
+Keep the axes distinct. Use local passes for bounded changes. Assign a separate reviewer when [rigor](../../references/rigor.md) or the user calls for independent review and the host supports it.
 
 `/methodrail-review` is the Methodrail workflow that may also invoke `blast-radius` and `verify-change`, and may name `interrogate` and wait. This skill performs the diff inspection. Do not load `interrogate` from this skill.
 
@@ -53,9 +53,7 @@ Search the repo for every file that documents how code should be written. When `
 
 ### 4. Review each axis
 
-The review owner uses [swarm](../swarm/SKILL.md) when two or more read-only review assignments have enough independent work to justify parallel passes, or when the user asks for parallel review and the scope supports it. Assign by axis, or by stable diff slice for a large axis. Give workers the same captured diff and [review packet](../../references/protocols/review-packet.md), including relevant working-tree changes. Each worker completes its assigned pass directly and returns its coverage, findings with path and line evidence, and gaps.
-
-The review owner covers shared contracts, interactions across slices, and any uncovered assignment. Reconcile findings into the three axes and report each issue once. Run the passes locally when the host lacks subagents. If the host cannot provide the requested independence, state that limitation. During per-slice implementation review, local passes can proceed while other workers finish.
+When two or more read-only review assignments have enough independent work to justify parallel passes, or the user asks for parallel review and the scope supports it, follow [parallel review](references/parallel-review.md), which uses `swarm`. Otherwise run the passes locally.
 
 Scope security, performance, architecture, and test-effectiveness checks to the portions of the change they affect. Report each issue once, on the axis that best explains it.
 
@@ -74,21 +72,11 @@ When the diff materially expands the maintenance surface, use the reviewed range
 
 Mark avoidable growth **important** when you can cite a material maintenance cost and show a simpler, in-scope path that preserves required behavior and safeguards. This includes safe removal of artifacts the change made obsolete. Cite the relevant consumers or contracts and name the verification path. Keep unproven suggestions optional. In a writing workflow, resolve important findings and verify the final state before claiming completion. Report any blocker that prevents resolution.
 
-Use the **smell baseline** (Fowler, *Refactoring*, ch.3) to guide this pass. Two rules:
-
-- **The repo overrides.** A documented repo standard always wins.
-- **Always a judgement call.** Each smell is a labelled heuristic, never a hard violation. Skip anything tooling already enforces.
-
-Smells: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest.
+Use the [smell baseline](references/smell-baseline.md) as a labelled heuristic: a documented repo standard overrides it, and tooling-enforced smells are skipped.
 
 If the diff has no unnecessary complexity, say so without drawing a shipping conclusion. Leave unrelated pre-existing debt out of the review. Classify findings by their concrete impact; optional cleanup is non-blocking.
 
-For Standards and Spec, inspect tests and checks the diff changed:
-
-- A test change is acceptable when it follows an authorized requirement change or corrects a defective oracle.
-- Reject unjustified weakening of a still-valid expectation: removed assertions, skipped or deleted tests, a lowered threshold, or a new suppression whose only effect is to silence a failure.
-- Apply [test reuse and retirement](../../references/simplicity.md#test-reuse-and-retirement). Flag duplicate additions and tests the change supersedes. For a deletion, cite the authorized behavior removal or the surviving coverage that catches each still-supported failure.
-- Green tests do not close a requirement the tests do not exercise.
+For Standards and Spec, inspect tests and checks the diff changed. Reject unjustified weakening of a still-valid expectation: removed assertions, skipped or deleted tests, a lowered threshold, or a new suppression whose only effect is to silence a failure. Green tests do not close a requirement the tests do not exercise. Apply the [test-change rules](references/test-change-rules.md) for the remaining cases.
 
 ### 5. Return the axes
 

@@ -86,7 +86,7 @@ Decompose the question into 2–4 parallel exploration angles, each a distinct s
 
 Narrow questions: 2 explorers is fine. Broad subsystems: up to 4.
 
-If the host supports subagents, spawn all explorers in a single message, read-only. Use the `how explorer` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. Each explorer gets [explorer-prompt.md](references/explorer-prompt.md) plus its slice. If the host does not, run the same slices sequentially in this context. Omit `model` when the host cannot choose one.
+If the host supports subagents, spawn all explorers in a single message, read-only. Bind the `how explorer` role ([model roles](../../references/skill-composition.md#model-roles)). Each explorer gets [explorer-prompt.md](references/explorer-prompt.md) plus its slice. If the host does not, run the same slices sequentially in this context.
 
 Explorers follow [explorer-prompt.md](references/explorer-prompt.md) and return that structured output:
 
@@ -101,7 +101,7 @@ Then proceed to Step 3.
 
 ### Step 2b. Direct explain (simple questions)
 
-Explore and explain in one pass, read-only, still covering entrypoint, flow, state, boundaries, and unknowns. Use [explainer-prompt.md](references/explainer-prompt.md) for communication style and output format. If the host supports a read-only subagent, you may use one with the `how explainer` role in [host capabilities](../../references/host-capabilities.md), following its selection procedure, including a rejected slug. Otherwise do the work here. Omit `model` when the host cannot choose one.
+Explore and explain in one pass, read-only, still covering entrypoint, flow, state, boundaries, and unknowns. Use [explainer-prompt.md](references/explainer-prompt.md) for communication style and output format. If the host supports a read-only subagent, you may use one with the `how explainer` role ([model roles](../../references/skill-composition.md#model-roles)). Otherwise do the work here.
 
 Proceed to Step 4.
 
@@ -131,48 +131,7 @@ Follow this structure, adapted to the question. Not every section is needed.
 
 ## Critique mode
 
-Not the default. Use it when existing structure is questionable, architectural constraints matter, the user asks whether the design is good, or a redesign is being evaluated. Ordinary "how does this work?" stays in explain mode.
-
-```text
-Explain first
-        →
-Independent critique
-        →
-Architecture concerns
-        →
-Tradeoffs
-        →
-Judgment
-```
-
-### Step 1. Explain first
-
-Run the full explain flow above. You must understand the architecture before critiquing it.
-
-### Step 2. Independent critique
-
-After the explanation is complete, obtain independent critiques when the host supports it. Prefer diverse model families if the host can select models. Otherwise use independent agent contexts, or say that independent multi-model critique is unavailable.
-
-Each critic gets the explanation, relevant file paths, [critic-prompt.md](references/critic-prompt.md), and [critique-rubric.md](references/critique-rubric.md).
-
-### Step 3. Architecture concerns
-
-Collect structural issues: wrong boundaries, dishonest data models, coupling that will block change, complexity that does not earn its keep. Ignore line-level nits.
-
-### Step 4. Tradeoffs
-
-For each surviving concern, say what the current design buys and what it costs. Do not recommend a rewrite without showing the problem.
-
-### Step 5. Lead judgment
-
-Categorize findings:
-
-- **Act on.** Architectural problems worth fixing now
-- **Consider.** Real concerns, cost/benefit unclear
-- **Noted.** Valid observations, low priority
-- **Dismissed.** Wrong, missing context, or style preference
-
-Present the explanation first, then the critique. Someone who just wants to understand the system shouldn't wade through critique.
+Not the default. Use it when existing structure is questionable, architectural constraints matter, the user asks whether the design is good, or a redesign is being evaluated. Ordinary "how does this work?" stays in explain mode. Explain first, then read [critique mode](references/critique-mode.md) and follow it.
 
 ## Constraints
 

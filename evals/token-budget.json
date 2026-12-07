@@ -193,11 +193,11 @@
     "skill_listing": 821,
     "skills": {
       "architect": {
-        "body": 1241,
+        "body": 1227,
         "linked": 2289
       },
       "arena": {
-        "body": 749,
+        "body": 698,
         "linked": 0
       },
       "blast-radius": {
@@ -209,8 +209,8 @@
         "linked": 550
       },
       "code-review": {
-        "body": 2474,
-        "linked": 0
+        "body": 2130,
+        "linked": 603
       },
       "codebase-design": {
         "body": 916,
@@ -250,18 +250,18 @@
       },
       "hillclimb": {
         "body": 263,
-        "linked": 1241
+        "linked": 1216
       },
       "how": {
-        "body": 2194,
-        "linked": 2820
+        "body": 1800,
+        "linked": 3210
       },
       "improve-codebase-architecture": {
         "body": 1435,
         "linked": 700
       },
       "interrogate": {
-        "body": 1338,
+        "body": 1316,
         "linked": 4434
       },
       "investigate": {
@@ -298,7 +298,7 @@
       },
       "performance": {
         "body": 328,
-        "linked": 1009
+        "linked": 984
       },
       "prototype": {
         "body": 560,
@@ -309,7 +309,7 @@
         "linked": 0
       },
       "reflect": {
-        "body": 1473,
+        "body": 1466,
         "linked": 4785
       },
       "refresh-model-routing": {
@@ -333,7 +333,7 @@
         "linked": 0
       },
       "swarm": {
-        "body": 1224,
+        "body": 1180,
         "linked": 0
       },
       "tdd": {
@@ -365,7 +365,7 @@
         "linked": 0
       },
       "why": {
-        "body": 1869,
+        "body": 1818,
         "linked": 13945
       },
       "writing-for-agents": {
@@ -375,6 +375,8 @@
     }
   },
   "raises": {
-    "skills.diagnosing-bugs.body": "Phase 1.2 moved the known-environmental-failure clause from the always-loaded description into the body; the always-loaded cost fell by more than the body grew."
+    "skills.diagnosing-bugs.body": "Phase 1.2 moved the known-environmental-failure clause from the always-loaded description into the body; the always-loaded cost fell by more than the body grew.",
+    "skills.code-review.linked": "Phase 2.2 moved the parallel-review procedure, smell baseline, and test-change rules from the body into references; body load fell, branch load is body plus the linked file.",
+    "skills.how.linked": "Phase 2.1 moved critique mode from the body into references/critique-mode.md; it loads only on the critique branch."
   }
 }

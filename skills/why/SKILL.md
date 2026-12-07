@@ -92,7 +92,7 @@ Source control is always spawned. For the others, skip only with a written justi
 
 "I doubt long-form docs would have this" is not sufficient. Run the search; let the null result speak.
 
-If the host supports subagents, spawn one investigator per available category using [investigator-prompt.md](references/investigator-prompt.md) and the matching [sources](references/source-playbook.md) playbook. Use the `why investigators` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. If not, search the same categories sequentially. Omit `model` when the host cannot choose one. Do not collapse every category into one vague search.
+If the host supports subagents, spawn one investigator per available category using [investigator-prompt.md](references/investigator-prompt.md) and the matching [sources](references/source-playbook.md) playbook. Bind the `why investigators` role ([model roles](../../references/skill-composition.md#model-roles)). If not, search the same categories sequentially. Do not collapse every category into one vague search.
 
 Give investigators the code anchor and the original question. If the target looks defensive (retries, timeouts, rate limits, flags, OOM handlers), also load [incident-postmortem.md](references/sources/incident-postmortem.md).
 
@@ -100,7 +100,7 @@ Give investigators the code anchor and the original question. If the target look
 
 Synthesize with [synthesizer-prompt.md](references/synthesizer-prompt.md) and [epistemics.md](references/epistemics.md). Separate "what we know" from "what we're inferring." Include null-result sources.
 
-If the host supports a synthesizer subagent, use it with the `why synthesizer` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. Otherwise synthesize here. Omit `model` when the host cannot choose one. Do not rewrite confidence language to sound more authoritative.
+If the host supports a synthesizer subagent, use it with the `why synthesizer` role ([model roles](../../references/skill-composition.md#model-roles)). Otherwise synthesize here. Do not rewrite confidence language to sound more authoritative.
 
 ## Step 5. Present
 

@@ -115,8 +115,10 @@ test("writing workflows compose swarm through per-slice review before integratio
 
 test("code-review uses swarm for read-only review assignments", () => {
   const skill = readFileSync(join(root, "skills/code-review/SKILL.md"), "utf8");
-  assert.match(skill, /\.\.\/swarm\/SKILL\.md\) when two or more read-only review assignments/);
-  assert.match(skill, /same captured diff and \[review packet\]/);
+  const parallel = readFileSync(join(root, "skills/code-review/references/parallel-review.md"), "utf8");
+  assert.match(skill, /two or more read-only review assignments[^\n]*\[parallel review\]\(references\/parallel-review\.md\)/);
+  assert.match(parallel, /\.\.\/\.\.\/swarm\/SKILL\.md\) when two or more read-only review assignments/);
+  assert.match(parallel, /same captured diff and \[review packet\]/);
 });
 
 test("research returns findings in chat and does not write knowledge by default", () => {

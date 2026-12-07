@@ -15,6 +15,10 @@ how → observe → domain-modeling → wayfinder → architect
 
 That would be a failure. Ketchup, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
 
+## Model roles
+
+A skill that names a model role (`how explorer`, `arena runners`, `swarm workers`) binds a model only when `.methodrail/MODELS.yaml` exists or the user asked for a model choice. Then read [host capabilities](host-capabilities.md#model-roles) and follow its selection procedure, including for a rejected slug. Otherwise omit `model` and keep the host default. Omit `model` too when the host cannot choose one. Spawn a subagent only when the calling skill already justified one.
+
 ## One workflow owner at a time
 
 `/develop` owns the feature lifecycle. Inside it, `wayfinder`, `architect`, `prototype`, `tdd`, and `swarm` are bounded operators. They must not independently restart another full development lifecycle. Under `develop`, `architect` returns alternatives, a recommendation, and unresolved questions; it does not implement. [Simplicity](simplicity.md) supplies the shared procedure for substantive implementation, complexity assessment, and change-created cleanup. For mechanical edits, apply only comment discipline and change-created cleanup.
