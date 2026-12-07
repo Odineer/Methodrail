@@ -27,7 +27,7 @@ One clear paragraph: what this change or design is trying to accomplish. Draw it
 
 ## Step 3. Spawn reviewers
 
-Launch three reviewers, A, B, and C, in a single message when the host supports parallel subagents. Use the `interrogate reviewers` role in [host capabilities](../../references/host-capabilities.md) in that order, and follow its selection procedure, including a rejected slug. If multi-model is unavailable, use independent agent contexts. If neither is available, say so and do not fake independence. Omit `model` when the host cannot choose one.
+Launch three reviewers, A, B, and C, in a single message when the host supports parallel subagents. Bind the `interrogate reviewers` role to A, B, and C in that order ([model roles](../../references/skill-composition.md#model-roles)). If multi-model is unavailable, use independent agent contexts. If neither is available, say so and do not fake independence.
 
 When the host can isolate, give each reviewer its own worktree and copy the uncommitted scope into it. The reviewer runs only there. When the host cannot isolate, say so. The proof is still a real run, and it leaves the product tree unchanged.
 

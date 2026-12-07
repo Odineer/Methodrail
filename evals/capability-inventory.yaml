@@ -1,0 +1,736 @@
+note: Pre-v0.11 capability inventory. Never edit capabilities. Record changes in moves, owner_changes, capability_renames and removed, each with a reason.
+capabilities:
+- capability: Project harness init
+  owner: methodrail-init
+  procedures:
+  - file: skills/methodrail-init/SKILL.md
+    anchors:
+    - Workflow
+    - Output constraints
+    - Progressive disclosure
+    - Neighbors
+    - Completion
+  - file: skills/methodrail-init/references/artifact-interoperability.md
+    anchors: []
+  - file: skills/methodrail-init/references/completion-checklist.md
+    anchors: []
+  - file: skills/methodrail-init/references/control-investigation.md
+    anchors: []
+  - file: skills/methodrail-init/references/control-maintenance.md
+    anchors: []
+  - file: skills/methodrail-init/references/harness-location.md
+    anchors: []
+  - file: skills/methodrail-init/references/information-roi.md
+    anchors: []
+  - file: skills/methodrail-init/references/integrations.md
+    anchors: []
+  - file: skills/methodrail-init/references/merge-semantics.md
+    anchors: []
+  - file: skills/methodrail-init/references/optional-artifacts.md
+    anchors: []
+  - file: skills/methodrail-init/references/project-template.md
+    anchors: []
+  - file: skills/methodrail-init/references/repository-interview.md
+    anchors: []
+- capability: Task-based model policy
+  owner: refresh-model-routing
+  procedures:
+  - file: skills/refresh-model-routing/SKILL.md
+    anchors:
+    - When
+    - Workflow
+    - Offline and restricted hosts
+    - Neighbors
+  - file: skills/refresh-model-routing/references/schema.md
+    anchors: []
+- capability: Existing-system investigation
+  owner: investigate
+  procedures:
+  - file: skills/investigate/SKILL.md
+    anchors:
+    - Workflow
+    - Constraints
+    - Done when
+    - Neighbors
+- capability: Feature delivery
+  owner: develop
+  procedures:
+  - file: skills/develop/SKILL.md
+    anchors:
+    - Cheap path first
+    - Workflow
+    - Constraints
+    - Verification
+    - Done when
+    - Neighbors
+- capability: Failure diagnosis and fix
+  owner: debug
+  procedures:
+  - file: skills/debug/SKILL.md
+    anchors:
+    - Workflow
+    - Verification
+    - Constraints
+    - Done when
+    - Neighbors
+- capability: Behavior-preserving reduction across selected targets
+  owner: simplify
+  procedures:
+  - file: skills/simplify/SKILL.md
+    anchors:
+    - Workflow
+    - Delegation
+    - Constraints
+    - Done when
+    - Neighbors
+- capability: Scope-wide comment clearing with constraints encoded before deletion
+  owner: clear-comments
+  procedures:
+  - file: skills/clear-comments/SKILL.md
+    anchors:
+    - Scope
+    - Steps
+    - Keeping comments out
+    - Constraints
+    - Neighbors
+  - file: skills/clear-comments/references/classifier.md
+    anchors: []
+- capability: Evidence-backed project maintenance
+  owner: maintain-project
+  procedures:
+  - file: skills/maintain-project/SKILL.md
+    anchors:
+    - Inputs
+    - Invocation
+    - Scope
+    - Procedure
+    - Outputs
+    - Ownership
+    - Neighbors
+  - file: skills/maintain-project/references/discovery.md
+    anchors: []
+  - file: skills/maintain-project/references/repair.md
+    anchors: []
+- capability: Change review workflow
+  owner: methodrail-review
+  procedures:
+  - file: skills/methodrail-review/SKILL.md
+    anchors:
+    - Workflow
+    - Constraints
+    - Done when
+    - Neighbors
+- capability: Current codebase understanding
+  owner: how
+  procedures:
+  - file: skills/how/SKILL.md
+    anchors:
+    - Before expensive exploration
+    - Explain mode
+    - Critique mode
+    - Constraints
+    - Neighbors
+    - Done when
+  - file: skills/how/references/critic-prompt.md
+    anchors: []
+  - file: skills/how/references/critique-rubric.md
+    anchors: []
+  - file: skills/how/references/explainer-prompt.md
+    anchors: []
+  - file: skills/how/references/explorer-prompt.md
+    anchors: []
+- capability: Historical motivation
+  owner: why
+  procedures:
+  - file: skills/why/SKILL.md
+    anchors:
+    - Operating posture
+    - Core epistemics
+    - Step 1. Understand the target and the question
+    - Step 2. Establish the code anchor
+    - Cheap path
+    - Step 3. Search evidence categories (default posture)
+    - Step 4. Synthesize
+    - Step 5. Present
+    - Common failure modes
+    - Neighbors
+    - Done when
+  - file: skills/why/references/epistemics.md
+    anchors: []
+  - file: skills/why/references/investigator-prompt.md
+    anchors: []
+  - file: skills/why/references/source-playbook.md
+    anchors: []
+  - file: skills/why/references/sources/code-archaeology.md
+    anchors: []
+  - file: skills/why/references/sources/databricks.md
+    anchors: []
+  - file: skills/why/references/sources/datadog.md
+    anchors: []
+  - file: skills/why/references/sources/incident-postmortem.md
+    anchors: []
+  - file: skills/why/references/sources/linear.md
+    anchors: []
+  - file: skills/why/references/sources/notion.md
+    anchors: []
+  - file: skills/why/references/sources/sentry.md
+    anchors: []
+  - file: skills/why/references/sources/slack.md
+    anchors: []
+  - file: skills/why/references/synthesizer-prompt.md
+    anchors: []
+- capability: Live behavior
+  owner: observe
+  procedures:
+  - file: skills/observe/SKILL.md
+    anchors:
+    - Problem
+    - Observed failure
+    - When to activate
+    - When not to activate
+    - Required context
+    - Method
+    - Permitted evidence
+    - Side effects
+    - Completion
+    - Artifacts
+    - What survives
+    - Evaluation
+    - Neighbors
+- capability: External/reference research
+  owner: research
+  procedures:
+  - file: skills/research/SKILL.md
+    anchors:
+    - Method
+    - Neighbors
+- capability: Impact beyond the diff
+  owner: blast-radius
+  procedures:
+  - file: skills/blast-radius/SKILL.md
+    anchors:
+    - Don't trust your own writeup
+    - Steps
+    - What to hand back
+    - Neighbors
+- capability: Domain vocabulary and durable domain decisions
+  owner: domain-modeling
+  procedures:
+  - file: skills/domain-modeling/SKILL.md
+    anchors:
+    - Where the glossary lives
+    - During the session
+    - Neighbors
+  - file: skills/domain-modeling/references/ADR-FORMAT.md
+    anchors: []
+  - file: skills/domain-modeling/references/CONTEXT-FORMAT.md
+    anchors: []
+- capability: Ambiguous requirements interview
+  owner: grill-with-docs
+  procedures:
+  - file: skills/grill-with-docs/SKILL.md
+    anchors:
+    - Method
+    - Neighbors
+    - Done when
+  - file: skills/grill-with-docs/references/grilling.md
+    anchors: []
+- capability: Large uncertain planning
+  owner: wayfinder
+  procedures:
+  - file: skills/wayfinder/SKILL.md
+    anchors:
+    - Plan, don't do
+    - Refer by name
+    - The map
+    - Fog of war
+    - Invocation
+    - Neighbors
+    - Done when
+- capability: Empirical experiment
+  owner: prototype
+  procedures:
+  - file: skills/prototype/SKILL.md
+    anchors:
+    - Evidence record
+    - Pick a branch
+    - Rules
+    - Neighbors
+  - file: skills/prototype/references/LOGIC.md
+    anchors: []
+  - file: skills/prototype/references/UI.md
+    anchors: []
+  - file: skills/prototype/references/pstack-playbook.md
+    anchors: []
+- capability: Architecture decision exercise
+  owner: architect
+  procedures:
+  - file: skills/architect/SKILL.md
+    anchors:
+    - Start
+    - 'Phase A: Ground the problem'
+    - 'Phase B: Sketch'
+    - 'Phase C: Agree'
+    - 'Phase D: Implement against the sketch'
+    - 'Phase E: Scrap when the architecture is wrong'
+    - Outputs
+    - Neighbors
+  - file: skills/architect/references/design-red-flags.md
+    anchors: []
+  - file: skills/architect/references/rationale-template.md
+    anchors: []
+  - file: skills/architect/references/runner-prompt.md
+    anchors: []
+- capability: Deep-module design vocabulary
+  owner: codebase-design
+  procedures:
+  - file: skills/codebase-design/SKILL.md
+    anchors:
+    - Glossary
+    - Deep vs shallow
+    - Principles
+    - Designing for testability
+    - Rejected framings
+    - Going deeper
+    - Neighbors
+  - file: skills/codebase-design/references/DEEPENING.md
+    anchors: []
+  - file: skills/codebase-design/references/DESIGN-IT-TWICE.md
+    anchors: []
+- capability: Codebase-wide architecture survey and candidate selection
+  owner: improve-codebase-architecture
+  procedures:
+  - file: skills/improve-codebase-architecture/SKILL.md
+    anchors:
+    - Parent phase
+    - Process
+    - Neighbors
+  - file: skills/improve-codebase-architecture/references/HTML-REPORT.md
+    anchors: []
+- capability: Test-first implementation
+  owner: tdd
+  procedures:
+  - file: skills/tdd/SKILL.md
+    anchors:
+    - What a good test is
+    - 'Seams: where tests go'
+    - Anti-patterns
+    - Rules of the loop
+    - Pressure resistance
+    - Bug fixes
+    - Neighbors
+  - file: skills/tdd/references/mocking.md
+    anchors: []
+  - file: skills/tdd/references/superpowers-writing-good-tests.md
+    anchors: []
+  - file: skills/tdd/references/tests.md
+    anchors: []
+- capability: Baseline bug diagnosis
+  owner: diagnosing-bugs
+  procedures:
+  - file: skills/diagnosing-bugs/SKILL.md
+    anchors:
+    - Redact
+    - Iron rules
+    - 'Phase 1: Build a feedback loop'
+    - 'Phase 2: Reproduce + minimise'
+    - 'Phase 3: Hypothesise'
+    - 'Phase 4: Instrument'
+    - 'Phase 5: Fix + regression test'
+    - 'Phase 6: Cleanup and final verification'
+    - Pressure resistance
+    - Escalation
+    - Neighbors
+  - file: skills/diagnosing-bugs/references/condition-based-waiting.md
+    anchors: []
+  - file: skills/diagnosing-bugs/references/defense-in-depth.md
+    anchors: []
+  - file: skills/diagnosing-bugs/references/root-cause-tracing.md
+    anchors: []
+- capability: Completion verification
+  owner: verify-change
+  procedures:
+  - file: skills/verify-change/SKILL.md
+    anchors:
+    - The iron law
+    - The gate function
+    - Reuse project verification
+    - What counts as evidence
+    - Common failures
+    - Red flags — STOP
+    - Rationalization prevention
+    - When to apply
+    - Neighbors
+  - file: skills/verify-change/references/superpowers-verification-before-completion.md
+    anchors: []
+- capability: 'Diff review: Standards, Spec, and Maintainability'
+  owner: code-review
+  procedures:
+  - file: skills/code-review/SKILL.md
+    anchors:
+    - Process
+    - Neighbors
+- capability: Assessment and requested repair of received review findings
+  owner: receiving-code-review
+  procedures:
+  - file: skills/receiving-code-review/SKILL.md
+    anchors: []
+- capability: Adversarial independent review
+  owner: interrogate
+  procedures:
+  - file: skills/interrogate/SKILL.md
+    anchors:
+    - Step 1. Determine scope
+    - Step 2. State the intent
+    - Step 3. Spawn reviewers
+    - Step 4. Synthesize
+    - Step 5. Lead judgment
+    - Output
+    - Neighbors
+  - file: skills/interrogate/references/code-quality-review.md
+    anchors: []
+  - file: skills/interrogate/references/lead-judgment.md
+    anchors: []
+  - file: skills/interrogate/references/reviewer-prompt.md
+    anchors: []
+  - file: skills/interrogate/references/rubric.md
+    anchors: []
+- capability: Competing candidates
+  owner: arena
+  procedures:
+  - file: skills/arena/SKILL.md
+    anchors:
+    - Start
+    - 'Phase A: Frame'
+    - 'Phase B: Fan out'
+    - 'Phase C: Cross-judge'
+    - 'Phase D: Pick a base'
+    - 'Phase E: Graft'
+    - 'Phase F: Verify'
+    - Outputs
+    - Neighbors
+- capability: Partitioned parallel work
+  owner: swarm
+  procedures:
+  - file: skills/swarm/SKILL.md
+    anchors:
+    - Start
+    - 'Phase A: Frame'
+    - 'Phase B: Fan out'
+    - 'Phase C: Aggregate'
+    - 'Phase D: Report'
+    - Implementation slices
+    - Neighbors
+- capability: Durable spec from resolved intent
+  owner: to-spec
+  procedures:
+  - file: skills/to-spec/SKILL.md
+    anchors:
+    - Process
+    - Spec template
+    - Problem Statement
+    - Solution
+    - User Stories
+    - Implementation Decisions
+    - Testing Decisions
+    - Acceptance Criteria
+    - Boundaries
+    - Out of Scope
+    - Further Notes
+    - Neighbors
+- capability: Tracer-bullet tickets
+  owner: to-tickets
+  procedures:
+  - file: skills/to-tickets/SKILL.md
+    anchors:
+    - Process
+    - Neighbors
+- capability: Live-process instrumentation
+  owner: runtime-forensics
+  procedures:
+  - file: skills/runtime-forensics/SKILL.md
+    anchors:
+    - Neighbors
+  - file: skills/runtime-forensics/references/playbook.md
+    anchors: []
+- capability: Captured artifact diagnosis
+  owner: trace-forensics
+  procedures:
+  - file: skills/trace-forensics/SKILL.md
+    anchors:
+    - Neighbors
+  - file: skills/trace-forensics/references/playbook.md
+    anchors: []
+- capability: Measured perf investigation
+  owner: performance
+  procedures:
+  - file: skills/performance/SKILL.md
+    anchors:
+    - Neighbors
+  - file: skills/performance/references/playbook.md
+    anchors: []
+- capability: Iterative metric optimization
+  owner: hillclimb
+  procedures:
+  - file: skills/hillclimb/SKILL.md
+    anchors:
+    - Neighbors
+  - file: skills/hillclimb/references/playbook.md
+    anchors: []
+- capability: Rendered visual equivalence
+  owner: visual-parity
+  procedures:
+  - file: skills/visual-parity/SKILL.md
+    anchors:
+    - Neighbors
+  - file: skills/visual-parity/references/playbook.md
+    anchors: []
+- capability: Project verify skill generation
+  owner: create-verification-skill
+  procedures:
+  - file: skills/create-verification-skill/SKILL.md
+    anchors:
+    - Discovery
+    - Application
+    - 1. Interview the repo, not the user
+    - 2. Generate the skill
+    - 3. Seed the feature map
+    - 4. Prove the generated skill before handing it over
+    - 5. Offer the maintenance loop
+    - Neighbors
+  - file: skills/create-verification-skill/references/feature-map-example/README.md
+    anchors: []
+  - file: skills/create-verification-skill/references/feature-map-example/create-note.md
+    anchors: []
+  - file: skills/create-verification-skill/references/feature-map-example/glossary.md
+    anchors: []
+  - file: skills/create-verification-skill/references/feature-map-example/search.md
+    anchors: []
+- capability: Verify-skill upkeep
+  owner: maintain-verification-skill
+  procedures:
+  - file: skills/maintain-verification-skill/SKILL.md
+    anchors:
+    - Action and coverage
+    - Outcomes
+    - Edit scope
+    - Failure classes
+    - No verification skill
+    - Task-scoped pass
+    - Full audit
+    - Neighbors
+- capability: Compact decision trail
+  owner: show-me-your-work
+  procedures:
+  - file: skills/show-me-your-work/SKILL.md
+    anchors:
+    - The format
+    - Where it lives
+    - Rules
+    - Audit
+    - Neighbors
+  - file: skills/show-me-your-work/references/decision-log-template.tsv
+    anchors: []
+- capability: Session lessons as candidates
+  owner: reflect
+  procedures:
+  - file: skills/reflect/SKILL.md
+    anchors:
+    - Process
+    - Neighbors
+  - file: skills/reflect/references/divergent-reviewer.md
+    anchors: []
+  - file: skills/reflect/references/judgment-reviewer.md
+    anchors: []
+  - file: skills/reflect/references/synthesizer.md
+    anchors: []
+  - file: skills/reflect/references/tooling-reviewer.md
+    anchors: []
+- capability: Human catch-up
+  owner: ketchup
+  procedures:
+  - file: skills/ketchup/SKILL.md
+    anchors:
+    - Window
+    - Read-only collection
+    - Reply
+    - Neighbors
+- capability: Formal check creation
+  owner: create-formal-verification-skill
+  procedures:
+  - file: skills/create-formal-verification-skill/SKILL.md
+    anchors:
+    - Authorization
+    - Procedure
+    - Hand-off
+    - Neighbors
+- capability: Formal check upkeep
+  owner: maintain-formal-verification-skill
+  procedures:
+  - file: skills/maintain-formal-verification-skill/SKILL.md
+    anchors:
+    - Action and coverage
+    - Alignment
+    - Report
+    - Neighbors
+- capability: Cross-session continuity
+  owner: handoff
+  procedures:
+  - file: skills/handoff/SKILL.md
+    anchors:
+    - Where to write it
+    - What to include
+    - What not to duplicate
+    - Redaction
+    - Completion
+    - Neighbors
+- capability: Agent-facing document design
+  owner: writing-for-agents
+  procedures:
+  - file: skills/writing-for-agents/SKILL-MECHANICS.md
+    anchors: []
+  - file: skills/writing-for-agents/SKILL.md
+    anchors:
+    - Context pointers
+    - The two loads
+    - Information hierarchy
+    - Steps and completion criteria
+    - When to split
+    - Leading words
+    - Pruning
+    - Methodrail constraints
+    - Neighbors
+owner_changes:
+- capability: Codebase-wide architecture survey and candidate selection
+  to: architecture-survey
+  reason: Phase 4 rename improve-codebase-architecture -> architecture-survey (naming rules D7).
+- capability: Assessment and requested repair of received review findings
+  to: review-feedback
+  reason: Phase 4 rename receiving-code-review -> review-feedback (naming rules D7).
+- capability: Compact decision trail
+  to: decision-log
+  reason: Phase 4 rename show-me-your-work -> decision-log (naming rules D7).
+- capability: Human catch-up
+  to: catch-up
+  reason: Phase 4 rename ketchup -> catch-up (naming rules D7).
+- capability: 'Diff review: Standards, Spec, and Maintainability'
+  to: methodrail-review
+  reason: Phase 4.3 merged code-review into methodrail-review.
+- capability: Baseline bug diagnosis
+  to: debug
+  reason: Phase 4.1 merged diagnosing-bugs into debug (D1). The diagnosis loop is the body of debug.
+- capability: Measured perf investigation
+  to: measure
+  reason: Phase 4.2 merged performance into measure (D2).
+- capability: Iterative metric optimization
+  to: measure
+  reason: Phase 4.2 merged hillclimb into measure (D2).
+- capability: Live-process instrumentation
+  to: measure
+  reason: Phase 4.2 merged runtime-forensics into measure (D2).
+- capability: Captured artifact diagnosis
+  to: measure
+  reason: Phase 4.2 merged trace-forensics into measure (D2).
+- capability: Existing-system investigation
+  to: how
+  reason: Phase 4.4 retired investigate. Its procedure is references/investigation.md, linked from how and the family invariant.
+- capability: Rendered visual equivalence
+  to: verify-change
+  reason: Phase 4.5 folded visual-parity into verify-change as its visual-claims branch.
+capability_renames: []
+moves:
+- file: skills/improve-codebase-architecture/SKILL.md
+  to_file: skills/architecture-survey/SKILL.md
+  reason: Phase 4 rename improve-codebase-architecture -> architecture-survey.
+- file: skills/improve-codebase-architecture/references/HTML-REPORT.md
+  to_file: skills/architecture-survey/references/HTML-REPORT.md
+  reason: Phase 4 rename improve-codebase-architecture -> architecture-survey.
+- file: skills/receiving-code-review/SKILL.md
+  to_file: skills/review-feedback/SKILL.md
+  reason: Phase 4 rename receiving-code-review -> review-feedback.
+- file: skills/show-me-your-work/SKILL.md
+  to_file: skills/decision-log/SKILL.md
+  reason: Phase 4 rename show-me-your-work -> decision-log.
+- file: skills/show-me-your-work/references/decision-log-template.tsv
+  to_file: skills/decision-log/references/decision-log-template.tsv
+  reason: Phase 4 rename show-me-your-work -> decision-log.
+- file: skills/ketchup/SKILL.md
+  to_file: skills/catch-up/SKILL.md
+  reason: Phase 4 rename ketchup -> catch-up.
+- file: skills/code-review/SKILL.md
+  to_file: skills/methodrail-review/SKILL.md
+  reason: Phase 4.3 merged code-review into methodrail-review.
+- file: skills/diagnosing-bugs/SKILL.md
+  to_file: skills/debug/SKILL.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/condition-based-waiting.md
+  to_file: skills/debug/references/condition-based-waiting.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/defense-in-depth.md
+  to_file: skills/debug/references/defense-in-depth.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/root-cause-tracing.md
+  to_file: skills/debug/references/root-cause-tracing.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/performance/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged performance into measure.
+- file: skills/performance/references/playbook.md
+  to_file: skills/measure/references/performance.md
+  reason: Phase 4.2 merged performance into measure; the playbook text is unchanged.
+- file: skills/hillclimb/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged hillclimb into measure.
+- file: skills/hillclimb/references/playbook.md
+  to_file: skills/measure/references/hillclimb.md
+  reason: Phase 4.2 merged hillclimb into measure; the playbook text is unchanged.
+- file: skills/runtime-forensics/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged runtime-forensics into measure.
+- file: skills/runtime-forensics/references/playbook.md
+  to_file: skills/measure/references/runtime-forensics.md
+  reason: Phase 4.2 merged runtime-forensics into measure; the playbook text is unchanged.
+- file: skills/trace-forensics/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged trace-forensics into measure.
+- file: skills/trace-forensics/references/playbook.md
+  to_file: skills/measure/references/trace-forensics.md
+  reason: Phase 4.2 merged trace-forensics into measure; the playbook text is unchanged.
+- file: skills/investigate/SKILL.md
+  to_file: references/investigation.md
+  reason: Phase 4.4 retired investigate; the procedure is unchanged apart from relative links.
+- file: skills/visual-parity/SKILL.md
+  to_file: skills/verify-change/SKILL.md
+  reason: Phase 4.5 folded visual-parity into verify-change. Its rules are the Visual claims section.
+- file: skills/visual-parity/references/playbook.md
+  to_file: skills/verify-change/references/visual-claims.md
+  reason: Phase 4.5 moved the playbook unchanged.
+removed:
+- file: skills/debug/SKILL.md
+  anchor: Workflow
+  reason: Phase 4.1 merged diagnosing-bugs into debug. The ten-step workflow no longer delegates to a second skill. Its steps are in Start, Phase 5 (regression and domain updates), and Phase 6 (scope, review, verification, report).
+- file: skills/observe/SKILL.md
+  anchor: Evaluation
+  reason: Phase 1.5 maintainer note in a runtime body; routing and negative cases live in skills/observe/evals, and the no-relabel rule stays in Method.
+- file: skills/observe/SKILL.md
+  anchor: Observed failure
+  reason: Phase 1.5 template heading restating the Problem section.
+- file: skills/methodrail-review/SKILL.md
+  anchor: Constraints
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review. Its rules are in Standalone review steps 4 to 7.
+- file: skills/methodrail-review/SKILL.md
+  anchor: Done when
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review. Its rules are in Standalone review steps 4 to 7.
+anchor_renames:
+- file: skills/diagnosing-bugs/SKILL.md
+  from: 'Phase 6: Cleanup and final verification'
+  to: 'Phase 6: Scope, review, cleanup, and final verification'
+  reason: Phase 4.1 moved the v0.10 debug workflow steps (scope assessment, review, final verification, report) into Phase 6.
+- file: skills/why/SKILL.md
+  from: Step 3. Search evidence categories (default posture)
+  to: Step 3. Search evidence categories (fan-out)
+  reason: Phase 3.2 makes the cheap path the default; the fan-out procedure is unchanged.
+- file: skills/methodrail-review/SKILL.md
+  from: Workflow
+  to: Standalone review
+  reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review.

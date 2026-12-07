@@ -1,6 +1,80 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — 2026-12-07
+
+Make Methodrail smaller, cheaper to route, and easier to name, without removing a capability. Forty-five skills become thirty-eight: overlapping ones merge under one owner, four names change to say what the skill does, and the rest stay as they were. Every pre-v0.11 capability still has an owner and a procedure, checked by `tests/capability-inventory.test.ts`. **This release is breaking for anyone who types an old slash command.** Recorded eval runs keep scoring: `src/retired-skills.ts` maps each old name to its new owner.
+
+### Migration
+
+| Old | New | Claude Code | Notes |
+|---|---|---|---|
+| `diagnosing-bugs` | `debug` | `/methodrail:debug` | `debug` is now model-invocable and holds the diagnosis loop and the fix workflow. Its trigger text covers broken, failing, flaky, and slow code |
+| `performance`, `hillclimb`, `runtime-forensics`, `trace-forensics` | `measure` | `/methodrail:measure` | Explicit. One branch table; each playbook moved unchanged to `skills/measure/references/` |
+| `code-review` | `methodrail-review` | `/methodrail:methodrail-review` | Now model-invocable. Retiring `code-review` removes the clash with Claude Code's bundled skill |
+| `investigate` | `references/investigation.md` | reached through `how` | The procedure is unchanged. `how` links it and the always-loaded rule names it |
+| `visual-parity` | the Visual claims section of `verify-change` | `/methodrail:verify-change` | The playbook is `skills/verify-change/references/visual-claims.md` |
+| `receiving-code-review` | `review-feedback` | `/methodrail:review-feedback` | Rename |
+| `ketchup` | `catch-up` | `/methodrail:catch-up` | Rename |
+| `show-me-your-work` | `decision-log` | `/methodrail:decision-log` | Rename |
+| `improve-codebase-architecture` | `architecture-survey` | `/methodrail:architecture-survey` | Rename |
+
+On Claude Code, Claude's bundled `simplify` still wins the bare name; type `/methodrail:simplify`.
+
+### Token figures
+
+Estimates at 4 characters per token, from `npm run budget`; every ceiling is at or below its starting value or carries a recorded reason in `evals/token-budget.json`.
+
+| | v0.10.0 | v0.11.0 |
+|---|---:|---:|
+| always-loaded layer | 1818 | 1219 |
+| of which the invariant | 427 | 425 |
+| of which the skill listing | 1391 | 794 |
+| all skill bodies | 52649 | 50746 |
+| all linked references | 61507 | 62903 |
+
+The always-loaded layer falls by a third. Skill bodies fall a little overall and the linked references grow, because Phases 1 and 2 moved text from bodies into references that load only on the branch that needs them. Phase 5's link-first-mention rule added about 140 relative links, so some bodies grew past their v0.10.0 size, `develop` (+137 tokens) and `simplify` (+84) the most. Each growth is a recorded raise in `evals/token-budget.json`. The per-conversation median load was not re-measured: it needs new ledger data.
+
+### Evidence status
+
+Constructed evals and the full test suite pass under `npm run check`. **No live battery has run.** The paired baseline battery (Phase 0.5), the Phase 3 and Phase 4 re-runs, and the Phase 6 ablation are `blocked`: no host access or model budget in this build. Z Code and Kimi Code behavior for model-invocable skills without `when_to_use` is conformance-tested only. Do not read this release as a measured behavior or cost improvement. See `evals/reports/v0.11-baseline.md` and `evals/reports/v0.11-always-loaded-layer.md`.
+
+### Phase 4 to 6 changes
+
+- Phase 4.1: `diagnosing-bugs` merged into `debug`. The loop, the iron rules, the pressure table, and the `root-cause-tracing`, `defense-in-depth`, and `condition-based-waiting` references stay; the two-scope assessment, review of a substantive fix, and verification maintenance became Phase 6 of the loop.
+- Phase 4.2: `performance`, `hillclimb`, `runtime-forensics`, and `trace-forensics` merged into the explicit `measure` skill with a four-way branch table and each mode's hard rules. `check-upstreams` now tracks one origin per `UPSTREAM.md` section, so every merged upstream playbook stays under drift review.
+- Phase 4.3: `code-review` merged into `methodrail-review`, now model-invocable.
+- Phase 4.4 and 4.5: `investigate` retired into `references/investigation.md`; `visual-parity` folded into `verify-change`.
+- Phase 4.6 to 4.9: four renames (table above).
+- Tiers: the capability map has a `tier` column. Nineteen skills are `extended`: installed, explicit-only, unchanged in capability, named only on the branch that applies, with upstream sync on demand. The promotion and demotion rule is in `evals/release-policy.yaml`.
+- Phase 5: validation enforces the naming rules (a `methodrail-` prefix allowlist, names up to 20 characters with the verification family and `refresh-model-routing` grandfathered, an intent-word description start, a 300-character description ceiling on model-invocable skills), a per-host first-party name table, and that the first prose mention of another skill is a relative link. `docs/install.md` gains a plugin-overlap section and the README shows `/methodrail:simplify`.
+- Phase 6: recorded as blocked; no always-loaded text was cut for lack of evidence.
+- Descriptions of `blast-radius`, `debug`, `observe`, `research`, `tdd`, and `verify-change` now lead with their intent word, and `how` carries "investigating the existing system". Live routing effects are unmeasured.
+
+Replace pressure wording with stopping rules (v0.11 Phase 3). Behavior-changing; every gate is kept.
+
+- `verify-change` keeps the iron law, the gate function, the claim table, and the reuse rule. "Skip any step = lying", "No exceptions", and the tiredness rows give way to a stopping rule: run the check that proves the claim after the last relevant edit, re-run only after a relevant change or a failure, then stop. READ now means the summary plus the full output of every failing test, through the repository's quiet reporter when one exists
+- `why` makes the cheap path the default and fans out over the evidence categories only when that is insufficient or contradictory, the question is broad, or the user asks. `code-review` and `develop` default to one local review pass; a separate reviewer or swarm review needs rigor 3 or higher, an explicit request, or a substantial independent slice. `develop` still runs `code-review` on every substantive change. `tdd` states the broad suite as once before the slice is done. A few hot-path prohibitions in `how`, `tdd`, and `domain-modeling` are stated as the target behavior
+- Five new constructed evals (reuse of an unchanged passing run, failures read in full, a narrow why question stays cheap, a high-rigor review keeps independence, an ordinary review stays local) and `tests/gate-wording.test.ts` guard the gates. The paired live battery that would show unchanged success and lower re-runs is blocked (no baseline exists); no cost or behavior improvement is claimed
+
+Move non-default branches into references (v0.11 Phase 2). No capability change.
+
+- `how` critique mode now lives in `skills/how/references/critique-mode.md`; the body keeps one trigger paragraph. `code-review` moves its parallel-review procedure, smell baseline, and test-change rules into `skills/code-review/references/`; the body keeps the three axes, the union-pinning procedure, the severity rule, and the weakened-test gate. Estimated body size falls by about 400 tokens for `how` and 340 for `code-review` (the references load only on their branch)
+- Model-role selection is one shared section in `references/skill-composition.md`; eleven role mentions in `how`, `why`, `arena`, `architect`, `swarm`, `interrogate`, `reflect`, `hillclimb`, and `performance` point at it instead of repeating the selection procedure. `host-capabilities.md` loads only when `.methodrail/MODELS.yaml` exists or the user asks for a model choice
+- `tests/reference-reach.test.ts` and two new behavioral evals (`how-critique-reference`, `code-review-test-change-rules`) check that each moved branch is still linked from the body and keeps its procedure. The evals are constructed; no live run has scored them
+
+Remove redundant skill text (v0.11 Phase 1). No capability or gate changes.
+
+- The 13 model-invoked skills drop `when_to_use`; their descriptions already carry the triggers. `when_to_use` stays required on explicit skills, where Z Code needs the guard. Always-loaded listing falls by about 500 estimated tokens on hosts that list both fields. Z Code and Kimi Code read the description for these skills (conformance-tested only; no live check)
+- `diagnosing-bugs` description is shorter; its known-environmental-failure check moved into the body
+- `develop`, `debug`, and `simplify` point at one shared formal-check rule in `references/verification-lifecycle.md` instead of repeating it; bare "read PROJECT.md" lines are gone from skills that repeat the always-loaded rule
+- `observe` loses a maintainer-only Evaluation section and a template heading; `handoff` and `writing-for-agents` no longer list their neighbors twice; the README names `/simplify` instead of `/refactor`
+
+Measure the skill portfolio before changing it (v0.11 Phase 0). No skill text changes.
+
+- `npm run ledger -- usage` reports, per skill, the consumer conversations that loaded it and mean resident tokens. It cannot separate a manual slash command from an automatic load: the only Cursor hook that exposes the submitted prompt can block it, and Methodrail hooks stay observational
+- `evals/token-budget.json` and `npm run budget` hold ceilings for the always-loaded layer and each skill's body and linked references. `validate` fails when text grows past a ceiling; a ceiling above its baseline needs a reason in `raises`
+- `tests/capability-inventory.test.ts` and `evals/capability-inventory.yaml` keep every pre-v0.11 capability mapped to an existing owner and procedure anchor; a move or removal needs a reasoned entry
+- `evals/release-policy.yaml` declares the v0.11 policy before any live battery. The paired baseline battery is blocked: no host access or budget in this build, and no result is claimed. See `evals/reports/v0.11-baseline.md`
 
 Add `clear-comments` and tighten the comment rule.
 

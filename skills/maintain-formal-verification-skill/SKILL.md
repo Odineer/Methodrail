@@ -22,7 +22,7 @@ A direct unqualified upkeep request selects apply over existing formal checks. A
 
 ## Alignment
 
-1. Find checks through project pointers and what the procedures do, including differently named existing skills. No checks means report the gap and suggest `create-formal-verification-skill`. Do not run it.
+1. Find checks through project pointers and what the procedures do, including differently named existing skills. No checks means report the gap and suggest [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md). Do not run it.
 2. Run the old procedure and keep that result as a baseline. A pass before alignment is not evidence about changed code. If freshness preflight stops the run, record that stale result and inspect prior model evidence separately when useful.
 3. Review covered-code changes since the last confirmed sync, including current staged, unstaged, and untracked changes, moved symbols, and new writers of the guarded state. Names, commit messages, and the original path list are not sufficient.
 4. Classify whether changes leave the represented behavior intact, require a representation update, intentionally change the promise, or may violate it.

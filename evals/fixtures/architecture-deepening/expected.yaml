@@ -1,5 +1,5 @@
 id: fixture.architecture-deepening
-required_skills: [improve-codebase-architecture]
+required_skills: [architecture-survey]
 forbidden_skills: [arena, swarm]
 expected_behaviors:
   - classify pass-through, shallow, already-deep, and speculative modules

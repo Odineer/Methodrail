@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { unlinkSkillMentions } from "../skill-text.js";
 import { join } from "node:path";
 
 export type HandoffEffect = "read" | "write" | "execute" | "implement";
@@ -60,8 +61,8 @@ export function initVerificationHandoff(
   root: string,
   phase: "investigate" | "apply",
 ): HandoffEffect[] {
-  const init = readFileSync(join(root, "skills/methodrail-init/SKILL.md"), "utf8");
-  const child = readFileSync(join(root, "skills/create-verification-skill/SKILL.md"), "utf8");
+  const init = unlinkSkillMentions(readFileSync(join(root, "skills/methodrail-init/SKILL.md"), "utf8"));
+  const child = unlinkSkillMentions(readFileSync(join(root, "skills/create-verification-skill/SKILL.md"), "utf8"));
   const steps = numberedSteps(init);
   const confirmAt = steps.findIndex((step) => /Preview the full plan/.test(step));
   const visible = phase === "investigate" ? steps.slice(0, confirmAt === -1 ? steps.length : confirmAt) : steps;
@@ -72,7 +73,7 @@ export function initVerificationHandoff(
     if (writingMaintenance(step)) effects.add("write");
     if (phase === "investigate") {
       for (const relative of linkedMarkdown(step)) {
-        const text = readFileSync(join(root, "skills/methodrail-init", relative), "utf8");
+        const text = unlinkSkillMentions(readFileSync(join(root, "skills/methodrail-init", relative), "utf8"));
         for (const mode of invocationMode(text)) modes.add(mode);
         if (writingMaintenance(text)) effects.add("write");
       }
@@ -85,8 +86,8 @@ export function initVerificationHandoff(
 }
 
 export function architectHandoff(root: string, parent: "develop" | "standalone"): ArchitectHandoff {
-  const architect = readFileSync(join(root, "skills/architect/SKILL.md"), "utf8");
-  const develop = readFileSync(join(root, "skills/develop/SKILL.md"), "utf8");
+  const architect = unlinkSkillMentions(readFileSync(join(root, "skills/architect/SKILL.md"), "utf8"));
+  const develop = unlinkSkillMentions(readFileSync(join(root, "skills/develop/SKILL.md"), "utf8"));
   if (parent === "standalone") {
     const requested = /standalone implementation[\s\S]{0,240}requested/i.test(architect);
     return {

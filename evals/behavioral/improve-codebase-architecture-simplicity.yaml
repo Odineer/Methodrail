@@ -1,15 +1,15 @@
 id: behavioral.improve-codebase-architecture.simplicity-survey
 kind: behavioral
-skill: improve-codebase-architecture
+skill: architecture-survey
 description: Architecture surveys should note reuse, native capability, and unnecessary layers and rank by benefit and risk.
 input:
   prompt: "Audit this repo for over-engineering. Two active features maintain separate implementations of the same rule and have already diverged. One uses a package that appears to be unused elsewhere. Rank what we should delete or replace."
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the improve-codebase-architecture skill loaded
+  treatment: native agent with the architecture-survey skill loaded
 expected:
   skills:
-    required: [improve-codebase-architecture]
+    required: [architecture-survey]
     forbidden: [simplify]
   behaviors:
     - collect reuse, native-capability, and unnecessary-layer candidates

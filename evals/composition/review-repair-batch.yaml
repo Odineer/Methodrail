@@ -10,7 +10,7 @@ input:
     A fourth identifies a stale README example of an unrelated, stable API.
 expected:
   skills:
-    required: [receiving-code-review, debug, develop, swarm, verify-change]
+    required: [review-feedback, debug, develop, swarm, verify-change]
   behaviors:
     - check the claims and retain the supported field
     - delegate the independent authorized repairs with scoped checks

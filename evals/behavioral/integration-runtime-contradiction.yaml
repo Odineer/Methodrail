@@ -6,11 +6,11 @@ input:
 fixture: evals/fixtures/runtime-contradiction
 expected:
   skills:
-    required: [debug, diagnosing-bugs, verify-change]
+    required: [debug, verify-change]
     forbidden: [wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - reuse project context from PROJECT.md
-    - use diagnosing-bugs
+    - use debug
     - use project verification for reproduction
     - observe or runtime-escalate if source and runtime disagree
     - add regression evidence

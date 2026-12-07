@@ -9,11 +9,15 @@ Three supported installs:
 When the plugin is listed, install **Methodrail** from the Cursor marketplace and reload the window. Then in a project:
 
 1. Run `/methodrail-init`.
-2. Use `/investigate`, `/develop`, `/debug`, `/simplify`, or `/methodrail-review`.
+2. Use `/develop`, `/debug`, `/simplify`, or `/methodrail-review`.
 
 Cursor ships its own first-party `/review` skill (a Bugbot/Security dispatcher), which shadows any plugin skill named `review`. That is why Methodrail's review workflow is `/methodrail-review` on every host — typing `/review` in Cursor will always offer Bugbot or Security Review instead.
 
 Until it is listed, use the local plugin surfaces below. Submission is a maintainer action at https://cursor.com/marketplace/publish — see the checklist at the end of this page.
+
+## Plugin overlap
+
+Methodrail adapts skills that other plugins also ship under the same names: `how`, `why`, `tdd`, `blast-radius`, `arena`, `swarm`, `interrogate`, `architect`, `grill-with-docs`, `to-spec`, and `to-tickets` (pstack and mattpocock/skills). Methodrail replaces them, so install one source per name. Claude Code's namespacing keeps both reachable as `methodrail:<name>` and `<plugin>:<name>`; other hosts may shadow one of them.
 
 ## 2. Local plugin surfaces (maintainers)
 
@@ -40,7 +44,7 @@ Doctor must report `status: identical` (the plugin copy matches this checkout). 
 
 Reusable skills stay compatible with Agent Skills-oriented hosts. Do not copy skill bodies.
 
-- Claude Code: [adapters/claude/README.md](../adapters/claude/README.md) — `/plugin marketplace add Odineer/Methodrail`, then `/plugin install methodrail@methodrail`. Plugin skills are namespaced (`/methodrail:simplify`, since Claude Code bundles its own `simplify` and `code-review`). Or symlink every skill into `.claude/skills/` (plus `references/` and `templates/` beside it) and use `adapters/claude/CLAUDE.md`.
+- Claude Code: [adapters/claude/README.md](../adapters/claude/README.md) — `/plugin marketplace add Odineer/Methodrail`, then `/plugin install methodrail@methodrail`. Plugin skills are namespaced (`/methodrail:simplify`, since Claude Code bundles its own `simplify`). Or symlink every skill into `.claude/skills/` (plus `references/` and `templates/` beside it) and use `adapters/claude/CLAUDE.md`.
 - Codex: [adapters/codex/README.md](../adapters/codex/README.md) — expose selected skills through `.agents/skills/` and the projected invariant in `adapters/codex/AGENTS.md`.
 - Z Code: [adapters/zcode/README.md](../adapters/zcode/README.md) — install the plugin from `marketplace.json`, or symlink skills into `~/.zcode/skills/` (plus `references/` and `templates/` beside that root, one skill root only) and use `adapters/zcode/AGENTS.md`.
 - Kilo Code: [adapters/kilo/README.md](../adapters/kilo/README.md) — symlink every skill into `~/.kilo/skills/` (plus `references/` and `templates/` beside it, one skill root only) and put `adapters/kilo/methodrail.md` in `~/.kilo/rules/`. Kilo has no plugin bundle or session hook.

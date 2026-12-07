@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Create a verification skill
 
-Establish a reusable way to drive the real app and prove behavior. Follow [verification lifecycle](../../references/verification-lifecycle.md). The caller names the phase and the scope. Write the result for the next agent with `writing-for-agents`.
+Establish a reusable way to drive the real app and prove behavior. Follow [verification lifecycle](../../references/verification-lifecycle.md). The caller names the phase and the scope. Write the result for the next agent with [writing-for-agents](../writing-for-agents/SKILL.md).
 
 Do not copy global Methodrail skills into the project. Do not repair product code from this skill. Return a product defect to the parent workflow.
 
@@ -15,7 +15,7 @@ Do not copy global Methodrail skills into the project. Do not repair product cod
 
 Inspect existing tests, scripts, harnesses, control documentation, and skills. Identify the surface and the observable success criteria. Determine launch, readiness, driving, evidence, isolation, and cleanup. Return the proposed files and any unresolved prerequisites.
 
-Do not write repository files in discovery-only mode. When an adequate harness already proves the requested behavior, return that path and stop. `methodrail-init` investigation and preview stay in this phase.
+Do not write repository files in discovery-only mode. When an adequate harness already proves the requested behavior, return that path and stop. [methodrail-init](../methodrail-init/SKILL.md) investigation and preview stay in this phase.
 
 ## Application
 
@@ -67,7 +67,7 @@ Run its own instructions end to end once: launch, doctor, drive ONE mapped featu
 
 ## 5. Offer the maintenance loop
 
-Point at `maintain-verification-skill` for keeping the map honest as the app changes. Formal proof of an invariant is `create-formal-verification-skill`, not a feature-map obligation. Return the result to the parent. Do not open a pull request, commit, or release from this skill.
+Point at [maintain-verification-skill](../maintain-verification-skill/SKILL.md) for keeping the map honest as the app changes. Formal proof of an invariant is [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md), not a feature-map obligation. Return the result to the parent. Do not open a pull request, commit, or release from this skill.
 
 ## Neighbors
 

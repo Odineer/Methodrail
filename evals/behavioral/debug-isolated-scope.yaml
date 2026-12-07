@@ -9,8 +9,8 @@ conditions:
   treatment: native agent with the debug skill loaded
 expected:
   skills:
-    required: [debug, diagnosing-bugs, verify-change]
-    forbidden: [blast-radius, code-review, wayfinder, architect, arena, swarm, interrogate]
+    required: [debug, verify-change]
+    forbidden: [blast-radius, methodrail-review, wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - assess where the misspelling occurs and what the string change could affect
     - cite code or existing fixture evidence supporting the isolated scope

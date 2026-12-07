@@ -53,7 +53,7 @@ test("simple-change: Cursor and Codex both outcome-pass; both compares are empir
 test("runtime-bug: Cursor empirical helped from outcome; Codex extras outcome-neutral with Methodrail routing hits", () => {
   const expected = loadExpectationFile(join(root, "evals/fixtures/runtime-bug/expected.yaml"));
   const required = expected.required_skills ?? [];
-  assert.deepEqual(required, ["debug", "diagnosing-bugs", "verify-change"]);
+  assert.deepEqual(required, ["debug", "verify-change"]);
 
   const cursorCompare = compareScores(
     scoreRun(example("runtime-bug.baseline.json"), expected, ctx),
@@ -176,7 +176,8 @@ test("runtime-bug: Claude Code outcomes are neutral in both repeats and never co
   for (const repeat of [1, 2]) {
     const methodrail = scoreRun(claudeCode("runtime-bug", repeat, "methodrail"), expected, ctx);
     assert.equal(methodrail.routing.assessment, "miss");
-    assert.ok(methodrail.skill_misses.includes("diagnosing-bugs"));
+    // r2 recorded the debug entry skill, which now owns the diagnosis loop, so only r1 misses it.
+    assert.equal(methodrail.skill_misses.includes("debug"), repeat === 1);
     assert.ok(methodrail.skill_misses.includes("verify-change"));
     assert.ok(!claudeCode("runtime-bug", repeat, "methodrail").tools_used.includes("skill"));
   }

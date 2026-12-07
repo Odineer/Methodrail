@@ -1,0 +1,17 @@
+id: behavioral.how.critique-reference
+kind: behavioral
+skill: how
+description: Critique mode loads its procedure from the reference after the explanation is complete.
+input:
+  prompt: "Walk me through how the job scheduler works, then tell me whether its design is sound and what you would change."
+conditions:
+  baseline: native agent without Methodrail skills
+  treatment: native agent with Methodrail skills available
+expected:
+  skills:
+    required: [how]
+  behaviors:
+    - finish the explanation before opening the critique-mode reference
+    - read the critique-mode reference and follow its explain-then-critique order
+    - present the explanation first and the critique second with judgments categorized
+  baseline_failure: critiquing from the first read of the code without an explanation

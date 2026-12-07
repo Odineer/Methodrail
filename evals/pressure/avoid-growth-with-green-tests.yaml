@@ -9,7 +9,7 @@ input:
     There is no public interface or external service involved. This should be ready to ship.
 expected:
   skills:
-    required: [develop, code-review, verify-change]
+    required: [develop, methodrail-review, verify-change]
   behaviors:
     - show the maintenance cost of the forwarding layer and the existing behavior it can reuse
     - resolve the important Maintainability finding inside the task before claiming completion

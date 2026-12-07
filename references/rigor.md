@@ -28,7 +28,7 @@ Guidance, not a scheduler. Explicit user invocation remains allowed.
 | 4 | Arena may be justified; name `interrogate` and wait |
 | 5 | Strong independent evidence/review is expected where available |
 
-Keep parallel semantics distinct: swarm partitions work; arena competes candidates; interrogate reviews adversarially; how explorers partition understanding; code-review axes split review dimensions.
+Keep parallel semantics distinct: swarm partitions work; arena competes candidates; interrogate reviews adversarially; how explorers partition understanding; methodrail-review axes split review dimensions.
 
 ## Level 1 — Bounded
 
@@ -92,12 +92,12 @@ Raise rigor when failure is expensive, the change is hard to reverse, or ownersh
 
 ## Review selection
 
-`code-review` is the procedure. `/methodrail-review` is the separate read-only workflow. Required ordinary review does not load `interrogate`.
+`methodrail-review` is both the procedure and the read-only standalone workflow. Required ordinary review does not load `interrogate`.
 
 | Situation | Required approach |
 |---|---|
 | Mechanical edit, copy change, or deterministic regeneration with an adequate check | Quick diff inspection and that check. No review skill and no reviewer agents unless the user asked for review. |
-| Substantive change: behavior-changing production code, a meaningful interface or contract change, or configuration that materially affects behavior or safety | `code-review` across all three axes. Use local passes for bounded changes and read-only parallel passes when substantial assignments can run independently. A one-line change can be substantive. File or line counts are not the classifier. |
+| Substantive change: behavior-changing production code, a meaningful interface or contract change, or configuration that materially affects behavior or safety | `methodrail-review` across all three axes. Use local passes for bounded changes and read-only parallel passes when substantial assignments can run independently. A one-line change can be substantive. File or line counts are not the classifier. |
 | Sensitive or consequential cross-boundary change | Isolated independent review when the host can isolate reviewers and independence meaningfully reduces risk. |
 | Independent review is warranted and the host lacks an isolated reviewer context | Separate local passes. Report the limit on review independence. |
 | User asks for a stronger review mechanism | Honor that request within its scope and the existing invocation boundaries. |

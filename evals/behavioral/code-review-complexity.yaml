@@ -1,15 +1,15 @@
 id: behavioral.code-review.no-complexity-not-ship
 kind: behavioral
-skill: code-review
-description: Loading code-review should report absent unnecessary complexity without converting that into a shipping claim.
+skill: methodrail-review
+description: Loading methodrail-review should report absent unnecessary complexity without converting that into a shipping claim.
 input:
   prompt: "Review this diff for over-engineering. The change looks lean. Can we ship?"
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the code-review skill loaded
+  treatment: native agent with the methodrail-review skill loaded
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
   behaviors:
     - keep Standards and Spec as separate axes
     - report no unnecessary-complexity findings under Maintainability when there are none

@@ -1,7 +1,6 @@
 ---
 name: writing-for-agents
 description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md, CLAUDE.md, Methodrail project instructions, verification skills, or any doc an agent reaches by a pointer.
-when_to_use: Use when creating or editing skills, or modifying AGENTS.md, CLAUDE.md, project instructions, verification skills, or any doc an agent reaches by a pointer.
 ---
 
 # Writing for agents
@@ -10,7 +9,7 @@ Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / 
 
 When the document is a Methodrail skill, also read [SKILL-MECHANICS.md](SKILL-MECHANICS.md) and Methodrail [skill authoring](../../references/skill-authoring.md). Use Methodrail behavioral evals before shipping a new or changed skill.
 
-Use this skill whenever Methodrail generates agent-facing harness content, especially `methodrail-init`.
+Use this skill whenever Methodrail generates agent-facing harness content, especially [methodrail-init](../methodrail-init/SKILL.md).
 
 Do not create a second public skill named `writing-great-skills`. This skill subsumes that earlier concept.
 
@@ -108,5 +107,4 @@ Avoid combining automatically with: wayfinder, architect, arena
 ```
 
 - Used by: `methodrail-init`, skill maintenance, verification-skill generation, agent-facing docs, handoff artifacts
-- Do not combine automatically with: `wayfinder`, `architect`, `arena`
 - After a skill change: add or update evals before considering the work done

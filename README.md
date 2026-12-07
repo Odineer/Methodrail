@@ -9,7 +9,7 @@ methodrail-init
 ↓
     project harness
 ↓
-investigate / develop / debug / simplify / methodrail-review
+develop / debug / simplify / methodrail-review
 ```
 
 Methodrail does not replace Cursor, Claude Code, Codex, Z Code, Kilo Code, or Kimi Code. They are the runtime. Methodrail supplies the engineering methodology and the project-specific context those agents should use.
@@ -31,7 +31,7 @@ Supported installs (marketplace once listed, local plugin surfaces, Claude Code 
 1. Install this repository as a Cursor Plugin.
 2. Open a project in Cursor.
 3. Run `/methodrail-init`.
-4. Use `/investigate`, `/develop`, `/debug`, `/simplify`, or `/methodrail-review`.
+4. Use `/develop`, `/debug`, `/simplify`, or `/methodrail-review`. On Claude Code the plugin skills are namespaced and Claude Code bundles its own `simplify`, so type `/methodrail:simplify`. Ask a question about the existing system and `how` answers it.
 
 For local plugin development, clone this repository anywhere, then copy only the Cursor plugin surfaces:
 
@@ -78,16 +78,18 @@ Project source, manifests, configuration, tests, and existing instructions remai
 
 ## Skills
 
-Workflow entry skills are explicit:
+Workflow entry skills:
 
 - `/methodrail-init` — inspect a repository and safely create or refresh its harness, including an optional task model policy
-- `/refresh-model-routing` — update that policy when host models or cost/quality preference change; ordinary work does not run it
-- `/investigate` — answer existing-system questions with labeled evidence
+- `/refresh-model-routing` — update that policy when host models or cost/quality preference change; ordinary work does not run it (extended tier)
 - `/develop` — understand, decide, implement, and verify proportionally
-- `/debug` — reproduce and find root cause before fixing
+- `/debug` — reproduce and find root cause before fixing; also loads on its own for a broken, failing, flaky, or slow symptom
 - `/simplify` — reduce avoidable code and complexity across selected targets while preserving behavior
-- `/methodrail-review` — review intent, diff, evidence, and blast radius
+- `/methodrail-review` — review intent, diff, evidence, and blast radius; also loads on its own for a review request
+- `/measure` — measure slow or expensive behavior: a measured fix, iterative optimization, live instrumentation, or a captured trace
 - `/maintain-project` — audit and rank architecture, verification, and tooling debt; a bare invocation does not edit. Example: `/maintain-project` reports ranked findings; `Fix findings T1 and V1` revalidates those findings and repairs that batch
+
+Skills come in two tiers (see the `tier` column of the [capability map](references/capability-map.md)). The **core** tier is the default path: `methodrail-init`, `develop`, `debug`, `simplify`, `methodrail-review`, `measure`, `how`, `why`, `observe`, `research`, `tdd`, `verify-change`, `blast-radius`, `domain-modeling`, `codebase-design`, `review-feedback`, `create-verification-skill`, `maintain-verification-skill`, and `writing-for-agents`. The **extended** tier is installed by default, explicit-only, and named only on the branch that needs it: `architect`, `arena`, `interrogate`, `swarm`, `wayfinder`, `grill-with-docs`, `prototype`, `to-spec`, `to-tickets`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `refresh-model-routing`, `decision-log`, `catch-up`, `handoff`, `reflect`, `architecture-survey`, `maintain-project`, and `clear-comments`.
 
 Curated operators load when relevant. Expensive skills stay explicit. The key distinctions:
 
@@ -98,7 +100,9 @@ why                           = evidence for historical motivation
 research                      = external/reference sources
 prototype                     = executable experiment
 blast-radius                  = what else may be affected
-improve-codebase-architecture = find, rank, and choose architecture opportunities
+debug                         = find the mechanism, then fix it
+measure                       = measure first, then change
+architecture-survey           = find, rank, and choose architecture opportunities
 simplify                      = execute selected behavior-preserving reductions
 ```
 
@@ -116,9 +120,9 @@ See [capability map](references/capability-map.md) for canonical ownership.
 
 Methodrail's value is careful selection and composition, not NIH. Major methodology influences:
 
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan) — principles composed into Methodrail's existing owners, plus `how`, `why`, `blast-radius`, architecture and parallel operators, app and formal verification skills, `ketchup`, `clear-comments`, and forensics
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan) — principles composed into Methodrail's existing owners, plus `how`, `why`, `blast-radius`, architecture and parallel operators, app and formal verification skills, `catch-up`, `clear-comments`, and forensics
 - [mattpocock/skills](https://github.com/mattpocock/skills) — domain modeling, diagnosis, TDD, review, wayfinder, design discipline, writing-for-agents, handoff, and the retro environment lens composed into `reflect`
-- [obra/superpowers](https://github.com/obra/superpowers) — the hard evidence gate behind `verify-change` and the review feedback procedure behind `receiving-code-review`
+- [obra/superpowers](https://github.com/obra/superpowers) — the hard evidence gate behind `verify-change` and the review feedback procedure behind `review-feedback`
 - [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — composed simplicity discipline (reuse, native capability, shared-owner fixes, comment judgment) inside existing skills; no Ponytail command or public skill
 - [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) — composed change-created cleanup, hunk-to-task scope, and consequential-assumption handling inside existing skills; community interpretation of Karpathy's observations, not Karpathy-authored skills; no public karpathy-guidelines skill
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) — composed observable specs, ticket proof pointers, review of weakened checks, repository test commands, and selective context into existing owners; no public Addy skill, router, or lifecycle wrapper
@@ -161,6 +165,6 @@ See `references/` for the methodology and `adapters/` for thin host-specific ins
 
 ## Status
 
-`ketchup` catches a person up on this conversation and lists decisions still waiting on them. `create-formal-verification-skill` and `maintain-formal-verification-skill` create and align project-local formal checks. They are separate from the app-driving verify skill. `reflect` can name an unwired check or other environment cause and still only proposes candidates. Constructed graders cover those contracts (`npx --no-install tsx --test tests/session-formal-grading.test.ts` and `tests/formal-verification-artifacts.test.ts`). The paired live pilot was not run, and Java is not installed here, so this is not an observed-improvement claim.
+`catch-up` catches a person up on this conversation and lists decisions still waiting on them. `create-formal-verification-skill` and `maintain-formal-verification-skill` create and align project-local formal checks. They are separate from the app-driving verify skill. `reflect` can name an unwired check or other environment cause and still only proposes candidates. Constructed graders cover those contracts (`npx --no-install tsx --test tests/session-formal-grading.test.ts` and `tests/formal-verification-artifacts.test.ts`). The paired live pilot was not run, and Java is not installed here, so this is not an observed-improvement claim.
 
-v0.10.0 tightens human-decision batching, requires code review for substantive delivery, and keeps mechanical work on the cheap path. Independent reviewers and arena are conditional. Wayfinder can resolve several unblocked technical decisions in one context. Specs and tickets point at existing proof. Final claims still need fresh evidence. Addy Osmani's agent skills are a curated composed source; specialist and lifecycle skills from that set are deferred. Constructed W1–W15 specification pairs pass. The paired live pilot was not run, so this is not a behavior-validated or token-savings claim. Native token counts are recorded only when a host report supplies them. v0.9.2 composes Ponytail simplicity and Karpathy-inspired guidelines into existing skills (`references/simplicity.md`, `references/decision-frontier.md`); there is no public Ponytail or karpathy-guidelines workflow. Constructed evals exist. The Karpathy paired live battery (Cursor / grok-4.6, n=1) was 4 empirical-neutral, 0 helped, 0 harmed; that is not a general improvement claim. The Ponytail paired live battery was not completed. Canonical repository: [Odineer/Methodrail](https://github.com/Odineer/Methodrail). v0.9.1 splits codebase-wide architecture survey (`improve-codebase-architecture`) from selected-target `/refactor`. v0.9.0 is Project Artifact Interoperability on top of Knowledge Governance. `methodrail-init` discovers repository-root artifacts, previews pointer adoption without copying canonical files, and fails closed on a broken linked harness. Constructed mixed-artifact, decision-ladder, knowledge-reconciliation, and architecture-deepening specs pass. A 9-pair live battery (2026-09-01) was 1 helped, 8 incomplete, 0 harmed; that is a low-n inconclusive-but-no-harm pilot, not a general empirical-improvement claim. Mixed-repository dogfood is qualitative. v0.8 constructed applicability, dispute, and retirement specs still pass; its 9-pair live C7 battery was empirical-neutral on applicability and retirement, helped on Cursor dispute, and incomplete on Codex dispute. v0.7 constructed reuse/refresh specs still pass; its 6-pair live pilot was outcome-neutral on reuse and helped on refresh when Methodrail proposed a note update. Simple work is still required to stay cheap. Cursor is first-class; Z Code installs the same skills as a plugin with a session hook that injects the family invariant, and every skill's `when_to_use` field carries the explicit-invocation guard Z Code needs because it ignores `disable-model-invocation` (conformance-tested only; no live Z Code battery). Claude Code installs the same skills as a namespaced plugin through `.claude-plugin/` with the shared session hook (conformance-tested; a four-pair live Claude Code pilot showed no outcome difference in any pair, which is not an improvement claim). Kimi Code installs the same skills as a plugin through `.kimi-plugin/plugin.json`, which injects the projected invariant through `systemPromptPath` instead of a session hook; Kimi Code reads `disable-model-invocation` and `when_to_use`, so no projected guard list is needed (conformance-tested only; no live Kimi Code battery). Reusable skills remain compatible with Agent Skills-oriented Codex setups.
+v0.11.0 consolidates the skill portfolio without removing a capability: forty-five skills become thirty-eight, four names change, `debug` and `methodrail-review` load on their own, and validation now enforces naming and first-mention links. The always-loaded layer falls from an estimated 1818 to 1219 tokens. No live battery ran, so this is not a measured behavior or cost improvement; see the [CHANGELOG](CHANGELOG.md) for the migration table and evidence status. v0.10.0 tightens human-decision batching, requires code review for substantive delivery, and keeps mechanical work on the cheap path. Independent reviewers and arena are conditional. Wayfinder can resolve several unblocked technical decisions in one context. Specs and tickets point at existing proof. Final claims still need fresh evidence. Addy Osmani's agent skills are a curated composed source; specialist and lifecycle skills from that set are deferred. Constructed W1–W15 specification pairs pass. The paired live pilot was not run, so this is not a behavior-validated or token-savings claim. Native token counts are recorded only when a host report supplies them. v0.9.2 composes Ponytail simplicity and Karpathy-inspired guidelines into existing skills (`references/simplicity.md`, `references/decision-frontier.md`); there is no public Ponytail or karpathy-guidelines workflow. Constructed evals exist. The Karpathy paired live battery (Cursor / grok-4.6, n=1) was 4 empirical-neutral, 0 helped, 0 harmed; that is not a general improvement claim. The Ponytail paired live battery was not completed. Canonical repository: [Odineer/Methodrail](https://github.com/Odineer/Methodrail). v0.9.1 splits codebase-wide architecture survey (`architecture-survey`) from selected-target `/simplify` (formerly `/refactor`). v0.9.0 is Project Artifact Interoperability on top of Knowledge Governance. `methodrail-init` discovers repository-root artifacts, previews pointer adoption without copying canonical files, and fails closed on a broken linked harness. Constructed mixed-artifact, decision-ladder, knowledge-reconciliation, and architecture-deepening specs pass. A 9-pair live battery (2026-09-01) was 1 helped, 8 incomplete, 0 harmed; that is a low-n inconclusive-but-no-harm pilot, not a general empirical-improvement claim. Mixed-repository dogfood is qualitative. v0.8 constructed applicability, dispute, and retirement specs still pass; its 9-pair live C7 battery was empirical-neutral on applicability and retirement, helped on Cursor dispute, and incomplete on Codex dispute. v0.7 constructed reuse/refresh specs still pass; its 6-pair live pilot was outcome-neutral on reuse and helped on refresh when Methodrail proposed a note update. Simple work is still required to stay cheap. Cursor is first-class; Z Code installs the same skills as a plugin with a session hook that injects the family invariant, and every explicit skill's `when_to_use` field carries the guard Z Code needs because it ignores `disable-model-invocation` (conformance-tested only; no live Z Code battery). Claude Code installs the same skills as a namespaced plugin through `.claude-plugin/` with the shared session hook (conformance-tested; a four-pair live Claude Code pilot showed no outcome difference in any pair, which is not an improvement claim). Kimi Code installs the same skills as a plugin through `.kimi-plugin/plugin.json`, which injects the projected invariant through `systemPromptPath` instead of a session hook; Kimi Code reads `disable-model-invocation` and `when_to_use`, so no projected guard list is needed (conformance-tested only; no live Kimi Code battery). Reusable skills remain compatible with Agent Skills-oriented Codex setups.

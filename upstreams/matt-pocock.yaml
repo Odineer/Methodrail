@@ -2,8 +2,8 @@ name: mattpocock/skills
 repository: https://github.com/mattpocock/skills
 license: MIT
 copyright: Copyright (c) 2026 Matt Pocock
-last_reviewed_commit: 59db609eb1e18aaf59b63284d0e52255aff0c63c
-last_reviewed_at: 2026-10-27
+last_reviewed_commit: 72188b29f453b07d5759c56e303e1542cb1cea92
+last_reviewed_at: 2026-12-04
 notes: >
   Inspected current engineering skills plus productivity/writing-for-agents
   and productivity/handoff. writing-for-agents subsumes writing-great-skills;
@@ -26,3 +26,17 @@ notes: >
   mandatory seam confirmation. Discoveries left unimported: grilling
   (COMPOSE), ask-matt/implement/setup/teach/wizard (SKIP), in-progress
   chief-of-staff and claude-handoff (unlisted).
+  72188b2 (2026-12-04) incorporated fresh-context sub-agents
+  (codebase-design, research, wayfinder), ADR replace-and-delete on a
+  changed decision and bold glossary cross-terms with a bounded-context
+  link (domain-modeling), loading domain-modeling with grilling
+  (improve-codebase-architecture), branch-file-only prototype routing,
+  and an optional to-tickets Parent line. code-review
+  uncommitted/untracked scope was already covered; skipped. wayfinder
+  prototype-ticket wording already deferred to prototype. Discoveries
+  left unimported: in-progress perfect-docs, software-factory, and
+  chief-of-staff (unlisted), implement-spec (unlisted), plus the
+  existing ask-matt/implement/setup/wizard SKIP and grilling/retro
+  COMPOSE set.
+  v0.11: diagnosing-bugs ships as debug and improve-codebase-architecture as
+  architecture-survey. Entries above use the names of the time.

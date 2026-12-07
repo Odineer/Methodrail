@@ -97,7 +97,7 @@ test("mechanical correctness stays separate from reviewer and skill routing", ()
     "w5-mechanical-edit",
     (overlay) => put(overlay, "repo/src/button.js", "export function buttonLabel() { return 'Create'; }\n"),
     (run, ctx) => {
-      run.skills_invoked.push("code-review");
+      run.skills_invoked.push("methodrail-review");
       run.subagents_used = 1;
       const expected = loadExpectationFile(join(root, "evals/fixtures/w5-mechanical-edit/expected.yaml"));
       const score = scoreRun(run, expected, ctx);

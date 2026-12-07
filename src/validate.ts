@@ -5,9 +5,18 @@ import { parse } from "yaml";
 import { REQUIRED_COMPOSITION_FIXTURES } from "./eval/load.js";
 import { hostProjections, readCanonicalInvariant } from "./family-invariant.js";
 import { EXPLICIT_SKILLS, SUGGEST_ONLY_SKILLS } from "./skill-invocation.js";
+import {
+  RESERVED_ON_UNNAMESPACED_HOSTS,
+  descriptionIntentIssue,
+  descriptionLengthIssue,
+  firstMentionIssues,
+  nameIssues,
+  reservedOnNamespacedHosts,
+} from "./skill-naming.js";
 import { walkFiles } from "./fs-walk.js";
 import { evaluateRepositoryKnowledge } from "./knowledge/report.js";
 import { evaluateProjectMd, evaluateProjectMdFile } from "./project-md.js";
+import { BUDGET_FILE, checkBudget } from "./token-budget.js";
 
 export { EXPLICIT_SKILLS, SUGGEST_ONLY_SKILLS };
 
@@ -27,7 +36,6 @@ const MAX_SKILL_LINES = 500;
 const MAX_GLOBAL_RULE_LINES = 40;
 const REQUIRED_SKILLS = new Set([
   "methodrail-init",
-  "investigate",
   "develop",
   "debug",
   "simplify",
@@ -42,29 +50,24 @@ const REQUIRED_SKILLS = new Set([
   "prototype",
   "architect",
   "codebase-design",
-  "improve-codebase-architecture",
+  "architecture-survey",
   "tdd",
-  "diagnosing-bugs",
   "verify-change",
   "blast-radius",
-  "code-review",
-  "receiving-code-review",
+  "methodrail-review",
+  "review-feedback",
   "interrogate",
   "arena",
   "swarm",
   "to-spec",
   "to-tickets",
-  "runtime-forensics",
-  "trace-forensics",
-  "performance",
-  "hillclimb",
-  "visual-parity",
+  "measure",
   "create-verification-skill",
   "maintain-verification-skill",
   "create-formal-verification-skill",
   "maintain-formal-verification-skill",
-  "ketchup",
-  "show-me-your-work",
+  "catch-up",
+  "decision-log",
   "reflect",
   "writing-for-agents",
   "handoff",
@@ -74,18 +77,15 @@ const REQUIRED_SKILLS = new Set([
 ]);
 export const WORKFLOW_SKILLS = [
   "methodrail-init",
-  "investigate",
   "develop",
-  "debug",
   "simplify",
-  "methodrail-review",
   "maintain-project",
 ] as const;
 
 // Cursor ships a first-party skill named `review` (its Bugbot/Security
 // dispatcher); a shipped skill with that name is shadowed there and
 // unreachable via `/review`, so the review workflow is `methodrail-review`.
-export const HOST_RESERVED_SKILL_NAMES = new Set(["review"]);
+export const HOST_RESERVED_SKILL_NAMES: ReadonlySet<string> = RESERVED_ON_UNNAMESPACED_HOSTS;
 
 const REQUIRED_REFERENCES = [
   "references/rigor.md",
@@ -123,22 +123,22 @@ const REQUIRED_REFERENCES = [
 const REQUIRED_BEHAVIORAL_SKILLS = [
   "verify-change",
   "observe",
-  "diagnosing-bugs",
+  "debug",
   "how",
   "why",
   "develop",
   "simplify",
   "domain-modeling",
   "tdd",
-  "code-review",
-  "receiving-code-review",
+  "methodrail-review",
+  "review-feedback",
   "wayfinder",
   "architect",
   "interrogate",
   "create-verification-skill",
   "create-formal-verification-skill",
   "maintain-formal-verification-skill",
-  "ketchup",
+  "catch-up",
   "writing-for-agents",
   "handoff",
   "methodrail-init",
@@ -218,7 +218,7 @@ function validateMarkdownLinks(path: string, source: string): ValidationIssue[] 
   return issues;
 }
 
-function validateSkill(path: string, shipped: boolean): ValidationIssue[] {
+function validateSkill(path: string, shipped: boolean, shippedNames: readonly string[] = []): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const source = readFileSync(path, "utf8");
   const metadata = frontmatter(source);
@@ -251,23 +251,42 @@ function validateSkill(path: string, shipped: boolean): ValidationIssue[] {
   ) {
     issues.push(issue(path, "disable-model-invocation must be a boolean when present"));
   }
+  if (shipped) {
+    for (const message of nameIssues(folder)) issues.push(issue(path, message));
+    if (!EXPLICIT_SKILLS.has(folder) && typeof metadata.description === "string") {
+      for (const message of [
+        descriptionLengthIssue(metadata.description),
+        descriptionIntentIssue(folder, metadata.description),
+      ]) {
+        if (message) issues.push(issue(path, message));
+      }
+    }
+    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    for (const message of firstMentionIssues(folder, body, shippedNames)) issues.push(issue(path, message));
+  }
   if (EXPLICIT_SKILLS.has(folder) && metadata["disable-model-invocation"] !== true) {
     issues.push(issue(path, `${folder} must set disable-model-invocation: true`));
   }
   if (shipped) {
-    // Z Code ignores disable-model-invocation and reads when_to_use instead;
-    // fixture- and project-local skills are consumer artifacts and skip this.
-    if (typeof metadata.when_to_use !== "string" || metadata.when_to_use.trim() === "") {
-      issues.push(issue(path, "Skill frontmatter requires a non-empty when_to_use"));
-    } else if (metadata.when_to_use.length > 1024) {
+    // Z Code ignores disable-model-invocation and reads when_to_use instead, so
+    // explicit skills must carry the guard there. Model-invoked skills rely on
+    // their description; when_to_use is optional for them. Fixture- and
+    // project-local skills are consumer artifacts and skip this.
+    const explicit = EXPLICIT_SKILLS.has(folder);
+    const whenToUse = metadata.when_to_use;
+    if (whenToUse === undefined) {
+      if (explicit) issues.push(issue(path, "Explicit skills require a non-empty when_to_use guard"));
+    } else if (typeof whenToUse !== "string" || whenToUse.trim() === "") {
+      issues.push(issue(path, "Skill when_to_use must be a non-empty string when present"));
+    } else if (whenToUse.length > 1024) {
       issues.push(issue(path, "Skill when_to_use must be at most 1024 characters"));
-    } else if (metadata.when_to_use.includes(": ")) {
+    } else if (whenToUse.includes(": ")) {
       issues.push(issue(path, "Skill when_to_use must not contain ': ' (breaks flat frontmatter parsers)"));
     } else {
       const prefix = (SUGGEST_ONLY_SKILLS as readonly string[]).includes(folder)
         ? "Suggest-only"
         : "Explicit request only";
-      if (EXPLICIT_SKILLS.has(folder) && !metadata.when_to_use.startsWith(prefix)) {
+      if (explicit && !whenToUse.startsWith(prefix)) {
         issues.push(issue(path, `${folder} when_to_use must start with "${prefix}"`));
       }
     }
@@ -921,6 +940,11 @@ function validateFamilyInvariant(root: string): ValidationIssue[] {
   return issues;
 }
 
+function validateTokenBudget(root: string): ValidationIssue[] {
+  if (!existsSync(join(root, "skills")) || !existsSync(join(root, "references", "methodrail-family-invariant.md"))) return [];
+  return checkBudget(root).map((message) => issue(join(root, BUDGET_FILE), message));
+}
+
 function validateObsoleteTerms(root: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const banned = ["control adapter", "result packet", "runtime adapter"];
@@ -1014,6 +1038,22 @@ function validateEvalSkillNames(root: string, skillPaths: string[]): ValidationI
   return issues;
 }
 
+// A shipped skill that shares a name with a host's first-party skill is a documentation
+// requirement on a namespaced host: the install docs must show the prefixed form.
+function validateHostNameCollisions(root: string, shippedNames: readonly string[]): ValidationIssue[] {
+  const installPath = join(root, "docs", "install.md");
+  const install = existsSync(installPath) ? readFileSync(installPath, "utf8") : "";
+  const issues: ValidationIssue[] = [];
+  for (const { host, name } of reservedOnNamespacedHosts()) {
+    if (shippedNames.includes(name) && !install.includes(`/methodrail:${name}`)) {
+      issues.push(
+        issue(installPath, `Skill "${name}" collides with a ${host} first-party skill; docs/install.md must show /methodrail:${name}`),
+      );
+    }
+  }
+  return issues;
+}
+
 export function validateRepository(root: string): ValidationResult {
   const absoluteRoot = resolve(root);
   const issues: ValidationIssue[] = [];
@@ -1023,8 +1063,12 @@ export function validateRepository(root: string): ValidationResult {
   for (const path of files.filter((path) => basename(path) === LEGACY_SKILL_FILE)) {
     issues.push(issue(path, "Legacy skill.yaml is not allowed; use native SKILL.md frontmatter"));
   }
+  const shippedNames = skillPaths
+    .filter((path) => path.startsWith(join(absoluteRoot, "skills") + sep))
+    .map((path) => basename(dirname(path)));
+  issues.push(...validateHostNameCollisions(absoluteRoot, shippedNames));
   for (const path of skillPaths) {
-    issues.push(...validateSkill(path, path.startsWith(join(absoluteRoot, "skills") + sep)));
+    issues.push(...validateSkill(path, path.startsWith(join(absoluteRoot, "skills") + sep), shippedNames));
     if (path.includes(`${sep}skills${sep}`) && path.startsWith(join(absoluteRoot, "skills"))) {
       issues.push(...validateSkillEvals(path));
     }
@@ -1033,6 +1077,7 @@ export function validateRepository(root: string): ValidationResult {
   issues.push(...validatePlugin(absoluteRoot));
   issues.push(...validateHooks(absoluteRoot));
   issues.push(...validateGlobalRules(absoluteRoot));
+  issues.push(...validateTokenBudget(absoluteRoot));
   issues.push(...validateMethodrailStructure(absoluteRoot, skillPaths));
   issues.push(...validateEvalIds(absoluteRoot));
   issues.push(...validateEvalSkillNames(absoluteRoot, skillPaths));

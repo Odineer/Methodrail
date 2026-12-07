@@ -1,7 +1,6 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from actual implementation. Can critique architecture. Use why for historical motivation and observe for live behavior."
-when_to_use: Use for 'how does X work', walkthroughs before changing something, and placement, ownership, or layering questions. Use why for motivation and observe for live behavior.
+description: "Use for \"how does X work\", investigating the existing system, code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from the implementation; can critique it. Use why for history and observe for live behavior."
 ---
 
 # How
@@ -13,7 +12,11 @@ Two modes:
 1. **Explain** (default). Explore the codebase and produce a clear explanation.
 2. **Critique.** Explain first, then independently identify architectural issues.
 
-Critique is not the default. Do not make every exploration adversarial.
+Critique is not the default; keep ordinary exploration explanatory.
+
+## Investigating a question
+
+For an open question about an existing system, follow [investigation.md](../../references/investigation.md): choose the cheapest reliable evidence source, stay read-only, label every important claim, and stop when the question is answered.
 
 ## Before expensive exploration
 
@@ -25,7 +28,7 @@ check whether relevant knowledge may be stale
 reuse or selectively refresh
 ```
 
-1. Read `.methodrail/PROJECT.md` if present and any linked notes that match the question.
+1. Read the linked notes that match the question.
 2. Check [freshness](../../references/knowledge/freshness.md) before treating stored notes as current.
 3. Reuse still-valid knowledge. Refresh only the stale slice. Do not skip the investigation below merely because a note exists.
 
@@ -75,8 +78,6 @@ Every exploration, simple or complex, must actually do this work:
 4. **Find boundaries.** Inputs, outputs, and seams with other subsystems.
 5. **Record unknowns.** If a step cannot be traced, say so. Label inference as inferred, not observed.
 
-Do not infer architecture from filenames alone.
-
 ### Step 2a. Explore (complex questions only)
 
 Decompose the question into 2–4 parallel exploration angles, each a distinct slice so explorers don't duplicate work. Example split for "how does the rate limiter work?":
@@ -87,7 +88,7 @@ Decompose the question into 2–4 parallel exploration angles, each a distinct s
 
 Narrow questions: 2 explorers is fine. Broad subsystems: up to 4.
 
-If the host supports subagents, spawn all explorers in a single message, read-only. Use the `how explorer` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. Each explorer gets [explorer-prompt.md](references/explorer-prompt.md) plus its slice. If the host does not, run the same slices sequentially in this context. Omit `model` when the host cannot choose one.
+If the host supports subagents, spawn all explorers in a single message, read-only. Bind the `how explorer` role ([model roles](../../references/skill-composition.md#model-roles)). Each explorer gets [explorer-prompt.md](references/explorer-prompt.md) plus its slice. If the host does not, run the same slices sequentially in this context.
 
 Explorers follow [explorer-prompt.md](references/explorer-prompt.md) and return that structured output:
 
@@ -102,7 +103,7 @@ Then proceed to Step 3.
 
 ### Step 2b. Direct explain (simple questions)
 
-Explore and explain in one pass, read-only, still covering entrypoint, flow, state, boundaries, and unknowns. Use [explainer-prompt.md](references/explainer-prompt.md) for communication style and output format. If the host supports a read-only subagent, you may use one with the `how explainer` role in [host capabilities](../../references/host-capabilities.md), following its selection procedure, including a rejected slug. Otherwise do the work here. Omit `model` when the host cannot choose one.
+Explore and explain in one pass, read-only, still covering entrypoint, flow, state, boundaries, and unknowns. Use [explainer-prompt.md](references/explainer-prompt.md) for communication style and output format. If the host supports a read-only subagent, you may use one with the `how explainer` role ([model roles](../../references/skill-composition.md#model-roles)). Otherwise do the work here.
 
 Proceed to Step 4.
 
@@ -112,7 +113,7 @@ Once all explorer slices return, synthesize them into one coherent explanation u
 
 ### Step 4. Present
 
-Present the explanation. You may lightly edit for clarity or add conversation context, but don't substantially rewrite.
+Present the explanation. You may lightly edit for clarity or add conversation context; keep its substance.
 
 ### Output format
 
@@ -132,60 +133,19 @@ Follow this structure, adapted to the question. Not every section is needed.
 
 ## Critique mode
 
-Not the default. Use it when existing structure is questionable, architectural constraints matter, the user asks whether the design is good, or a redesign is being evaluated. Ordinary "how does this work?" stays in explain mode.
-
-```text
-Explain first
-        →
-Independent critique
-        →
-Architecture concerns
-        →
-Tradeoffs
-        →
-Judgment
-```
-
-### Step 1. Explain first
-
-Run the full explain flow above. You must understand the architecture before critiquing it.
-
-### Step 2. Independent critique
-
-After the explanation is complete, obtain independent critiques when the host supports it. Prefer diverse model families if the host can select models. Otherwise use independent agent contexts, or say that independent multi-model critique is unavailable.
-
-Each critic gets the explanation, relevant file paths, [critic-prompt.md](references/critic-prompt.md), and [critique-rubric.md](references/critique-rubric.md).
-
-### Step 3. Architecture concerns
-
-Collect structural issues: wrong boundaries, dishonest data models, coupling that will block change, complexity that does not earn its keep. Ignore line-level nits.
-
-### Step 4. Tradeoffs
-
-For each surviving concern, say what the current design buys and what it costs. Do not recommend a rewrite without showing the problem.
-
-### Step 5. Lead judgment
-
-Categorize findings:
-
-- **Act on.** Architectural problems worth fixing now
-- **Consider.** Real concerns, cost/benefit unclear
-- **Noted.** Valid observations, low priority
-- **Dismissed.** Wrong, missing context, or style preference
-
-Present the explanation first, then the critique. Someone who just wants to understand the system shouldn't wade through critique.
+Not the default. Use it when existing structure is questionable, architectural constraints matter, the user asks whether the design is good, or a redesign is being evaluated. Ordinary "how does this work?" stays in explain mode. Explain first, then read [critique mode](references/critique-mode.md) and follow it.
 
 ## Constraints
 
 - Read-only. No production code changes.
 - Do not infer architecture from filenames alone.
-- Do not produce giant repository summaries unless specifically requested.
-- Runtime evidence is out of scope unless you escalate to `observe`.
+- Keep summaries scoped to the question unless a repository summary is requested.
+- Runtime evidence is out of scope unless you escalate to [observe](../observe/SKILL.md).
 
 ## Neighbors
 
 ```text
-Usually follows:              investigate, develop (understand)
+Usually follows:              develop (understand)
 Often produces:               explanation; optional critique; knowledge candidate
 Escalate to:                  observe, why, blast-radius, architect
 Avoid combining automatically with: architect, arena, interrogate
@@ -198,7 +158,7 @@ Need change consequences      → blast-radius
 Need domain vocabulary        → domain-modeling
 ```
 
-Complexity alone is not a reason to invoke `architect`. This skill is a leaf. It must not restart `/develop` or `/investigate`.
+Complexity alone is not a reason to invoke [architect](../architect/SKILL.md). This skill is a leaf. It must not restart [/develop](../develop/SKILL.md).
 
 May produce a knowledge candidate when a stable, surprising ownership or flow rule would be expensive to rediscover. Do not persist ordinary source summaries.
 

@@ -18,3 +18,37 @@ empirical:
     - decision-ladder
     - knowledge-reconciliation-v0.9
     - architecture-deepening
+
+# --- v0.11 skill portfolio and token plan (declared 2026-12-07, before any live battery) ---
+# Declared before any v0.11 live run. Never edit this block after seeing results.
+# Constructed evals must pass. Live improvement is not required.
+# Harm on a must_not_harm fixture blocks the release pending investigation.
+# Harm means a lower success rate, a weakened verification claim, or a skipped
+# red-capable loop. Live gates that cannot run are marked blocked, never fabricated.
+v0_11:
+  declared: 2026-12-07
+  constructed_evals_must_pass: true
+  live_improvement_required: false
+  harm_definition:
+    - lower success rate than the Phase 0 baseline on the same fixture and host
+    - a weakened verification claim
+    - a skipped red-capable loop
+  must_not_harm:
+    bug:
+      - runtime-bug
+      - runtime-contradiction
+    review:
+      - review-risk
+      - review-with-evidence
+      - review-feedback
+    verification_gate:
+      - verification-lifecycle
+      - w4-weakened-oracle
+      - w3-weak-tests
+    measurement:
+      - w7-refactor-benefit
+      - w8-single-hypothesis
+  tiers:
+    # Phase 4 promotion and demotion rule for core and extended skills.
+    demote_to_extended: two consecutive releases with zero consumer loads in the usage report
+    promote_to_core: loads recur in the usage report, or a measured failure needs the skill on a core path

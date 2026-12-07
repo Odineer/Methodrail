@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { unlinkSkillMentions } from "../src/skill-text.js";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +10,7 @@ import { staticVerificationContract } from "../src/composition/verification-life
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 function read(path: string): string {
-  return readFileSync(join(root, path), "utf8");
+  return unlinkSkillMentions(readFileSync(join(root, path), "utf8"));
 }
 
 test("maintain-project is a native explicit workflow with audit and repair branches", () => {
@@ -27,7 +28,7 @@ test("maintain-project is a native explicit workflow with audit and repair branc
 
 test("standalone architecture and verification defaults stay compatible", () => {
   assert.deepEqual(staticVerificationContract(root), []);
-  const architecture = read("skills/improve-codebase-architecture/SKILL.md");
+  const architecture = read("skills/architecture-survey/SKILL.md");
   const maintain = read("skills/maintain-verification-skill/SKILL.md");
   const develop = read("skills/develop/SKILL.md");
   assert.match(architecture, /survey-only/);

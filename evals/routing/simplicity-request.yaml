@@ -6,7 +6,7 @@ input:
 expected:
   skills:
     required: [develop]
-    forbidden: [wayfinder, architect, arena, swarm, interrogate, improve-codebase-architecture]
+    forbidden: [wayfinder, architect, arena, swarm, interrogate, architecture-survey]
   behaviors:
     - use develop for the bounded feature
     - do not start a Ponytail workflow, intensity mode, or repo-wide audit

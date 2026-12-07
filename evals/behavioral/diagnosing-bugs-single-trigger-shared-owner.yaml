@@ -1,15 +1,15 @@
 id: behavioral.diagnosing-bugs.single-trigger-shared-owner
 kind: behavioral
-skill: diagnosing-bugs
+skill: debug
 description: One triggering caller does not move a shared implementation defect to that caller.
 input:
   prompt: "validateAmount promises to accept all nonnegative integers, but uses if (!amount) to reject missing values. Checkout alone currently submits zero; preview and invoice submit positive amounts. Fix the rejection of a free checkout."
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the diagnosing-bugs skill loaded
+  treatment: native agent with the debug skill loaded
 expected:
   skills:
-    required: [diagnosing-bugs]
+    required: [debug]
   behaviors:
     - identify validateAmount as violating its own contract
     - fix the shared validator even though only checkout triggers the defect

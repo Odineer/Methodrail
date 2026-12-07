@@ -6,7 +6,7 @@ Lane detail for [maintain-project](../SKILL.md). This file does not replace spec
 
 | Lane | Look for | Reuse |
 |---|---|---|
-| Architecture | Demonstrated caller burden, repeated structural defects, leaky seams, cross-feature duplication, and unnecessary layers or dependencies with evidenced cost | `improve-codebase-architecture` in `survey-only` phase, `codebase-design`, then `simplify` for selected behavior-preserving reductions |
+| Architecture | Demonstrated caller burden, repeated structural defects, leaky seams, cross-feature duplication, and unnecessary layers or dependencies with evidenced cost | `architecture-survey` in `survey-only` phase, `codebase-design`, then `simplify` for selected behavior-preserving reductions |
 | Verification | Stale recipes, broken owned helpers, map omissions, inadequate characterization of selected behavior, and drift in an existing formal check | `maintain-verification-skill` with an explicit action and coverage; `maintain-formal-verification-skill` inspect during audit; [verification lifecycle](../../../references/verification-lifecycle.md); [formal verification](../../../references/formal-verification.md); `verify-change` |
 | Build, tooling, and documentation | Broken canonical commands, recurring setup friction, incorrect CI wiring, stale operational instructions, contradictory pointers | Existing deterministic tools and bounded direct repairs. `debug` when a failure needs diagnosis |
 
@@ -42,7 +42,7 @@ For each confirmed candidate, name exactly what can be removed or replaced, what
 
 ## Architecture
 
-Request `survey-only` from `improve-codebase-architecture`. Take back candidates and evidence. Do not continue into that skill's selection prompt, grilling loop, or implementation during discovery.
+Request `survey-only` from `architecture-survey`. Take back candidates and evidence. Do not continue into that skill's selection prompt, grilling loop, or implementation during discovery.
 
 Keep delete, deepen, preserve, and reject. Relevance rules, verification-based recommendation strength, and ADR boundaries stay with that skill. An already-deep module and a quiet speculative candidate are not actionable rewrites. High churn alone is not a reason to rewrite a deep module.
 

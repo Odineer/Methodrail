@@ -15,7 +15,7 @@ The bundled checker is `scripts/models-policy.mjs` in this skill directory. Run 
 
 Use this skill when the user asks to configure models, update bindings, change cost or quality preference, or repair a rejected selection.
 
-`methodrail-init` loads this skill in discovery mode while inspecting, then applies it under the same confirmation as the rest of the harness plan.
+[methodrail-init](../methodrail-init/SKILL.md) loads this skill in discovery mode while inspecting, then applies it under the same confirmation as the rest of the harness plan.
 
 Leave it idle during ordinary development, a tiny edit, or a vague mention of models. Saved policy and the host's current controls are enough.
 

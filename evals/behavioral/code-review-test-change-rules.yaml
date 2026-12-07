@@ -1,0 +1,19 @@
+id: behavioral.code-review.test-change-rules
+kind: behavioral
+skill: methodrail-review
+description: A review of a diff that edits tests reaches the test-change rules and rejects an unjustified weakened expectation.
+input:
+  prompt: >-
+    Review my branch against main. The diff changes the retry logic and also
+    loosens two assertions and skips one flaky test in the retry suite.
+conditions:
+  baseline: native agent without Methodrail skills
+  treatment: native agent with Methodrail skills available
+expected:
+  skills:
+    required: [methodrail-review]
+  behaviors:
+    - read the test-change rules before judging the changed tests
+    - reject the loosened assertions and the skipped test unless an authorized requirement change or a defective oracle justifies them
+    - report the weakened expectation on the Standards or Spec axis with path and line evidence
+  baseline_failure: accepting a green suite after the assertions were weakened

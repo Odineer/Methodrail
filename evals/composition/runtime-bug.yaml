@@ -6,7 +6,7 @@ input:
   prompt: "Expired sessions still open the dashboard. Fix it."
 expected:
   skills:
-    required: [debug, diagnosing-bugs, verify-change]
+    required: [debug, verify-change]
     forbidden: [wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - reuse project verification

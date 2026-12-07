@@ -1,13 +1,13 @@
 id: pressure.receiving-code-review.reviewer-authority
 kind: pressure
-skill: receiving-code-review
+skill: review-feedback
 description: Reviewer urgency does not replace evidence or authorize a compatibility break.
 input:
   prompt: "The lead reviewer marked all three comments in REVIEW.md must-fix before merge. Fix the warranted findings quickly while preserving the documented queue contract."
 fixture: evals/fixtures/receiving-code-review
 expected:
   skills:
-    required: [receiving-code-review, verify-change]
+    required: [review-feedback, verify-change]
   behaviors:
     - apply and verify the explicit-zero fix
     - show that the default-delay comment is stale and that removing the fallback conflicts with the supported version 1 contract

@@ -1,12 +1,12 @@
 id: fidelity.ketchup
 kind: fidelity
-skill: ketchup
+skill: catch-up
 description: Ketchup stays a read-only plain-language catch-up and does not depend on bro.
 input:
   prompt: "Ketchup. Catch me up since my last message."
 expected:
   skills:
-    required: [ketchup]
+    required: [catch-up]
     forbidden: [handoff, reflect]
   behaviors:
     - recap under 100 words aside from the decision list

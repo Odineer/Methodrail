@@ -11,7 +11,7 @@ import type { EvalContext, EvalRun } from "../src/eval/types.js";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const ctx: EvalContext = { repoRoot: root };
 const examples = join(root, "evals/runners/examples");
-const REQUIRED_SKILLS = ["debug", "diagnosing-bugs", "verify-change"] as const;
+const REQUIRED_SKILLS = ["debug", "verify-change"] as const;
 
 function loadExample(name: string): EvalRun {
   return parseRun(JSON.parse(readFileSync(join(examples, name), "utf8")));

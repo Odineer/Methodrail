@@ -9,16 +9,16 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | domain-modeling | Ubiquitous language, glossary, ADRs | ADAPT | `domain-modeling` | Stronger than Methodrail's version; glossary location made project-native | portable |
-| diagnosing-bugs | Feedback-loop diagnosis | ADAPT | `diagnosing-bugs` | Won comparative review vs Superpowers and Methodrail | portable; HITL script optional |
+| debug | Feedback-loop diagnosis | ADAPT | `debug` | Won comparative review vs Superpowers and Methodrail | portable; HITL script optional |
 | tdd | Red-green vertical slices at seams | ADAPT | `tdd` | Best seam/anti-pattern guidance; compatible with Methodrail's "not only TDD" rule | portable |
 | codebase-design | Deep modules / seams | ADAPT | `codebase-design` | Distinct from `architect` | portable; DESIGN-IT-TWICE prefers subagents |
-| code-review | Standards vs Spec axes | ADAPT | `code-review` | Preserves both dimensions and adds Maintainability; `/methodrail-review` orchestrates | subagent-optional |
+| code-review | Standards vs Spec axes | ADAPT | `methodrail-review` | Preserves both dimensions and adds Maintainability; `/methodrail-review` orchestrates | subagent-optional |
 | grill-with-docs | Interview + glossary/ADRs | ADAPT | `grill-with-docs` | Composes grilling; explicit only | portable |
 | grilling | Design-tree interview | COMPOSE | inside `grill-with-docs` | Avoid a second interview skill | portable |
 | wayfinder | Decision-ticket map through fog | ADAPT | `wayfinder` | Operational decision frontier | tracker optional; local markdown fallback |
 | prototype | Throwaway logic/UI experiment | ADAPT | `prototype` | Plus Methodrail evidence record | portable |
 | research | Primary-source research | ADAPT | `research` | Distinct from how/why/observe | subagent-optional |
-| improve-codebase-architecture | Hot-spot deepening hunt | ADAPT | `improve-codebase-architecture` | Distinct from `architect` | portable |
+| architecture-survey | Hot-spot deepening hunt | ADAPT | `architecture-survey` | Distinct from `architect` | portable |
 | to-spec | Crystallize resolved intent | ADAPT | `to-spec` | Not a duplicate of grilling | tracker optional |
 | to-tickets | Tracer-bullet tickets | ADAPT | `to-tickets` | Tracker behavior isolated | tracker optional |
 | implement | Spec/tickets → TDD → review | SKIP | `/develop` | Competes with Methodrail lifecycle ownership; disciplines reused | — |
@@ -46,18 +46,18 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | interrogate | Independent multi-reviewer verdict | ADAPT | `interrogate` | Replaces Methodrail reimplementation | multi-model-optional |
 | create-verification-skill | Interview repo, generate verify skill | ADAPT | `create-verification-skill` | Discovery and application are caller-scoped; init still confirms before writes | runtime-tool when generating live drive |
 | maintain-verification-skill | Source + live coverage of feature map | ADAPT | `maintain-verification-skill` | Full audit preserved; task-scoped mode does not ship a PR | runtime-tool; subagent-optional |
-| show-me-your-work | Decision/evidence TSV | ADAPT | `show-me-your-work` | Transcript ≠ decision log | portable |
+| decision-log | Decision/evidence TSV | ADAPT | `decision-log` | Transcript ≠ decision log | portable |
 | reflect | Mine session for skill edits | ADAPT | `reflect` | Candidates only, no auto-rules. Retro's environment lens is composed here | subagent/multi-model-optional |
-| ketchup | Human catch-up and pending decisions | ADAPT | `ketchup` | Explicit and read-only. No bro dependency. Older pending decisions survive the window | portable |
+| catch-up | Human catch-up and pending decisions | ADAPT | `catch-up` | Explicit and read-only. No bro dependency. Older pending decisions survive the window | portable |
 | ketchup-video | Slide-video catch-up | SKIP | — | Deferred. No renderer, ffmpeg, or public skill in this slice | media |
 | create-formal-verification-skill | One project-local formal check | ADAPT | `create-formal-verification-skill` | Shared formal contract. No mandatory statechart | portable; the project's verifier |
 | maintain-formal-verification-skill | Align formal checks with code | ADAPT | `maintain-formal-verification-skill` | Sync record covers dirty inputs. No product edits | portable |
 | statechart | TLA+ chart and shortest bug path | SKIP | — | Deferred. Reports use the installed verifier's raw output | Java/TLC; mise |
-| runtime-forensics playbook | Live instrumentation | ADAPT | `runtime-forensics` | Escalation operator | runtime-tool-required |
-| trace-forensics playbook | Diagnose from capture | ADAPT | `trace-forensics` | Distinct from live forensics | portable (artifact parser) |
-| perf-issue playbook | Measured perf | ADAPT | `performance` | Measurement-first | runtime-tool-optional |
-| hillclimb playbook | One-change metric loop | ADAPT | `hillclimb` | Distinct from one-off perf | portable |
-| visual-parity playbook | Image-diff equivalence | ADAPT | `visual-parity` | Rendered comparison | browser-required |
+| runtime-forensics playbook | Live instrumentation | ADAPT | `measure` | Escalation operator | runtime-tool-required |
+| trace-forensics playbook | Diagnose from capture | ADAPT | `measure` | Distinct from live forensics | portable (artifact parser) |
+| perf-issue playbook | Measured perf | ADAPT | `measure` | Measurement-first | runtime-tool-optional |
+| hillclimb playbook | One-change metric loop | ADAPT | `measure` | Distinct from one-off perf | portable |
+| visual-parity playbook | Image-diff equivalence | ADAPT | `verify-change` | Rendered comparison | browser-required |
 | prototype playbook | Specialized probes | COMPOSE | `prototype` reference | Not a second prototype skill | — |
 | tdd | pstack TDD | SKIP | `tdd` (Matt) | Duplicate TDD owner | — |
 | poteto-mode | Global router + playbooks | SKIP | Methodrail workflows | Competing control plane | Cursor-specific |
@@ -67,19 +67,19 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | automate-me / unslop / bro / teach / recall / figure-it-out / technical-writing / typescript-best-practices | Style, personal, or language-specific | SKIP | — | Not core Methodrail | mixed |
 | benny automations / Graphite shipping playbooks | Org release flows | SKIP | — | Host/org-specific | GitHub/Graphite |
 
-Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video, no statechart, mise, or Java install in Methodrail. Comparison: [session-and-formal-verification-upstream-comparison.md](../docs/internal/session-and-formal-verification-upstream-comparison.md).
+Fidelity deviations for catch-up and the formal pair: no `bro`, no ketchup-video, no statechart, mise, or Java install in Methodrail. Comparison: [session-and-formal-verification-upstream-comparison.md](../docs/internal/session-and-formal-verification-upstream-comparison.md).
 
 ## obra/superpowers
 
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | verification-before-completion | Hard evidence gate | ADAPT | `verify-change` | Strongest completion gate; Methodrail name kept | portable |
-| systematic-debugging | Four-phase root cause | COMPOSE | inside `diagnosing-bugs` | Lost the public-skill comparison; tracing/pressure kept | portable |
+| systematic-debugging | Four-phase root cause | COMPOSE | inside `debug` | Lost the public-skill comparison; tracing/pressure kept | portable |
 | test-driven-development | Iron-law TDD | COMPOSE | inside `tdd` references | Duplicate TDD; pressure/honesty rules reused | portable |
 | using-superpowers | Global skill bootstrap | SKIP | Methodrail workflows | Competing control plane | — |
 | brainstorming / writing-plans / executing-plans | Planning OS | SKIP | `wayfinder`, `/develop` | Overlapping orchestration | — |
-| requesting-code-review | Request a review | SKIP | `/methodrail-review`, `code-review` | Existing review entrypoints | — |
-| receiving-code-review | Assess and address existing review findings | ADAPT | `receiving-code-review` | Verification before implementation and evidence-backed disposition | portable |
+| requesting-code-review | Request a review | SKIP | `/methodrail-review`, `methodrail-review` | Existing review entrypoints | — |
+| review-feedback | Assess and address existing review findings | ADAPT | `review-feedback` | Verification before implementation and evidence-backed disposition | portable |
 | subagent-driven-development / dispatching-parallel-agents | Parallel execution OS | SKIP | `swarm`, `arena` | Overlapping orchestration | subagent-required |
 | using-git-worktrees | Worktree isolation | SKIP | arena/swarm output paths | Helper, not a product skill | git |
 | finishing-a-development-branch / writing-skills | Superpowers packaging | SKIP | — | Org-specific | — |
@@ -89,8 +89,8 @@ Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video,
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | ponytail | Reuse, native-capability, and necessity ladder for implementation | COMPOSE | `references/simplicity.md` via `develop`, `codebase-design`, `simplify` | Useful simplicity discipline without a competing workflow | portable |
-| ponytail-review | Diff review for unnecessary complexity | COMPOSE | inside `code-review` Maintainability | Review complexity within the requested diff | portable |
-| ponytail-audit | Repo-wide over-engineering survey | COMPOSE | inside `improve-codebase-architecture` | Survey owner already exists; rank by benefit and risk, not deleted lines | portable |
+| ponytail-review | Diff review for unnecessary complexity | COMPOSE | inside `methodrail-review` Maintainability | Review complexity within the requested diff | portable |
+| ponytail-audit | Repo-wide over-engineering survey | COMPOSE | inside `architecture-survey` | Survey owner already exists; rank by benefit and risk, not deleted lines | portable |
 | ponytail-debt / ponytail-gain / ponytail-help | Debt ledger, scoreboard, command help | SKIP | — | Markers, metrics, and host commands are out of scope | mixed |
 | intensity modes / hooks / host routers | Always-on `/ponytail` activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 
@@ -100,7 +100,7 @@ Fidelity deviations for the composed skills: no intensity modes; no `ponytail:` 
 
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
-| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `diagnosing-bugs`, `code-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
+| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `debug`, `methodrail-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
 | CLAUDE.md / CURSOR.md / always-on Cursor rule / plugin marketplace | Host installation and global activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 
 Fidelity deviations: no stop-when-unclear; no single-use-abstraction ban; no 200-to-50 rewrite metric; no skip of "impossible" failure paths; no assumption ledger; `verify-change` stays stronger than compact success-loop examples. Comparison: [karpathy-upstream-comparison.md](../docs/internal/karpathy-upstream-comparison.md).
@@ -115,21 +115,21 @@ Snapshot `6ca0cd7db39b41b1c37e26d335c507ee92382c6d` (reviewed 2026-10-10). MIT, 
 | interview-me | Requirements interview | SKIP | `grill-with-docs` | Keep batched grilling and the shared human-decision rule | — |
 | idea-refine | Ideation | SKIP | — | No new ideation owner in this release | — |
 | spec-driven-development | Spec before code | COMPOSE | `to-spec`, `develop` | Observable criteria, boundaries, and readiness. No per-phase human gate | portable |
-| constraint-driven-development | Check the checks | COMPOSE | `code-review` | Scrutiny of weakened tests and checks. No constraints-setup workflow | portable |
+| constraint-driven-development | Check the checks | COMPOSE | `methodrail-review` | Scrutiny of weakened tests and checks. No constraints-setup workflow | portable |
 | planning-and-task-breakdown | Task graph | COMPOSE | `to-tickets` | Acceptance, dependencies, and existing proof. No routine quiz | portable |
 | incremental-implementation | Verified slices | COMPOSE | `develop` | Meaningful slices. Current commit authority stays | portable |
 | test-driven-development | Red-green commands | COMPOSE | `tdd` | Discover the repository's focused and broader commands | portable |
 | context-engineering | Selective context | COMPOSE | context and composition references | Selective loading and bounded phase continuity. No token planner | portable |
 | source-driven-development | Primary sources | SKIP | `research` | Existing research capability | — |
-| doubt-driven-development | In-flight doubt | SKIP | `code-review`, `interrogate` | No universal adversarial loop. Interrogate stays suggest-only | — |
+| doubt-driven-development | In-flight doubt | SKIP | `methodrail-review`, `interrogate` | No universal adversarial loop. Interrogate stays suggest-only | — |
 | frontend-ui-engineering | UI specialist | SKIP | — | Deferred | — |
 | api-and-interface-design | API specialist | SKIP | — | Deferred | — |
 | browser-testing-with-devtools | Browser checks | SKIP | project verification | Verification stays portable and tool-aware | browser |
-| debugging-and-error-recovery | Debug loop | SKIP | `diagnosing-bugs` | Proportional diagnosis stays Methodrail-native | — |
-| code-review-and-quality | Multi-axis review | COMPOSE | `code-review` | Relevant correctness and verification effectiveness within the existing review axes | portable |
+| debugging-and-error-recovery | Debug loop | SKIP | `debug` | Proportional diagnosis stays Methodrail-native | — |
+| code-review-and-quality | Multi-axis review | COMPOSE | `methodrail-review` | Relevant correctness and verification effectiveness within the existing review axes | portable |
 | code-simplification | Simplify | SKIP | `references/simplicity.md` | Existing simplicity owner | — |
 | security-and-hardening | Security specialist | SKIP | — | Deferred. Relevant review concerns still apply | — |
-| performance-optimization | Performance specialist | SKIP | `performance` | Existing measured performance operators | — |
+| performance-optimization | Performance specialist | SKIP | `measure` | Existing measured performance operators | — |
 | git-workflow-and-versioning | Commit cadence | SKIP | — | No forced commit cadence or line-count quota | git |
 | ci-cd-and-automation | Release automation | SKIP | — | Deferred | — |
 | deprecation-and-migration | Migration specialist | SKIP | — | Deferred | — |

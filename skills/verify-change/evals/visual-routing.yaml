@@ -1,0 +1,9 @@
+id: skill.verify-change.visual-routing-positive
+kind: routing
+skill: verify-change
+description: "Pixel-exact matching activates verify-change, which carries the visual-claims branch."
+input:
+  prompt: "Make the new settings page match the old one exactly and prove it with image diffs."
+expected:
+  skills:
+    required: [verify-change]

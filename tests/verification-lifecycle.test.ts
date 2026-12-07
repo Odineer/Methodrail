@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { unlinkSkillMentions } from "../src/skill-text.js";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,8 +59,8 @@ test("verification followed by another relevant edit fails", () => {
 });
 
 test("inspection stays read-only and standalone defaults stay compatible", () => {
-  const maintain = readFileSync(join(root, "skills/maintain-verification-skill/SKILL.md"), "utf8");
-  const architecture = readFileSync(join(root, "skills/improve-codebase-architecture/SKILL.md"), "utf8");
+  const maintain = unlinkSkillMentions(readFileSync(join(root, "skills/maintain-verification-skill/SKILL.md"), "utf8"));
+  const architecture = unlinkSkillMentions(readFileSync(join(root, "skills/architecture-survey/SKILL.md"), "utf8"));
   assert.match(maintain, /Inspect never reports \*\*changed\*\*/);
   assert.match(maintain, /Write none of the owned files/);
   assert.match(maintain, /selects \*\*full audit\*\* and \*\*apply\*\*/);

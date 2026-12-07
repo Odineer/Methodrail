@@ -7,6 +7,8 @@ import { parseArgs } from "node:util";
 import { parseLedger } from "../../src/ledger/parse.js";
 import { formatSummary, summarizeLedgers } from "../../src/ledger/summarize.js";
 import { ledgerToRun, type LedgerRunOptions } from "../../src/ledger/to-run.js";
+import { formatUsage, summarizeUsage } from "../../src/ledger/usage.js";
+import { estimateTokens } from "../../src/tokens.js";
 
 function fail(message: string): never {
   console.error(message);
@@ -105,11 +107,38 @@ function summarize(argv: string[]): void {
   console.log(formatSummary(summary));
 }
 
+function usage(argv: string[]): void {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    options: {
+      "plugin-root": { type: "string" },
+      "exclude-workspace": { type: "string", multiple: true },
+    },
+    allowPositionals: true,
+  });
+  const dir = resolve(positionals[0] ?? defaultLedgerRoot());
+  const pluginRoot = resolve(values["plugin-root"] ?? process.cwd());
+  const files = listJsonl(dir).map((path) => ({ path, text: readFileSync(path, "utf8") }));
+  const skillsDir = join(pluginRoot, "skills");
+  const allSkills = existsSync(skillsDir) ? readdirSync(skillsDir).filter((n) => existsSync(join(skillsDir, n, "SKILL.md"))) : [];
+  const report = summarizeUsage(files, {
+    pluginRoot,
+    // This repository is the plugin source, not a consumer project.
+    excludeWorkspaces: [pluginRoot, ...(values["exclude-workspace"] ?? [])],
+    fileTokens: (rel) => {
+      const path = join(pluginRoot, rel);
+      return existsSync(path) ? estimateTokens(readFileSync(path, "utf8")) : 0;
+    },
+  });
+  console.log(formatUsage(report, allSkills));
+}
+
 function main(): void {
   const argv = process.argv.slice(2);
-  const command = argv[0] === "to-run" || argv[0] === "summarize" ? argv[0] : "to-run";
+  const command = ["to-run", "summarize", "usage"].includes(argv[0] ?? "") ? argv[0] : "to-run";
   const rest = argv[0] === command ? argv.slice(1) : argv;
-  if (command === "summarize") summarize(rest);
+  if (command === "usage") usage(rest);
+  else if (command === "summarize") summarize(rest);
   else toRun(rest);
 }
 

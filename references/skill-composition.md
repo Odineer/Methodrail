@@ -10,18 +10,22 @@ Do not turn every task into:
 
 ```text
 how → observe → domain-modeling → wayfinder → architect
-→ prototype → tdd → blast-radius → code-review → interrogate → reflect
+→ prototype → tdd → blast-radius → methodrail-review → interrogate → reflect
 ```
 
-That would be a failure. Ketchup, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
+That would be a failure. Catch-up, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
+
+## Model roles
+
+A skill that names a model role (`how explorer`, `arena runners`, `swarm workers`) binds a model only when `.methodrail/MODELS.yaml` exists or the user asked for a model choice. Then read [host capabilities](host-capabilities.md#model-roles) and follow its selection procedure, including for a rejected slug. Otherwise omit `model` and keep the host default. Omit `model` too when the host cannot choose one. Spawn a subagent only when the calling skill already justified one.
 
 ## One workflow owner at a time
 
 `/develop` owns the feature lifecycle. Inside it, `wayfinder`, `architect`, `prototype`, `tdd`, and `swarm` are bounded operators. They must not independently restart another full development lifecycle. Under `develop`, `architect` returns alternatives, a recommendation, and unresolved questions; it does not implement. [Simplicity](simplicity.md) supplies the shared procedure for substantive implementation, complexity assessment, and change-created cleanup. For mechanical edits, apply only comment discipline and change-created cleanup.
 
-`/debug` owns debugging. `diagnosing-bugs` owns the diagnosis procedure inside it. `runtime-forensics` is an escalation operator. `verify-change` is an evidence gate.
+`/debug` owns debugging. `debug` owns the diagnosis procedure inside it. `measure` is an escalation operator for measured and instrumented work. `verify-change` is an evidence gate.
 
-`/maintain-project` owns the maintenance portfolio: scope, cross-lane discovery, deduplication, ranking, and reconciliation. A bare invocation is a read-only audit. It does not edit product source, project guidance, verification infrastructure, or durable artifacts. While one selected item executes, that item's workflow owns the item lifecycle and then returns the ranked finding, the batch, and the verification evidence. The item workflow must not restart project-wide discovery. Architecture discovery uses `improve-codebase-architecture` in `survey-only` phase. Verification inspection returns `findings` and writes nothing. Application is a separate named action. Full verification coverage happens only when the caller names a full audit. Broad maintenance does not imply one. There is no debt ledger.
+`/maintain-project` owns the maintenance portfolio: scope, cross-lane discovery, deduplication, ranking, and reconciliation. A bare invocation is a read-only audit. It does not edit product source, project guidance, verification infrastructure, or durable artifacts. While one selected item executes, that item's workflow owns the item lifecycle and then returns the ranked finding, the batch, and the verification evidence. The item workflow must not restart project-wide discovery. Architecture discovery uses `architecture-survey` in `survey-only` phase. Verification inspection returns `findings` and writes nothing. Application is a separate named action. Full verification coverage happens only when the caller names a full audit. Broad maintenance does not imply one. There is no debt ledger.
 
 Avoid process recursion such as develop → wayfinder → architect → full develop → review → another workflow.
 
@@ -43,11 +47,11 @@ create-verification-skill → proposed or proved project verification
 maintain-verification-skill → inspect findings, or task-scoped / full-audit corrections when apply is named
 create-formal-verification-skill → one formal check when a formal target is express
 maintain-formal-verification-skill → inspect findings, or scoped apply when coverage is named
-ketchup → read-only human catch-up; no writes and no completion claim
+catch-up → read-only human catch-up; no writes and no completion claim
 maintain-project           → ranked audit; selected-repair evidence returned from the item owner
-code-review            → findings
-receiving-code-review  → decisions on received findings, plus evidence for authorized repairs
-show-me-your-work      → operational TSV trail; ADR only via the three-part gate
+methodrail-review            → findings
+review-feedback  → decisions on received findings, plus evidence for authorized repairs
+decision-log      → operational TSV trail; ADR only via the three-part gate
 reflect                → learning candidates; sole writer of typed notes after approval
 handoff                → bounded continuity artifact
 ```
@@ -74,19 +78,19 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Design / act
 
-`codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `clear-comments`
+`codebase-design`, `architecture-survey`, `tdd`, `debug`, `clear-comments`
 
 ### Assure
 
-`verify-change`, `code-review`, `blast-radius`, `interrogate`
+`verify-change`, `methodrail-review`, `blast-radius`, `interrogate`
 
 ### Scale / specialize
 
-`arena`, `swarm`, `runtime-forensics`, `trace-forensics`, `performance`, `hillclimb`, `visual-parity`
+`arena`, `swarm`, `measure`
 
 ### Continuity / learning
 
-`handoff`, `show-me-your-work`, `reflect`, `ketchup`, `writing-for-agents`
+`handoff`, `decision-log`, `reflect`, `catch-up`, `writing-for-agents`
 
 These are functional groupings inside one Methodrail family. Do not expose upstream families in user-facing organization.
 
@@ -119,12 +123,12 @@ swarm              = partition independent work
 arena              = multiple candidates for the same problem
 interrogate        = independent adversarial review
 how explorers      = partition understanding
-code-review axes   = independent review dimensions
+methodrail-review axes   = independent review dimensions
 ```
 
 ## Multi-agent cost gate
 
-Use [rigor](rigor.md) and [host capabilities](host-capabilities.md) to decide when parallel work earns its cost. Writing workflows use the [swarm implementation procedure](../skills/swarm/SKILL.md#implementation-slices). `code-review` owns [parallel review assignments](../skills/code-review/SKILL.md#4-review-each-axis).
+Use [rigor](rigor.md) and [host capabilities](host-capabilities.md) to decide when parallel work earns its cost. Writing workflows use the [swarm implementation procedure](../skills/swarm/SKILL.md#implementation-slices). `methodrail-review` owns [parallel review assignments](../skills/methodrail-review/SKILL.md#4-review-each-axis).
 
 ## Proportional examples
 
@@ -138,14 +142,14 @@ rename → inspect → edit → deterministic verification
 
 ```text
 develop → relevant understanding → acceptance criteria and existing proof
-→ tdd or another honest seam → code-review for a substantive delta
+→ tdd or another honest seam → methodrail-review for a substantive delta
 → repair material findings → verify-change on the final state → one owner report
 (create or task-scoped maintenance only when the verification lifecycle selects them)
 ```
 
-Mechanical work stays inspect, edit, and the adequate check. It does not load `code-review`.
+Mechanical work stays inspect, edit, and the adequate check. It does not load `methodrail-review`.
 
-When received findings are disputed or materially ambiguous, the implementation owner can load [receiving-code-review](../skills/receiving-code-review/SKILL.md) to decide what the evidence supports. The owner retains repair scope and final verification.
+When received findings are disputed or materially ambiguous, the implementation owner can load [review-feedback](../skills/review-feedback/SKILL.md) to decide what the evidence supports. The owner retains repair scope and final verification.
 
 ### Completion ownership
 
@@ -154,9 +158,9 @@ A composed leaf returns its result to the owning workflow. The owner emits one t
 ### Runtime bug
 
 ```text
-debug → diagnosing-bugs → observe → runtime-forensics only if needed
+debug → debug → observe → measure only if needed
 → regression evidence → fix → failure and fix scope
-→ code-review for a substantive production-code fix → verify-change
+→ methodrail-review for a substantive production-code fix → verify-change
 ```
 
 Every debug task assesses both scopes. Invoke `blast-radius` for shared behavior, boundary crossings, or uncertain impact; a clearly isolated fix needs a brief evidence-backed check. See [debug](../skills/debug/SKILL.md) for the procedure.
@@ -166,20 +170,20 @@ Every debug task assesses both scopes. Invoke `blast-radius` for shared behavior
 ```text
 develop → wayfinder → domain-modeling → how → architect
 → prototype empirical unknowns → implementation → blast-radius
-→ code-review → repair material findings → verify
+→ methodrail-review → repair material findings → verify
 → name interrogate if risk warrants; wait
 → one owner report
 ```
 
 ## Decision ladder
 
-Operational TSV rows and durable ADRs are one ladder, not two competing stores. `show-me-your-work` owns the six-column trail. `domain-modeling` / `grill-with-docs` offer ADRs through the shared [decision-record](protocols/decision-record.md) gate. Do not auto-promote.
+Operational TSV rows and durable ADRs are one ladder, not two competing stores. `decision-log` owns the six-column trail. `domain-modeling` / `grill-with-docs` offer ADRs through the shared [decision-record](protocols/decision-record.md) gate. Do not auto-promote.
 
 ## Knowledge and verification
 
 Feature maps may link canonical project knowledge. They do not copy claims and they do not write notes. Fresh verification evidence may feed `reflect`; it never crosses the durable knowledge boundary automatically.
 
-Create, maintain, and verify are separate bounded operations. Decisions live in [verification lifecycle](verification-lifecycle.md). Owning workflows select them. `verify-change` does not start creation or an audit. Review and investigate report gaps and stay read-only.
+Create, maintain, and verify are separate bounded operations. Decisions live in [verification lifecycle](verification-lifecycle.md). Owning workflows select them. `verify-change` does not start creation or an audit. Review and investigation report gaps and stay read-only.
 
 ## Control planes
 

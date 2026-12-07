@@ -1,7 +1,6 @@
 ---
 name: domain-modeling
 description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, ownership, states, or recording a consequential domain decision. Challenge fuzzy terms, stress-test with scenarios, and write canonical language down when it crystallises."
-when_to_use: Use when discussing codebase terminology, ownership, states, or recording a consequential domain decision. Challenges fuzzy terms and writes canonical language down.
 ---
 
 # Domain modeling
@@ -18,9 +17,9 @@ Do not force a filename. Prefer the project's established source of truth, in th
 2. Existing `.methodrail/knowledge/domain.md` only when that file is already the glossary
 3. Create lazily as a project-native file (`docs/domain.md` or an existing convention such as `CONTEXT.md`) when the first term is actually resolved. Do not force `GLOSSARY.md`. Do not create a new untyped file under `.methodrail/knowledge/`.
 
-If a `CONTEXT-MAP.md`, `GLOSSARY-MAP.md`, or equivalent exists, the repo has multiple contexts. Follow that map. System-wide decisions may live in `docs/adr/` or `.methodrail/knowledge/decisions/`; context-specific decisions stay with that context. Durable typed notes still go through `reflect` after approval.
+If a `CONTEXT-MAP.md`, `GLOSSARY-MAP.md`, or equivalent exists, the repo has multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Follow that map. System-wide decisions may live in `docs/adr/` or `.methodrail/knowledge/decisions/`; context-specific decisions stay with that context. Durable typed notes still go through [reflect](../reflect/SKILL.md) after approval.
 
-If `.methodrail/PROJECT.md` exists, it should point at whichever glossary is canonical. Add or correct that pointer when creating or relocating the glossary; do not create a project harness just to hold a pointer, and do not copy the glossary into Methodrail-only duplicates. A later `methodrail-init` can adopt a project-native glossary that has no harness yet.
+If `.methodrail/PROJECT.md` exists, it should point at whichever glossary is canonical. Add or correct that pointer when creating or relocating the glossary; do not create a project harness just to hold a pointer, and do not copy the glossary into Methodrail-only duplicates. A later [methodrail-init](../methodrail-init/SKILL.md) can adopt a project-native glossary that has no harness yet.
 
 The glossary should be devoid of implementation details. It is a vocabulary, not a spec, scratch pad, or repository for implementation decisions. Use the format in [CONTEXT-FORMAT.md](references/CONTEXT-FORMAT.md), adapted to the file you actually maintain.
 
@@ -44,7 +43,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update the glossary inline
 
-When work establishes or changes a project-specific term or domain rule, update the canonical glossary in the same task. Don't batch these up. Read the existing definition first and change only what the new evidence supports. Record:
+When work establishes or changes a project-specific term or domain rule, update the canonical glossary in the same task. Update each as it is resolved. Read the existing definition first and change only what the new evidence supports. Record:
 
 - canonical term
 - definition
@@ -53,7 +52,7 @@ When work establishes or changes a project-specific term or domain rule, update 
 - invariants
 - rejected synonyms
 
-Keep it concise. Do not turn the domain model into a running requirements document. See the [knowledge model](../../references/knowledge/model.md).
+Keep it concise: record language and decisions, not requirements. See the [knowledge model](../../references/knowledge/model.md).
 
 ### Offer ADRs sparingly
 

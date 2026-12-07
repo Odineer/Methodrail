@@ -28,7 +28,7 @@ Use domain glossary vocabulary. Respect ADRs. Look for prefactor opportunities: 
 
 Give each ticket **blocking edges**. A ticket with no blockers can start immediately.
 
-**Wide refactors** are the exception. Sequence them as expand–contract rather than forcing a tracer bullet. Use `blast-radius` when a mechanical change fans across the codebase.
+**Wide refactors** are the exception. Sequence them as expand–contract rather than forcing a tracer bullet. Use [blast-radius](../blast-radius/SKILL.md) when a mechanical change fans across the codebase.
 
 ### 4. Choose the cut
 
@@ -49,6 +49,8 @@ Local ticket body:
 
 ```markdown
 # NN: Ticket title
+
+**Parent:** the parent issue's title, then its tracker reference. Omit when there is no parent issue.
 
 **Outcome:** the bounded observable result.
 

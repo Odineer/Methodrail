@@ -27,7 +27,7 @@ The N candidates receive the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive a rubric: 3–6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`.
-3. Pick runners. If the host supports choosing models, use the `arena runners` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. Otherwise spawn independent contexts on the default model, or run sequential independent attempts. Omit `model` when the host cannot choose one.
+3. Pick runners. If the host supports choosing models, bind the `arena runners` role ([model roles](../../references/skill-composition.md#model-roles)). Otherwise spawn independent contexts on the default model, or run sequential independent attempts.
 4. Assign output paths. Each candidate writes to its own location (git worktree where possible, otherwise a unique temp directory). N candidates writing to the same path is shared mutable state.
 
 ## Phase B: Fan out
@@ -36,7 +36,7 @@ Spawn all N in one message when the host allows parallel subagents. Each produce
 
 ## Phase C: Cross-judge
 
-After candidates complete, obtain one independent judge pass when possible. If the host can choose its model, use the `arena cross-judge` role in [host capabilities](../../references/host-capabilities.md) and follow its selection procedure, including a rejected slug. It sees the rubric and the candidates by path, scores each criterion, and recommends a base. Do not spawn the judge while candidates are still writing. Omit `model` when the host cannot choose one.
+After candidates complete, obtain one independent judge pass when possible. If the host can choose its model, bind the `arena cross-judge` role ([model roles](../../references/skill-composition.md#model-roles)). It sees the rubric and the candidates by path, scores each criterion, and recommends a base. Do not spawn the judge while candidates are still writing.
 
 ## Phase D: Pick a base
 
@@ -48,7 +48,7 @@ Walk each loser and port one or two things worth keeping. Fold by hand so the re
 
 ## Phase F: Verify
 
-The synthesized artifact has to hold up under `verify-change`. The arena does not earn a pass.
+The synthesized artifact has to hold up under [verify-change](../verify-change/SKILL.md). The arena does not earn a pass.
 
 ## Outputs
 

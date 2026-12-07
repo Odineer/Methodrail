@@ -54,13 +54,13 @@ Frame scope, establish a baseline, discover proportionally, deduplicate, rank, a
 2. Include the [consolidation scan](references/discovery.md#consolidation) in the applicable lanes. Record findings with the [discovery](references/discovery.md) contract. Rank consolidation candidates by demonstrated maintenance benefit and regression risk. Use urgency, effort, and dependencies to order the work. Keep speculative hypotheses out of the repair queue.
 3. An audit ends with the ranked report and a top recommendation.
 4. When repair is authorized, revalidate the selected findings, then hand each item to its owner. Use [swarm's implementation procedure](../swarm/SKILL.md#implementation-slices) for substantial independent repairs. Review each returned patch before integration, then review and verify the combined changes in the parent.
-5. Account for every selected item. Route behavior-preserving reductions to `simplify` when they warrant that workflow. Mark each item verified, stale, blocked, or still open with evidence. Stop when the batch is accounted for or an agreed budget is reached. Unexpected out-of-batch findings return to the report.
+5. Account for every selected item. Route behavior-preserving reductions to [simplify](../simplify/SKILL.md) when they warrant that workflow. Mark each item verified, stale, blocked, or still open with evidence. Stop when the batch is accounted for or an agreed budget is reached. Unexpected out-of-batch findings return to the report.
 
-A reproducible product defect found in these lanes is reported and may enter the selected batch through `debug`. Classify it as a defect. Do not relabel it as technical debt. Use `develop` only when the selected repair explicitly requires an intentional behavior change.
+A reproducible product defect found in these lanes is reported and may enter the selected batch through [debug](../debug/SKILL.md). Classify it as a defect. Do not relabel it as technical debt. Use [develop](../develop/SKILL.md) only when the selected repair explicitly requires an intentional behavior change.
 
 ## Outputs
 
-Default output stays in chat. Use an existing project backlog artifact only when the user asks to persist it. A persisted report keeps rejected findings with their reasons, so a later audit skips them unless the evidence changed. Use existing handoff facilities for continuity. Typed knowledge writes stay with `reflect`. There is no mandatory debt ledger, source marker, standing-rule update, or automatic issue filing.
+Default output stays in chat. Use an existing project backlog artifact only when the user asks to persist it. A persisted report keeps rejected findings with their reasons, so a later audit skips them unless the evidence changed. Use existing handoff facilities for continuity. Typed knowledge writes stay with [reflect](../reflect/SKILL.md). There is no mandatory debt ledger, source marker, standing-rule update, or automatic issue filing.
 
 Every report states inspected lanes, paths, and features; skipped areas; checks actually executed; and blockers. Partial coverage is not a project-wide clean claim. No findings is a valid result.
 
@@ -75,6 +75,6 @@ This skill owns the portfolio. Each selected workflow owns its assigned work and
 ```text
 Usually follows:              a human maintenance request
 Often produces:               ranked audit; selected-repair evidence
-Escalate to:                  improve-codebase-architecture, maintain-verification-skill, simplify, debug, develop
+Escalate to:                  architecture-survey, maintain-verification-skill, simplify, debug, develop
 Avoid combining automatically with: ordinary edits, standalone debug, review, a standalone architecture survey, a standalone verification audit
 ```

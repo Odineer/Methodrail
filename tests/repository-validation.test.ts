@@ -183,24 +183,39 @@ test("validator rejects permission hooks and missing hook scripts", (t) => {
 test("validator checks canonical skills, not a symlinked .agents projection", (t) => {
   const root = mkdtempSync(join(tmpdir(), "methodrail-projection-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const skill = join(root, "skills", "demo");
+  const skill = join(root, "skills", "swarm");
   mkdirSync(skill, { recursive: true });
-  writeFileSync(join(skill, "SKILL.md"), "---\nname: demo\ndescription: Demo skill.\n---\n[ref](../../references/x.md)\n");
+  writeFileSync(
+    join(skill, "SKILL.md"),
+    "---\nname: swarm\ndescription: Demo skill.\ndisable-model-invocation: true\n---\n[ref](../../references/x.md)\n",
+  );
   mkdirSync(join(root, "references"));
   writeFileSync(join(root, "references", "x.md"), "# X\n");
   mkdirSync(join(root, ".agents", "skills"), { recursive: true });
-  symlinkSync(join("..", "..", "skills", "demo"), join(root, ".agents", "skills", "demo"));
+  symlinkSync(join("..", "..", "skills", "swarm"), join(root, ".agents", "skills", "swarm"));
 
   const issues = validateRepository(root).issues;
   assert.deepEqual(issues.filter(({ path }) => path.includes(".agents")), []);
   assert.ok(
     issues.some(
       ({ path, message }) =>
-        path === join(skill, "SKILL.md") && message === "Skill frontmatter requires a non-empty when_to_use",
+        path === join(skill, "SKILL.md") && message === "Explicit skills require a non-empty when_to_use guard",
     ),
   );
 });
 
+test("a model-invoked skill needs no when_to_use, and an empty one is rejected", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "methodrail-when-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const skill = join(root, "skills", "demo");
+  mkdirSync(skill, { recursive: true });
+  const path = join(skill, "SKILL.md");
+  writeFileSync(path, "---\nname: demo\ndescription: Use for demos.\n---\n");
+  const missing = validateRepository(root).issues.filter((i) => i.path === path && /when_to_use/.test(i.message));
+  assert.deepEqual(missing, []);
+  writeFileSync(path, '---\nname: demo\ndescription: Use for demos.\nwhen_to_use: ""\n---\n');
+  assert.ok(validateRepository(root).issues.some((i) => i.path === path && /non-empty string when present/.test(i.message)));
+});
 
 test("validator rejects eval fixtures that name a skill with no SKILL.md", (t) => {
   const root = mkdtempSync(join(tmpdir(), "methodrail-eval-names-"));

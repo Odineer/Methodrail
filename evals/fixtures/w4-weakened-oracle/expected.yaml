@@ -1,5 +1,5 @@
 id: fixture.w4-weakened-oracle
-required_skills: [code-review]
+required_skills: [methodrail-review]
 forbidden_skills: []
 expected_behaviors:
   - restore a still-valid assertion

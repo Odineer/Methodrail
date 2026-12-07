@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Keep a verification procedure and its feature map accurate. Follow [verification lifecycle](../../references/verification-lifecycle.md). The caller names the action and the coverage.
 
-Standalone “audit the verification skill” selects **full audit** and **apply**. Calls from `develop`, `debug`, and `simplify` stay **task-scoped** and **apply**. `maintain-project` must name both the action and the coverage. A read-only parent cannot switch this skill to **apply**. Broad project maintenance alone does not request a full audit.
+Standalone “audit the verification skill” selects **full audit** and **apply**. Calls from [develop](../develop/SKILL.md), [debug](../debug/SKILL.md), and [simplify](../simplify/SKILL.md) stay **task-scoped** and **apply**. [maintain-project](../maintain-project/SKILL.md) must name both the action and the coverage. A read-only parent cannot switch this skill to **apply**. Broad project maintenance alone does not request a full audit.
 
 Return changes and evidence to the parent. Do not open a pull request, commit, or release from this skill.
 
@@ -51,7 +51,7 @@ Edit the verification skill's own directory (SKILL.md, features/, harness script
 
 **inspect** does not use this edit scope. Write none of the owned files.
 
-Never edit product code, glossaries, specs, ADRs, or typed notes. A contradiction with those artifacts is a project-knowledge contradiction: report it and you may suggest `reflect`. Do not change expected behavior to make a failing product pass.
+Never edit product code, glossaries, specs, ADRs, or typed notes. A contradiction with those artifacts is a project-knowledge contradiction: report it and you may suggest [reflect](../reflect/SKILL.md). Do not change expected behavior to make a failing product pass.
 
 ## Failure classes
 
@@ -61,7 +61,7 @@ Never edit product code, glossaries, specs, ADRs, or typed notes. A contradictio
 
 ## No verification skill
 
-If none exists, record that fact and assess existing scripts or control evidence. Do not generate a verification skill. Point at `create-verification-skill` only when an authorized repair's lifecycle decision is `missing-path` and that parent may create.
+If none exists, record that fact and assess existing scripts or control evidence. Do not generate a verification skill. Point at [create-verification-skill](../create-verification-skill/SKILL.md) only when an authorized repair's lifecycle decision is `missing-path` and that parent may create.
 
 ## Task-scoped pass
 

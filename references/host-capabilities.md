@@ -58,7 +58,7 @@ Z Code loads `skills/*/SKILL.md` from this plugin or from skill roots under `~/.
 | AskQuestion | Ask in the conversation. |
 | Browser / CDP | Repository CLI, tests, or headless harness. Record the gap. |
 | Model ids and `~/.cursor/rules/pstack-models.mdc` | Ignore them. Use `inherit`, a Z Code model id, or omit `model`. |
-| `disable-model-invocation` | Ignored. `when_to_use` carries the same guard — `Explicit request only` for explicit skills — and Z Code presents it to the model. |
+| `disable-model-invocation` | Ignored. `when_to_use` carries the same guard — `Explicit request only` for explicit skills — and Z Code presents it to the model. Model-invoked skills declare no `when_to_use`; Z Code reads their description (conformance-tested only; no live Z Code check). |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
 | Session transcript | Native `ListSessions` / `ReadSession` tools; read-only SQLite fallback (see below). |
 
@@ -79,7 +79,7 @@ Claude Code loads this repository as a plugin through `.claude-plugin/plugin.jso
 | Browser / CDP | Browser tools only when the session provides them. Otherwise use the repository CLI, tests, or headless harness, and record the gap. |
 | Model ids and `~/.cursor/rules/pstack-models.mdc` | Ignore them. Use Claude aliases per [model routing](model-routing.md), `inherit`, or omit `model`. |
 | `disable-model-invocation` | Enforced. The skill leaves Claude's listing and the Skill tool refuses it. A parent skill whose procedure names an explicit skill reads `../<name>/SKILL.md` from its own base directory ([parent composition](../skills/writing-for-agents/SKILL-MECHANICS.md#parent-composition)). |
-| Skill names | Claude Code bundles `simplify` and `code-review`. Under the plugin, bare names reach Claude Code's skills and Methodrail's are `methodrail:simplify` and `methodrail:code-review`. A symlink install shadows the bundled skills instead. |
+| Skill names | Claude Code bundles `simplify` and `methodrail-review`. Under the plugin, bare names reach Claude Code's skills and Methodrail's are `methodrail:simplify` and `methodrail:methodrail-review`. A symlink install shadows the bundled skills instead. |
 | Skill-local scripts | Resolve from the skill directory (`${CLAUDE_SKILL_DIR}`), not the project root. |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
 
@@ -113,6 +113,17 @@ Kimi Code loads `skills/` from this plugin through `.kimi-plugin/plugin.json`; p
 | `disable-model-invocation` | Enforced (Kimi Code spells it `disableModelInvocation` and accepts the hyphenated form). `when_to_use` is also read, so both guards reach the model. |
 | Skill names | Plugin skills are qualified `methodrail:<name>` and run through `/skill:methodrail:<name>`; a bare name never resolves to a plugin skill. |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
+
+## Reserved skill names
+
+First-party skill names a shipped Methodrail skill must not take, kept in `src/skill-naming.ts` and checked by `npm run validate`.
+
+| Host | Namespaced | Observed first-party names | Rule |
+|---|---|---|---|
+| Cursor | no | `review` | A shipped skill with the name fails validation. |
+| Claude Code | yes (`methodrail:<name>`) | `simplify`, `code-review`, `init`, `security-review`, `loop`, `schedule`, `run`, `steward` | A shipped skill with the name needs the `/methodrail:<name>` form in `docs/install.md`. Only `simplify` collides today. |
+
+`debug` and `measure` are not in the Claude Code list observed in a live session. They are not verified against Cursor's first-party list: if Cursor reserves either, rename the skill.
 
 ## Cursor
 

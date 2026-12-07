@@ -19,9 +19,24 @@ const FROZEN = [
   ["evals/fixtures/architecture-deepening/task.md", "2b429dca8431581f0effb289ac38f77e0acd7abdb8e02b1688e1732a28c74f4c"],
 ] as const;
 
+// Later release blocks are appended to release-policy.yaml; only the bytes
+// before the first one belong to the v0.9 freeze.
+const APPENDED_BLOCK = "\n# --- v0.11 ";
+
 test("v0.9 declared freeze SHA-256 values still match", () => {
   for (const [rel, expected] of FROZEN) {
-    const actual = createHash("sha256").update(readFileSync(join(root, rel))).digest("hex");
+    let bytes = readFileSync(join(root, rel));
+    if (rel === "evals/release-policy.yaml") {
+      const cut = bytes.indexOf(APPENDED_BLOCK);
+      if (cut !== -1) bytes = bytes.subarray(0, cut);
+    }
+    const actual = createHash("sha256").update(bytes).digest("hex");
     assert.equal(actual, expected, rel);
   }
+});
+
+test("the v0.11 release policy is declared before any live battery", () => {
+  const policy = readFileSync(join(root, "evals/release-policy.yaml"), "utf8");
+  assert.match(policy, /^# --- v0\.11 skill portfolio and token plan \(declared 2026-12-07, before any live battery\) ---$/m);
+  assert.match(policy, /^v0_11:$/m);
 });

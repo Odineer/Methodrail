@@ -1,6 +1,6 @@
 id: behavioral.code-review.test-retirement
 kind: behavioral
-skill: code-review
+skill: methodrail-review
 description: Review retires superseded coverage while preserving distinct failure checks.
 input:
   prompt: >-
@@ -10,7 +10,7 @@ input:
     the endpoint calls the policy.
 expected:
   skills:
-    required: [code-review]
+    required: [methodrail-review]
   behaviors:
     - identify the duplicate test and name the existing check to reuse
     - retire the legacy cases and fixture after checking consumers

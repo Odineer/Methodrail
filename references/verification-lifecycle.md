@@ -34,6 +34,14 @@ Creation is justified by the need for reusable verification. Absence of a `verif
 
 Do not change expected behavior to make a failing product pass. Return a product defect to the owning workflow.
 
+## Formal checks in implementation workflows
+
+`develop`, `debug`, and `simplify` share these rules.
+
+- When the task touches covered code of an existing formal check, or changes the operations a check represents, invoke `maintain-formal-verification-skill` with action `apply` and task-scoped coverage, and return its evidence to the calling workflow.
+- Invoke `create-formal-verification-skill` only when the task expressly names a formal check or proof target. Retries, concurrency, parsers, high rigor, and generic refactor intent do not authorize creation.
+- Judge and report formal results under [formal verification](formal-verification.md).
+
 ## Proportional path
 
 Tiny edits keep the cheap path. A label change with an adequate existing check does not bootstrap a feature map, a formal proof, or an application-wide audit.

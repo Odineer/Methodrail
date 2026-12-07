@@ -51,14 +51,11 @@ A fresh agent can continue from the document plus the referenced artifacts, with
 ## Neighbors
 
 ```text
-Usually follows:              develop, debug, investigate, prototype
+Usually follows:              develop, debug, prototype
 Often produces:               continuity artifact for a fresh agent
 Escalate to:                  reflect when lessons are in scope
-Human catch-up in this chat   → ketchup; this document is for the next agent
-Avoid combining automatically with: compact-as-substitute
+Human catch-up in this chat   → catch-up; this document is for the next agent
+Avoid combining automatically with: compact-as-substitute; reflect unless learning candidates are in scope
 ```
 
-- Often follows: long `develop` / `debug` / `investigate` sessions, `prototype` round-trips
-- May produce input for: the next session's workflow skill
-- Do not combine automatically with: `compact` as a substitute, or `reflect` unless learning candidates are in scope
-- Must not: copy specs/ADRs into the handoff, or write secrets
+Do not copy specs or ADRs into the handoff, and do not write secrets.

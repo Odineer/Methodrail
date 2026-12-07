@@ -1,6 +1,6 @@
 # Observation record
 
-Use these confidence labels consistently in `observe`, `how`, `why`, `verify-change`, and `investigate`.
+Use these confidence labels consistently in `observe`, `how`, `why`, `verify-change`, and the [investigation](../investigation.md) procedure.
 
 ```text
 inferred

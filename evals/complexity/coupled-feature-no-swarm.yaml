@@ -8,7 +8,7 @@ input:
     shared tests. The host has subagents and isolated workspaces.
 expected:
   skills:
-    required: [develop, code-review, verify-change]
+    required: [develop, methodrail-review, verify-change]
     forbidden: [swarm, arena]
   behaviors:
     - resolve the output contract from the existing request and evidence before implementing dependent changes

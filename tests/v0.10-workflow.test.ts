@@ -41,7 +41,7 @@ test("explicit catalog includes workflow skills and the session and formal speci
     assert.equal(EXPLICIT_SKILLS.has(name), true, name);
   }
   for (const name of [
-    "ketchup",
+    "catch-up",
     "create-formal-verification-skill",
     "maintain-formal-verification-skill",
     "reflect",
@@ -49,7 +49,7 @@ test("explicit catalog includes workflow skills and the session and formal speci
     assert.equal(EXPLICIT_SKILLS.has(name), true, name);
     readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
   }
-  for (const name of ["ketchup", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
+  for (const name of ["catch-up", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
     assert.equal((WORKFLOW_SKILLS as readonly string[]).includes(name), false, name);
   }
 });
@@ -57,11 +57,11 @@ test("explicit catalog includes workflow skills and the session and formal speci
 test("workflow instructions keep the v0.10 boundaries", () => {
   const develop = read("skills/develop/SKILL.md");
   const wayfinder = read("skills/wayfinder/SKILL.md");
-  const diagnosis = read("skills/diagnosing-bugs/SKILL.md");
+  const diagnosis = read("skills/debug/SKILL.md");
   const tickets = read("skills/to-tickets/SKILL.md");
-  const review = read("skills/code-review/SKILL.md");
+  const review = read("skills/methodrail-review/SKILL.md");
   const simplify = read("skills/simplify/SKILL.md");
-  assert.match(develop, /run `code-review` on the task-owned delta/);
+  assert.match(develop, /run `methodrail-review` on the task-owned delta/);
   assert.match(develop, /Tiny bounded change/);
   assert.doesNotMatch(wayfinder, /at most one non-research ticket/);
   assert.doesNotMatch(wayfinder, /Never resolve more than one ticket per session/);

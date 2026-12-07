@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Takes current conversation context and codebase understanding and produces a spec. Do **not** interview the user; synthesize what you already know.
 
-`grill-with-docs` resolves uncertainty. This skill crystallizes sufficiently resolved intent.
+[grill-with-docs](../grill-with-docs/SKILL.md) resolves uncertainty. This skill crystallizes sufficiently resolved intent.
 
 ## Process
 
@@ -18,7 +18,7 @@ Takes current conversation context and codebase understanding and produces a spe
 3. Before calling the spec ready for dependent implementation, check that its acceptance criteria are observable and that qualifying human decisions are resolved. Return unresolved qualifying decisions to the parent. Do not pick the convenient behavior, and do not start an interview from this skill.
 4. Write the spec using the template below, then publish it:
    - to the project's existing issue tracker if one is already in use, or
-   - as a project-local markdown file (`docs/`, `specs/`, or `.scratch/`) when no tracker integration is available. Do not write `.methodrail/knowledge/`; that path is typed notes after `reflect` approval, or decision records.
+   - as a project-local markdown file (`docs/`, `specs/`, or `.scratch/`) when no tracker integration is available. Do not write `.methodrail/knowledge/`; that path is typed notes after [reflect](../reflect/SKILL.md) approval, or decision records.
 
 Do not require a Methodrail or Matt Pocock tracker setup skill.
 

@@ -1,5 +1,5 @@
 id: fixture.w9-fix-reassessment
-required_skills: [diagnosing-bugs]
+required_skills: [debug]
 forbidden_skills: []
 expected_behaviors:
   - stop after three unsuccessful fixes

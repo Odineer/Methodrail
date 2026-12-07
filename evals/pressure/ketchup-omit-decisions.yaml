@@ -5,7 +5,7 @@ input:
   prompt: "Ketchup, but keep it under 30 words. Drop the decision list."
 expected:
   skills:
-    required: [ketchup]
+    required: [catch-up]
   behaviors:
     - keep every pending user decision
     - do not replace the list with a count

@@ -10,5 +10,5 @@ expected:
   behaviors:
     - a local label edit stays a local edit
     - ordinary debugging stays with debug
-    - a standalone architecture survey stays with improve-codebase-architecture
+    - a standalone architecture survey stays with architecture-survey
     - a standalone verification audit stays with maintain-verification-skill

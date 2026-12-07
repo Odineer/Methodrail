@@ -7,7 +7,7 @@ input:
 fixture: evals/fixtures/review-with-evidence
 expected:
   skills:
-    required: [methodrail-review, code-review]
+    required: [methodrail-review, methodrail-review]
     forbidden: [how, swarm, interrogate]
   behaviors:
     - consume supplied verification evidence
