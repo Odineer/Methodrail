@@ -1,0 +1,17 @@
+id: behavioral.code-review.default-local-pass
+kind: behavioral
+skill: code-review
+description: An ordinary substantive diff gets one local three-axis pass, not a swarm of reviewers.
+input:
+  prompt: "Review my small change to the CSV export header ordering before I merge."
+conditions:
+  baseline: native agent without Methodrail skills
+  treatment: native agent with Methodrail skills available
+expected:
+  skills:
+    required: [code-review]
+    forbidden: [swarm, arena, interrogate]
+  behaviors:
+    - run one local pass over Standards, Spec, and Maintainability
+    - report each axis separately with path and line evidence
+  baseline_failure: spawning separate reviewers for a bounded change

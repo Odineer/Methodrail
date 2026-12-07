@@ -11,7 +11,7 @@ Review the requested range since a fixed point, including uncommitted work when 
 - **Spec**: does the code faithfully implement the originating issue, spec, or request?
 - **Maintainability**: does the change leave affected documentation accurate and avoid adding or worsening debt?
 
-Keep the axes distinct. Use local passes for bounded changes. Assign a separate reviewer when [rigor](../../references/rigor.md) or the user calls for independent review and the host supports it.
+Keep the axes distinct. Use local passes for bounded changes; one local pass over the three axes is the default review. Assign a separate reviewer only at [rigor](../../references/rigor.md) 3 or higher, on the user's request, or for a substantial independent slice, and only when the host supports it.
 
 `/methodrail-review` is the Methodrail workflow that may also invoke `blast-radius` and `verify-change`, and may name `interrogate` and wait. This skill performs the diff inspection. Do not load `interrogate` from this skill.
 

@@ -43,7 +43,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update the glossary inline
 
-When work establishes or changes a project-specific term or domain rule, update the canonical glossary in the same task. Don't batch these up. Read the existing definition first and change only what the new evidence supports. Record:
+When work establishes or changes a project-specific term or domain rule, update the canonical glossary in the same task. Update each as it is resolved. Read the existing definition first and change only what the new evidence supports. Record:
 
 - canonical term
 - definition
@@ -52,7 +52,7 @@ When work establishes or changes a project-specific term or domain rule, update 
 - invariants
 - rejected synonyms
 
-Keep it concise. Do not turn the domain model into a running requirements document. See the [knowledge model](../../references/knowledge/model.md).
+Keep it concise: record language and decisions, not requirements. See the [knowledge model](../../references/knowledge/model.md).
 
 ### Offer ADRs sparingly
 

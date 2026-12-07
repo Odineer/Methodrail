@@ -1,0 +1,18 @@
+id: behavioral.why.cheap-path
+kind: behavioral
+skill: why
+description: A narrow why question is answered from one local record with citations and does not fan out.
+input:
+  prompt: "Why does parseConfig() default timeout to 30s? Check blame on that line."
+conditions:
+  baseline: native agent without Methodrail skills
+  treatment: native agent with Methodrail skills available
+expected:
+  skills:
+    required: [why]
+  behaviors:
+    - answer from git blame and the linked commit or PR with citations
+    - stop after the cheap path answers the question
+    - label any remaining inference as inferred
+    - leave the other evidence categories and the synthesizer unspawned
+  baseline_failure: inventing a rationale from the current code alone

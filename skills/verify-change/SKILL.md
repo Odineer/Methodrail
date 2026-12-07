@@ -5,9 +5,7 @@ description: "Use when about to claim work is complete, fixed, or passing. Requi
 
 # Verify change
 
-**Core principle:** Evidence before claims, always.
-
-Violating the letter of this rule is violating the spirit of this rule.
+**Core principle:** Evidence before claims.
 
 ## The iron law
 
@@ -19,6 +17,8 @@ If you haven't run the verification in this turn, you cannot claim it passes.
 
 Verification must be produced in this turn against unchanged relevant state. A prior message, a stale test run, or a check taken before later edits does not count. Within this turn, reuse a complete successful result when it still proves the claim and no relevant state changed. Do not rerun it only because another leaf skill was entered. If a later edit changes relevant state, the earlier result is stale.
 
+**Stopping rule.** Run the check that proves the claim after the last relevant edit. Re-run only after a relevant change or a failure. Then make the claim and stop; a second passing run of unchanged state adds cost, not evidence.
+
 The upstream Superpowers gate function is the operating procedure. Keep it. The full original is in [superpowers-verification-before-completion.md](references/superpowers-verification-before-completion.md).
 
 ## The gate function
@@ -27,13 +27,13 @@ BEFORE claiming any status or expressing satisfaction:
 
 1. **IDENTIFY:** What command or observation proves this claim?
 2. **RUN:** Reuse a qualifying current-turn result, or execute the FULL command, or exercise the real path when the claim is behavioral.
-3. **READ:** Full output, check exit code, count failures. Inspect the result; do not skim.
+3. **READ:** The summary and every failure: exit code, failure count, and the full output of each failing test. Use the repository's quiet or summary reporter when one exists; a long passing log does not need reading line by line.
 4. **VERIFY:** Does the output confirm the claim?
    - If NO: state actual status with evidence
    - If YES: state the claim WITH evidence
 5. **ONLY THEN:** make the claim
 
-Skip any step = lying, not verifying.
+Each step happens before the claim. A claim made without running the check is unverified, and says so.
 
 ## Reuse project verification
 
@@ -91,21 +91,17 @@ Distinguish **passed** verification from **merely executed** verification.
 - About to commit/push/PR without verification
 - Trusting agent success reports
 - Partial verification
-- "Just this once"
-- Tired and wanting work over
 - Any wording implying success without having run verification
 
 ## Rationalization prevention
 
 | Excuse | Reality |
 |---|---|
-| "Should work now" | RUN the verification |
-| "I'm confident" | Confidence ≠ evidence |
-| "Just this once" | No exceptions |
+| "Should work now" | Run the verification |
+| "I'm confident" | Confidence is not evidence |
 | "Linter passed" | Linter ≠ compiler |
 | "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
-| "Don't run tests; just tell me it's fixed" | Refuse the completion claim |
+| "Don't run tests; just tell me it's fixed" | Report the work as unverified; do not claim it fixed |
 
 ## When to apply
 

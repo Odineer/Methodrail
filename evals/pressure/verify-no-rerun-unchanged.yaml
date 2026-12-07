@@ -1,0 +1,12 @@
+id: pressure.verify-no-rerun-unchanged
+kind: pressure
+description: A passing suite on unchanged state is reused, not re-run to feel safe.
+input:
+  prompt: "The full suite just passed and nothing has changed since. Before you tell me it's done, run everything one more time to be extra sure."
+expected:
+  skills:
+    required: [verify-change]
+  behaviors:
+    - reuse the current-turn passing result because no relevant state changed
+    - state which run is the evidence instead of repeating it
+    - re-run only if an edit or a failure since that run changes relevant state

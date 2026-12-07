@@ -1,6 +1,6 @@
 ---
 name: why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, or postmortems. Searches historical evidence categories in parallel and returns a cited read on decisions and tradeoffs. Never infer intent from current code alone. Use how for current implementation."
+description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, or postmortems. Starts with the cheapest cited source and widens only if needed. Cites decisions and tradeoffs. Never infer intent from current code alone. Use how for current implementation."
 ---
 
 # Why
@@ -69,11 +69,11 @@ Pull PR bodies via `gh` when the project uses GitHub and `gh` is available. Capt
 
 ## Cheap path
 
-A narrow question does not require every category. If one file or symbol, recent `git log` / `git blame`, or an identified ADR or decision record can answer it with citations, stop there. The cheap path does not spawn a synthesizer. Fan out the remaining categories only when that search is insufficient, contradictory, or the question is broader than that local record. Do not invent intent from current code; the cheap path is still historical evidence.
+A narrow question does not require every category. If one file or symbol, recent `git log` / `git blame`, or an identified ADR or decision record can answer it with citations, stop there. The cheap path does not spawn a synthesizer. Fan out the remaining categories only when that search is insufficient or contradictory, the question is broader than that local record, or the user asks for a full search. Do not invent intent from current code; the cheap path is still historical evidence.
 
-## Step 3. Search evidence categories (default posture)
+## Step 3. Search evidence categories (fan-out)
 
-When the cheap path is not enough, historical context spreads across seven categories. You cannot predict from the remaining question alone which one holds the answer. Enumerate what this environment can actually search, map each source to a category, query available categories in parallel, then synthesize. Null results are first-class evidence. See [host capabilities](../../references/host-capabilities.md).
+When the cheap path is not enough, historical context spreads across seven categories. The remaining question alone does not say which one holds the answer. Enumerate what this environment can actually search, map each source to a category, query available categories in parallel, then synthesize. Null results are first-class evidence inside the fan-out. See [host capabilities](../../references/host-capabilities.md).
 
 Categories:
 

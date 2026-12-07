@@ -16,6 +16,7 @@ interface InventoryFile {
   capability_renames?: { from: string; to: string; reason: string }[];
   moves?: { file: string; anchor?: string; to_file: string; reason: string }[];
   removed?: { file: string; anchor?: string; reason: string }[];
+  anchor_renames?: { file: string; from: string; to: string; reason: string }[];
 }
 
 function ownerExists(root: string, owner: string): boolean {
@@ -37,8 +38,9 @@ export function checkCapabilityInventory(root: string): string[] {
   const ownerChanges = new Map((inventory.owner_changes ?? []).map((c) => [c.capability, c]));
   const removed = inventory.removed ?? [];
   const moves = inventory.moves ?? [];
+  const anchorRenames = inventory.anchor_renames ?? [];
 
-  for (const entry of [...(inventory.capability_renames ?? []), ...ownerChanges.values(), ...removed, ...moves]) {
+  for (const entry of [...(inventory.capability_renames ?? []), ...ownerChanges.values(), ...removed, ...moves, ...anchorRenames]) {
     if (!entry.reason?.trim()) problems.push(`inventory entry without a reason: ${JSON.stringify(entry)}`);
   }
 
@@ -78,7 +80,8 @@ export function checkCapabilityInventory(root: string): string[] {
         const location = anchorMove?.to_file ?? fileMove?.to_file ?? procedure.file;
         const text = read(location);
         if (text === null) continue;
-        if (!h2Anchors(text).includes(anchor)) {
+        const renamed = anchorRenames.find((r) => r.file === procedure.file && r.from === anchor)?.to ?? anchor;
+        if (!h2Anchors(text).includes(renamed)) {
           problems.push(`${capability.capability}: anchor "${anchor}" from ${procedure.file} is not in ${location}`);
         }
       }

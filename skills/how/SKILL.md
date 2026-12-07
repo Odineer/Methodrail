@@ -12,7 +12,7 @@ Two modes:
 1. **Explain** (default). Explore the codebase and produce a clear explanation.
 2. **Critique.** Explain first, then independently identify architectural issues.
 
-Critique is not the default. Do not make every exploration adversarial.
+Critique is not the default; keep ordinary exploration explanatory.
 
 ## Before expensive exploration
 
@@ -74,8 +74,6 @@ Every exploration, simple or complex, must actually do this work:
 4. **Find boundaries.** Inputs, outputs, and seams with other subsystems.
 5. **Record unknowns.** If a step cannot be traced, say so. Label inference as inferred, not observed.
 
-Do not infer architecture from filenames alone.
-
 ### Step 2a. Explore (complex questions only)
 
 Decompose the question into 2–4 parallel exploration angles, each a distinct slice so explorers don't duplicate work. Example split for "how does the rate limiter work?":
@@ -111,7 +109,7 @@ Once all explorer slices return, synthesize them into one coherent explanation u
 
 ### Step 4. Present
 
-Present the explanation. You may lightly edit for clarity or add conversation context, but don't substantially rewrite.
+Present the explanation. You may lightly edit for clarity or add conversation context; keep its substance.
 
 ### Output format
 
@@ -137,7 +135,7 @@ Not the default. Use it when existing structure is questionable, architectural c
 
 - Read-only. No production code changes.
 - Do not infer architecture from filenames alone.
-- Do not produce giant repository summaries unless specifically requested.
+- Keep summaries scoped to the question unless a repository summary is requested.
 - Runtime evidence is out of scope unless you escalate to `observe`.
 
 ## Neighbors

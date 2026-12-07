@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Replace pressure wording with stopping rules (v0.11 Phase 3). Behavior-changing; every gate is kept.
+
+- `verify-change` keeps the iron law, the gate function, the claim table, and the reuse rule. "Skip any step = lying", "No exceptions", and the tiredness rows give way to a stopping rule: run the check that proves the claim after the last relevant edit, re-run only after a relevant change or a failure, then stop. READ now means the summary plus the full output of every failing test, through the repository's quiet reporter when one exists
+- `why` makes the cheap path the default and fans out over the evidence categories only when that is insufficient or contradictory, the question is broad, or the user asks. `code-review` and `develop` default to one local review pass; a separate reviewer or swarm review needs rigor 3 or higher, an explicit request, or a substantial independent slice. `develop` still runs `code-review` on every substantive change. `tdd` states the broad suite as once before the slice is done. A few hot-path prohibitions in `how`, `tdd`, and `domain-modeling` are stated as the target behavior
+- Five new constructed evals (reuse of an unchanged passing run, failures read in full, a narrow why question stays cheap, a high-rigor review keeps independence, an ordinary review stays local) and `tests/gate-wording.test.ts` guard the gates. The paired live battery that would show unchanged success and lower re-runs is blocked (no baseline exists); no cost or behavior improvement is claimed
+
 Move non-default branches into references (v0.11 Phase 2). No capability change.
 
 - `how` critique mode now lives in `skills/how/references/critique-mode.md`; the body keeps one trigger paragraph. `code-review` moves its parallel-review procedure, smell baseline, and test-change rules into `skills/code-review/references/`; the body keeps the three axes, the union-pinning procedure, the severity rule, and the weakened-test gate. Estimated body size falls by about 400 tokens for `how` and 340 for `code-review` (the references load only on their branch)
