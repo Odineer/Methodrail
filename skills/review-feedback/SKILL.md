@@ -1,6 +1,6 @@
 ---
 name: review-feedback
-description: "Review feedback: assess existing findings from a PR, reviewer, or handoff. Dispatch and verify repairs when asked to fix them. Fresh diff reviews go to code-review."
+description: "Review feedback: assess existing findings from a PR, reviewer, or handoff. Dispatch and verify repairs when asked to fix them. Fresh diff reviews go to methodrail-review."
 ---
 
 # Review feedback

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.1 — 2026-12-07
+
+Fix three defects found reviewing 0.11.0. No skill is added, removed, or renamed.
+
+- `review-feedback`'s description sent fresh diff reviews to `code-review`, which 0.11.0 retired. On Claude Code that name reaches Claude Code's bundled `/code-review`. It now names `methodrail-review`
+- Validation rejects a retired skill name in a shipped skill's description or body: a backticked, slash, or linked mention of any name in `src/retired-skills.ts`, or a bare hyphenated one. Reference file names such as `runtime-forensics.md` are not mentions
+- `debug`'s description again routes a test that is red in every run and about to be dismissed as environmental. 0.11.0 had moved that clause into the body, where it applies only after `debug` is already loaded. New routing eval `skill.debug.routing-environmental`. The description says "red-capable loop" to stay under the 300-character ceiling; the always-loaded layer stays below its 0.11.0 figure (estimated 1232 tokens)
+- The 0.11.0 migration table said the always-loaded rule names `references/investigation.md`. It does not; `how` links it and its description routes existing-system questions there. The table is corrected. No behavior changed
+- `debug`'s body drops a sentence about its v0.10 history
+
+No live battery has run for this patch.
+
 ## 0.11.0 — 2026-12-07
 
 Make Methodrail smaller, cheaper to route, and easier to name, without removing a capability. Forty-five skills become thirty-eight: overlapping ones merge under one owner, four names change to say what the skill does, and the rest stay as they were. Every pre-v0.11 capability still has an owner and a procedure, checked by `tests/capability-inventory.test.ts`. **This release is breaking for anyone who types an old slash command.** Recorded eval runs keep scoring: `src/retired-skills.ts` maps each old name to its new owner.
@@ -11,7 +23,7 @@ Make Methodrail smaller, cheaper to route, and easier to name, without removing 
 | `diagnosing-bugs` | `debug` | `/methodrail:debug` | `debug` is now model-invocable and holds the diagnosis loop and the fix workflow. Its trigger text covers broken, failing, flaky, and slow code |
 | `performance`, `hillclimb`, `runtime-forensics`, `trace-forensics` | `measure` | `/methodrail:measure` | Explicit. One branch table; each playbook moved unchanged to `skills/measure/references/` |
 | `code-review` | `methodrail-review` | `/methodrail:methodrail-review` | Now model-invocable. Retiring `code-review` removes the clash with Claude Code's bundled skill |
-| `investigate` | `references/investigation.md` | reached through `how` | The procedure is unchanged. `how` links it and the always-loaded rule names it |
+| `investigate` | `references/investigation.md` | reached through `how` | The procedure is unchanged. `how` links it, and its description routes existing-system questions there. (Corrected in 0.11.1: the always-loaded rule does not name it.) |
 | `visual-parity` | the Visual claims section of `verify-change` | `/methodrail:verify-change` | The playbook is `skills/verify-change/references/visual-claims.md` |
 | `receiving-code-review` | `review-feedback` | `/methodrail:review-feedback` | Rename |
 | `ketchup` | `catch-up` | `/methodrail:catch-up` | Rename |

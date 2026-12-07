@@ -12,7 +12,9 @@ import {
   firstMentionIssues,
   nameIssues,
   reservedOnNamespacedHosts,
+  retiredNameIssues,
 } from "./skill-naming.js";
+import { RETIRED_SKILLS } from "./retired-skills.js";
 import { walkFiles } from "./fs-walk.js";
 import { evaluateRepositoryKnowledge } from "./knowledge/report.js";
 import { evaluateProjectMd, evaluateProjectMdFile } from "./project-md.js";
@@ -263,6 +265,8 @@ function validateSkill(path: string, shipped: boolean, shippedNames: readonly st
     }
     const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
     for (const message of firstMentionIssues(folder, body, shippedNames)) issues.push(issue(path, message));
+    const description = typeof metadata.description === "string" ? metadata.description : "";
+    for (const message of retiredNameIssues(`${description}\n${body}`, RETIRED_SKILLS)) issues.push(issue(path, message));
   }
   if (EXPLICIT_SKILLS.has(folder) && metadata["disable-model-invocation"] !== true) {
     issues.push(issue(path, `${folder} must set disable-model-invocation: true`));
