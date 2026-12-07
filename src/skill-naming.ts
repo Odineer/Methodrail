@@ -138,3 +138,27 @@ export function firstMentionIssues(skill: string, body: string, names: readonly 
   }
   return problems;
 }
+
+/**
+ * A retired skill name in shipped skill text sends the agent to a skill that no
+ * longer exists, or, on Claude Code, to a bundled skill of the same name
+ * (`code-review`). Flags skill-mention forms (backticked, slash, or a link to
+ * its SKILL.md) anywhere, and bare hyphenated names, which are not English words.
+ * A file name such as `runtime-forensics.md` is not a skill mention.
+ */
+export function retiredNameIssues(text: string, retired: Readonly<Record<string, string>>): string[] {
+  const problems: string[] = [];
+  for (const [old, owner] of Object.entries(retired)) {
+    const name = escapeRegExp(old);
+    const forms = [
+      `\`/?${name}\``,
+      `(?:\\.\\./)+${name}/SKILL\\.md`,
+      `(?<=^|[\\s("'])/${name}(?![\\w\\-/])`,
+      ...(old.includes("-") ? [`(?<![\\w\\-/.])${name}(?![\\w\\-]|\\.\\w)`] : []),
+    ];
+    if (new RegExp(forms.join("|")).test(text)) {
+      problems.push(`Retired skill name "${old}" is still named; use "${owner}"`);
+    }
+  }
+  return problems;
+}

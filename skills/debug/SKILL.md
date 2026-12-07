@@ -1,11 +1,11 @@
 ---
 name: debug
-description: "Debug broken, failing, flaking, or slow code, including network symptoms (packet loss, resets, timeouts) and failures first seen in a manual live run. Build a red-capable feedback loop before hypothesising. Not for feature work or pure how-questions."
+description: "Debug broken, failing, flaking, or slow code, including network symptoms (packet loss, resets, timeouts), failures first seen in a manual live run, and a red test about to be dismissed as environmental. Build a red-capable loop before hypothesising. Not for feature work or pure how-questions."
 ---
 
 # Debug
 
-Find the mechanism before changing code. This skill owns the diagnosis loop and the fix workflow around it. Skip phases only when explicitly justified. A tight diagnosis loop costs less than speculative patching; do not profile or trace every bug. Absorbs the v0.10 `debug` skill.
+Find the mechanism before changing code. This skill owns the diagnosis loop and the fix workflow around it. Skip phases only when explicitly justified. A tight diagnosis loop costs less than speculative patching; do not profile or trace every bug.
 
 Read the canonical domain glossary if one exists. Prefer documented start/doctor/drive commands over asking how the project runs. A test that fails in every run is not environmental until the project's documented known-environmental failures say so; check them first.
 

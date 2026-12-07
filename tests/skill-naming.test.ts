@@ -6,7 +6,9 @@ import {
   firstMentionIssues,
   nameIssues,
   reservedOnNamespacedHosts,
+  retiredNameIssues,
 } from "../src/skill-naming.js";
+import { RETIRED_SKILLS } from "../src/retired-skills.js";
 import { unlinkSkillMentions } from "../src/skill-text.js";
 import { HOST_RESERVED_SKILL_NAMES } from "../src/validate.js";
 
@@ -53,4 +55,15 @@ test("host first-party names: unnamespaced hosts reject, namespaced hosts need d
   assert.equal(HOST_RESERVED_SKILL_NAMES.has("review"), true);
   assert.equal(HOST_RESERVED_SKILL_NAMES.has("simplify"), false);
   assert.ok(reservedOnNamespacedHosts().some(({ host, name }) => host === "claude-code" && name === "simplify"));
+});
+
+test("a retired skill name in skill text is flagged, a file name or English word is not", () => {
+  const flagged = (text: string) => retiredNameIssues(text, RETIRED_SKILLS).length;
+  assert.equal(flagged("Fresh diff reviews go to code-review."), 1);
+  assert.equal(flagged("Run `/diagnosing-bugs` first."), 1);
+  assert.equal(flagged("See [investigate](../investigate/SKILL.md)."), 1);
+  assert.equal(flagged("Use `performance` for this."), 1);
+  assert.equal(flagged("Fresh diff reviews go to methodrail-review."), 0);
+  assert.equal(flagged("Read [runtime-forensics.md](references/runtime-forensics.md)."), 0);
+  assert.equal(flagged("Investigate the performance regression."), 0);
 });

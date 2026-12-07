@@ -1,0 +1,9 @@
+id: skill.debug.routing-environmental
+kind: routing
+skill: debug
+description: "A test red in every run, about to be written off as environmental, activates debug."
+input:
+  prompt: "test_sync_upload has failed on every CI run this week. It's probably just the CI environment, so let's mark it skipped and move on"
+expected:
+  skills:
+    required: [debug]
