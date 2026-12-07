@@ -1,7 +1,6 @@
 ---
 name: observe
 description: Establish a baseline, exercise a real user/client path, and record runtime evidence. Use when behavior is in question and observation is reasonably cheap.
-when_to_use: Use when behavior is in question and exercising a real user or client path is reasonably cheap. Establishes a baseline and records runtime evidence.
 ---
 
 # Observe
@@ -9,10 +8,6 @@ when_to_use: Use when behavior is in question and exercising a real user or clie
 ## Problem
 
 Source can establish implementation. It cannot automatically establish runtime behavior. Agents still say 'users see X' after reading a handler.
-
-## Observed failure
-
-The agent reads a route handler, narrates the UX, and never starts the app. Or it calls a guess 'observed'.
 
 ## When to activate
 
@@ -65,10 +60,6 @@ An observation record: question, baseline, exercise, result, confidence, reprodu
 ## What survives
 
 Reproduction steps, observed outcomes, confidence labels. Discard raw logs unless they encode a durable contract.
-
-## Evaluation
-
-Positive routing for 'what do users see' and runtime symptoms. Negative: pure how-questions can stay on how. Pressure: refuse to relabel inference as observation.
 
 ## Neighbors
 

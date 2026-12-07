@@ -55,7 +55,7 @@ Keep `wayfinder`, `architect`, `prototype`, and `arena` off the routine path. Ne
 
 ## Workflow
 
-1. Read `.methodrail/PROJECT.md` if present. Follow pointers only when relevant. Before relying on a stored note, follow [knowledge reuse](../../references/knowledge/reuse.md).
+1. Follow harness pointers only when relevant. Before relying on a stored note, follow [knowledge reuse](../../references/knowledge/reuse.md).
 2. Classify uncertainty with the [decision frontier](../../references/decision-frontier.md), including the [human-decision rule](../../references/decision-frontier.md#consequential-assumptions). Resolve only currently actionable questions. Use the cheapest reliable method: deterministic tool, source/`how`, `observe`, `why`, `research`, `prototype`, `domain-modeling`, or a human. Ask one batch only when both conditions in that rule hold. Routine seams, helper names, and established conventions are not a batch.
 3. Define observable success and select existing proof before editing. Apply [Verification](#verification). When a multi-step implementation plan is warranted, pair each meaningful outcome with the evidence that will verify it. Reuse a check across steps where appropriate; do not introduce a separate test or approval for every step. A tiny edit does not acquire a spec document.
 4. Apply the [simplicity procedure](../../references/simplicity.md) before substantive implementation. Identify the existing owner, what can be reused, and what the change can retire. Keep mechanical edits on inspect → edit → check, with change-created cleanup after replacements or deletions.
@@ -81,12 +81,12 @@ Matt's `implement` skill is not a public Methodrail skill. `/develop` owns the l
 
 ## Verification
 
-Follow [verification lifecycle](../../references/verification-lifecycle.md).
+Follow [verification lifecycle](../../references/verification-lifecycle.md), including its [formal-check rules](../../references/verification-lifecycle.md#formal-checks-in-implementation-workflows). Decisions used here: `adequate-existing`, `scripts-sufficient`, `missing-path`, `mapped-change`.
 
 - Reuse adequate verification, tests, scripts, or control docs. Do not invoke `create-verification-skill` when those already prove the change.
 - Invoke `create-verification-skill` in application phase only for decision `missing-path`, inside this task's authorized scope. Discovery-only requests do not write files.
 - Invoke `maintain-verification-skill` in task-scoped mode for decision `mapped-change`, including a new user-facing behavior the map does not yet list. Update the index and the affected entries. Do not start a full audit from this workflow.
-- When this task touches covered code of an existing formal check, invoke `maintain-formal-verification-skill` with action `apply` and task-scoped coverage. Invoke `create-formal-verification-skill` only when the task expressly names a formal check or proof target. Retries, concurrency, parsers, and high rigor do not authorize creation. Follow [formal verification](../../references/formal-verification.md).
+- Invoke `create-formal-verification-skill` only when the task expressly names a formal check or proof target.
 - A product defect found while creating or maintaining verification returns here. Do not change expected behavior to make it pass.
 - Finish with `verify-change` after the last relevant edit.
 

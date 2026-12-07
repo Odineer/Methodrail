@@ -1,7 +1,6 @@
 ---
 name: code-review
 description: "Review a branch, PR, or work-in-progress diff since a fixed point for Standards, Spec, and Maintainability (documentation drift and technical debt). The /methodrail-review workflow orchestrates this skill."
-when_to_use: Use when reviewing a branch, PR, or work-in-progress diff for standards, spec fit, or maintainability. The /methodrail-review workflow orchestrates this skill.
 ---
 
 # Code review

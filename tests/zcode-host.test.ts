@@ -90,21 +90,23 @@ test("session hook injects the projected invariant and fails open", () => {
   assert.equal(fallback.hookSpecificOutput.hookEventName, "SessionStart");
 });
 
-test("every shipped skill carries a Z Code-readable when_to_use trigger", () => {
+test("explicit skills carry the Z Code guard in when_to_use and model-invoked skills do not claim it", () => {
   for (const entry of readdirSync(join(root, "skills"))) {
     const skillPath = join(root, "skills", entry, "SKILL.md");
     if (!existsSync(skillPath)) continue;
     const source = readFileSync(skillPath, "utf8");
     const match = /^when_to_use:[ \t]*(\S[^\n]*)$/m.exec(source);
-    assert.ok(match, `${entry} must declare when_to_use`);
     const value = match?.[1] ?? "";
-    assert.ok(value.length <= 280, `${entry} when_to_use is ${value.length} characters; keep it under 280`);
-    assert.doesNotMatch(value, /:\s/, `${entry} when_to_use must avoid ': ' for flat frontmatter parsers`);
+    if (match) {
+      assert.ok(value.length <= 280, `${entry} when_to_use is ${value.length} characters; keep it under 280`);
+      assert.doesNotMatch(value, /:\s/, `${entry} when_to_use must avoid ': ' for flat frontmatter parsers`);
+    }
 
     if (EXPLICIT_SKILLS.has(entry)) {
       const prefix = (SUGGEST_ONLY_SKILLS as readonly string[]).includes(entry)
         ? "Suggest-only"
         : "Explicit request only";
+      assert.ok(match, `${entry} must declare when_to_use`);
       assert.ok(
         value.startsWith(prefix),
         `${entry} is explicit on Cursor but Z Code ignores disable-model-invocation; its when_to_use must open with "${prefix}"`,
@@ -112,7 +114,7 @@ test("every shipped skill carries a Z Code-readable when_to_use trigger", () => 
     } else {
       assert.ok(
         !value.startsWith("Explicit request only"),
-        `${entry} is model-invoked; its when_to_use must state trigger branches, not the explicit guard`,
+        `${entry} is model-invoked; its when_to_use must not carry the explicit guard`,
       );
     }
   }

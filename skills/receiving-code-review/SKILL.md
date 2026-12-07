@@ -1,7 +1,6 @@
 ---
 name: receiving-code-review
 description: Assess existing findings from a PR, reviewer, or handoff. Dispatch and verify repairs when the user asks to address or fix findings. Fresh diff reviews go to code-review.
-when_to_use: Use to assess received review findings or address them on request. Use code-review for a fresh diff review.
 ---
 
 # Receiving code review

@@ -40,7 +40,7 @@ Needs a large decision map    → wayfinder
 Needs a durable spec          → to-spec after the frontier is empty
 ```
 
-Do not auto-start `/develop`. Read `.methodrail/PROJECT.md` for glossary and ADR pointers when present.
+Do not auto-start `/develop`.
 
 ## Done when
 

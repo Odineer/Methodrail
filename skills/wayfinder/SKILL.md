@@ -11,7 +11,7 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog. Way
 
 This is Methodrail's operational implementation of the [decision frontier](../../references/decision-frontier.md). Do not replace it with a simplified summary. Do not force foggy large work into a premature full implementation plan.
 
-Read `.methodrail/PROJECT.md` for destination constraints and existing decisions when present.
+Read the destination constraints and existing decisions the harness points at, when present.
 
 ## Plan, don't do
 

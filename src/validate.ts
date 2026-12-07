@@ -256,19 +256,25 @@ function validateSkill(path: string, shipped: boolean): ValidationIssue[] {
     issues.push(issue(path, `${folder} must set disable-model-invocation: true`));
   }
   if (shipped) {
-    // Z Code ignores disable-model-invocation and reads when_to_use instead;
-    // fixture- and project-local skills are consumer artifacts and skip this.
-    if (typeof metadata.when_to_use !== "string" || metadata.when_to_use.trim() === "") {
-      issues.push(issue(path, "Skill frontmatter requires a non-empty when_to_use"));
-    } else if (metadata.when_to_use.length > 1024) {
+    // Z Code ignores disable-model-invocation and reads when_to_use instead, so
+    // explicit skills must carry the guard there. Model-invoked skills rely on
+    // their description; when_to_use is optional for them. Fixture- and
+    // project-local skills are consumer artifacts and skip this.
+    const explicit = EXPLICIT_SKILLS.has(folder);
+    const whenToUse = metadata.when_to_use;
+    if (whenToUse === undefined) {
+      if (explicit) issues.push(issue(path, "Explicit skills require a non-empty when_to_use guard"));
+    } else if (typeof whenToUse !== "string" || whenToUse.trim() === "") {
+      issues.push(issue(path, "Skill when_to_use must be a non-empty string when present"));
+    } else if (whenToUse.length > 1024) {
       issues.push(issue(path, "Skill when_to_use must be at most 1024 characters"));
-    } else if (metadata.when_to_use.includes(": ")) {
+    } else if (whenToUse.includes(": ")) {
       issues.push(issue(path, "Skill when_to_use must not contain ': ' (breaks flat frontmatter parsers)"));
     } else {
       const prefix = (SUGGEST_ONLY_SKILLS as readonly string[]).includes(folder)
         ? "Suggest-only"
         : "Explicit request only";
-      if (EXPLICIT_SKILLS.has(folder) && !metadata.when_to_use.startsWith(prefix)) {
+      if (explicit && !whenToUse.startsWith(prefix)) {
         issues.push(issue(path, `${folder} when_to_use must start with "${prefix}"`));
       }
     }

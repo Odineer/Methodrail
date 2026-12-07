@@ -188,9 +188,9 @@
     }
   },
   "ceilings": {
-    "always_loaded_total": 1818,
+    "always_loaded_total": 1248,
     "invariant": 427,
-    "skill_listing": 1391,
+    "skill_listing": 821,
     "skills": {
       "architect": {
         "body": 1241,
@@ -205,7 +205,7 @@
         "linked": 0
       },
       "clear-comments": {
-        "body": 1283,
+        "body": 1273,
         "linked": 550
       },
       "code-review": {
@@ -225,15 +225,15 @@
         "linked": 2450
       },
       "debug": {
-        "body": 1420,
+        "body": 1379,
         "linked": 0
       },
       "develop": {
-        "body": 2596,
+        "body": 2567,
         "linked": 0
       },
       "diagnosing-bugs": {
-        "body": 1755,
+        "body": 1775,
         "linked": 3114
       },
       "domain-modeling": {
@@ -241,11 +241,11 @@
         "linked": 1441
       },
       "grill-with-docs": {
-        "body": 519,
+        "body": 500,
         "linked": 587
       },
       "handoff": {
-        "body": 602,
+        "body": 549,
         "linked": 0
       },
       "hillclimb": {
@@ -253,7 +253,7 @@
         "linked": 1241
       },
       "how": {
-        "body": 2204,
+        "body": 2194,
         "linked": 2820
       },
       "improve-codebase-architecture": {
@@ -265,7 +265,7 @@
         "linked": 4434
       },
       "investigate": {
-        "body": 835,
+        "body": 826,
         "linked": 0
       },
       "ketchup": {
@@ -289,11 +289,11 @@
         "linked": 7633
       },
       "methodrail-review": {
-        "body": 1001,
+        "body": 990,
         "linked": 0
       },
       "observe": {
-        "body": 762,
+        "body": 685,
         "linked": 0
       },
       "performance": {
@@ -329,7 +329,7 @@
         "linked": 10
       },
       "simplify": {
-        "body": 1433,
+        "body": 1425,
         "linked": 0
       },
       "swarm": {
@@ -353,7 +353,7 @@
         "linked": 520
       },
       "verify-change": {
-        "body": 1480,
+        "body": 1472,
         "linked": 900
       },
       "visual-parity": {
@@ -361,7 +361,7 @@
         "linked": 337
       },
       "wayfinder": {
-        "body": 1679,
+        "body": 1678,
         "linked": 0
       },
       "why": {
@@ -369,10 +369,12 @@
         "linked": 13945
       },
       "writing-for-agents": {
-        "body": 1938,
-        "linked": 1429
+        "body": 1920,
+        "linked": 1423
       }
     }
   },
-  "raises": {}
+  "raises": {
+    "skills.diagnosing-bugs.body": "Phase 1.2 moved the known-environmental-failure clause from the always-loaded description into the body; the always-loaded cost fell by more than the body grew."
+  }
 }

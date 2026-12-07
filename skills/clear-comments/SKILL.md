@@ -15,7 +15,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 
 ## Steps
 
-1. Read `.methodrail/PROJECT.md` if present. Locate the decision-record home (`docs/adr/` or `.methodrail/knowledge/decisions/`), the project verification skill and its feature map, and the lint and type configuration. Done when each [category](references/classifier.md#categories) has a known destination or a noted gap.
+1. Locate the decision-record home (`docs/adr/` or `.methodrail/knowledge/decisions/`), the project verification skill and its feature map, and the lint and type configuration. Done when each [category](references/classifier.md#categories) has a known destination or a noted gap.
 2. Inventory every comment, docstring, and lint or type suppression in scope. Prefer the language parser or linter over text search. Done when the inventory has a location and full text for each entry.
 3. Classify each entry with [classifier.md](references/classifier.md). When the host supports subagents, give a fresh read-only subagent the scope and that file, and let it classify without the authoring context. Otherwise classify here. Done when every entry has exactly one category and a one-line reason.
 4. Audit the classification. Reject a deletion of a keep-list entry, a reason that misstates the code, and a `constraint` downgraded to `excuse` without a trace. Before accepting a thin `IMPORTANT`, `do not remove`, or `do not change` entry, trace the named symbol or run `why` on it. Reclassify rejected entries yourself; rerun the subagent only when more than a few are wrong.

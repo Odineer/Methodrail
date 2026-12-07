@@ -1,7 +1,6 @@
 ---
 name: how
 description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from actual implementation. Can critique architecture. Use why for historical motivation and observe for live behavior."
-when_to_use: Use for 'how does X work', walkthroughs before changing something, and placement, ownership, or layering questions. Use why for motivation and observe for live behavior.
 ---
 
 # How
@@ -25,7 +24,7 @@ check whether relevant knowledge may be stale
 reuse or selectively refresh
 ```
 
-1. Read `.methodrail/PROJECT.md` if present and any linked notes that match the question.
+1. Read the linked notes that match the question.
 2. Check [freshness](../../references/knowledge/freshness.md) before treating stored notes as current.
 3. Reuse still-valid knowledge. Refresh only the stale slice. Do not skip the investigation below merely because a note exists.
 

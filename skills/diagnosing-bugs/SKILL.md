@@ -1,14 +1,13 @@
 ---
 name: diagnosing-bugs
-description: "Diagnosis loop for hard bugs and performance regressions. Use when something is broken, throwing, failing, flaking, or slow — including network symptoms (packet loss, resets, timeouts, leaks), a failure first seen in a manual or user-gated live run, and a test that is red in every run and about to be dismissed as environmental: check the project's documented known-environmental failures first. Build a red-capable feedback loop before hypothesising. Do not use for feature work or pure how-questions."
-when_to_use: Use when something is broken, throwing, failing, flaking, or slow (network loss, resets, timeouts, leaks, and manual live-run failures included), or a recurring test failure is about to be written off as environmental. Build a red-capable loop first.
+description: "Diagnosis loop for hard bugs and performance regressions. Use when something is broken, throwing, failing, flaking, or slow, including network symptoms (packet loss, resets, timeouts) and failures first seen in a manual live run. Build a red-capable feedback loop before hypothesising. Not for feature work or pure how-questions."
 ---
 
 # Diagnosing bugs
 
 Canonical baseline diagnosis skill. `/debug` orchestrates; this skill owns the diagnosis loop. Skip phases only when explicitly justified.
 
-When exploring the codebase, read `.methodrail/PROJECT.md` and the canonical domain glossary if they exist. Prefer documented start/doctor/drive commands over asking how the project runs.
+Read the canonical domain glossary if one exists. Prefer documented start/doctor/drive commands over asking how the project runs. A test that fails in every run is not environmental until the project's documented known-environmental failures say so; check them first.
 
 ## Redact
 

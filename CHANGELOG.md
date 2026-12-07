@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Remove redundant skill text (v0.11 Phase 1). No capability or gate changes.
+
+- The 13 model-invoked skills drop `when_to_use`; their descriptions already carry the triggers. `when_to_use` stays required on explicit skills, where Z Code needs the guard. Always-loaded listing falls by about 500 estimated tokens on hosts that list both fields. Z Code and Kimi Code read the description for these skills (conformance-tested only; no live check)
+- `diagnosing-bugs` description is shorter; its known-environmental-failure check moved into the body
+- `develop`, `debug`, and `simplify` point at one shared formal-check rule in `references/verification-lifecycle.md` instead of repeating it; bare "read PROJECT.md" lines are gone from skills that repeat the always-loaded rule
+- `observe` loses a maintainer-only Evaluation section and a template heading; `handoff` and `writing-for-agents` no longer list their neighbors twice; the README names `/simplify` instead of `/refactor`
+
 Measure the skill portfolio before changing it (v0.11 Phase 0). No skill text changes.
 
 - `npm run ledger -- usage` reports, per skill, the consumer conversations that loaded it and mean resident tokens. It cannot separate a manual slash command from an automatic load: the only Cursor hook that exposes the submitted prompt can block it, and Methodrail hooks stay observational

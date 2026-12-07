@@ -58,7 +58,7 @@ Z Code loads `skills/*/SKILL.md` from this plugin or from skill roots under `~/.
 | AskQuestion | Ask in the conversation. |
 | Browser / CDP | Repository CLI, tests, or headless harness. Record the gap. |
 | Model ids and `~/.cursor/rules/pstack-models.mdc` | Ignore them. Use `inherit`, a Z Code model id, or omit `model`. |
-| `disable-model-invocation` | Ignored. `when_to_use` carries the same guard — `Explicit request only` for explicit skills — and Z Code presents it to the model. |
+| `disable-model-invocation` | Ignored. `when_to_use` carries the same guard — `Explicit request only` for explicit skills — and Z Code presents it to the model. Model-invoked skills declare no `when_to_use`; Z Code reads their description (conformance-tested only; no live Z Code check). |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
 | Session transcript | Native `ListSessions` / `ReadSession` tools; read-only SQLite fallback (see below). |
 

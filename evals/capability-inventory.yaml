@@ -603,4 +603,10 @@ capabilities:
 owner_changes: []
 capability_renames: []
 moves: []
-removed: []
+removed:
+  - file: skills/observe/SKILL.md
+    anchor: Evaluation
+    reason: Phase 1.5 maintainer note in a runtime body; routing and negative cases live in skills/observe/evals, and the no-relabel rule stays in Method.
+  - file: skills/observe/SKILL.md
+    anchor: Observed failure
+    reason: Phase 1.5 template heading restating the Problem section.

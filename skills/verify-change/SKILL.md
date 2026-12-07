@@ -1,7 +1,6 @@
 ---
 name: verify-change
 description: "Use when about to claim work is complete, fixed, or passing. Requires fresh verification evidence before any success claim. Do not use as an investigation skill."
-when_to_use: Use when about to claim work is complete, fixed, or passing. Requires fresh verification evidence before any success claim. Not an investigation skill.
 ---
 
 # Verify change
@@ -47,7 +46,7 @@ runtime / start / drive guidance?
 existing test, lint, or build workflow?
 ```
 
-If `.methodrail/PROJECT.md` exists, read it. Follow pointers to a project-local verify skill, a formal check, `.methodrail/control/CONTROL.md`, runtime notes, and documented commands.
+Follow the harness pointers to a project-local verify skill, a formal check, `.methodrail/control/CONTROL.md`, runtime notes, and documented commands.
 
 If any of those exist, reuse them. Judge a formal result by its recorded bounds and whether the requested properties completed. A stale sync record or a missing formal procedure is a gap. Do not rediscover launch, readiness, drive, reset, or the local test workflow. Do not write a generic test-pyramid essay instead of running the check this repository already has.
 

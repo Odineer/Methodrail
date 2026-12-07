@@ -40,7 +40,7 @@ Do not automatically profile or trace every bug.
 ## Workflow
 
 1. Capture the symptom, expected behavior, environment, revision, and available reproduction.
-2. Read `.methodrail/PROJECT.md` and control guidance when present. If a knowledge pointer is relevant, follow [knowledge reuse](../../references/knowledge/reuse.md). Prefer documented start/doctor/drive commands and the project verification skill over asking how the project runs. Apply [Verification](#verification) before inventing a reproduction path.
+2. If a knowledge pointer is relevant, follow [knowledge reuse](../../references/knowledge/reuse.md). Prefer documented start/doctor/drive commands and the project verification skill over asking how the project runs. Apply [Verification](#verification) before inventing a reproduction path.
 3. Invoke `diagnosing-bugs`: build a red-capable loop, minimise, hypothesise, instrument, then fix. Do not repeat that procedure here.
 4. Escalate only when the loop is not enough: `observe` / `runtime-forensics` for live mechanism, `trace-forensics` for an existing capture, `performance` / `hillclimb` when the work is metric-driven.
 5. Name the root cause with evidence. If the root cause remains unknown, do not disguise a guess as a fix.
@@ -52,11 +52,10 @@ Do not automatically profile or trace every bug.
 
 ## Verification
 
-Follow [verification lifecycle](../../references/verification-lifecycle.md).
+Follow [verification lifecycle](../../references/verification-lifecycle.md), including its [formal-check rules](../../references/verification-lifecycle.md#formal-checks-in-implementation-workflows). Decisions used here: `adequate-existing`, `missing-path`, `mapped-change`, `stale`.
 
 - Reproduce with the existing verification procedure when it can drive the symptom.
 - A failure to drive or inspect working behavior is a harness defect. Invoke `create-verification-skill` in application phase only for decision `missing-path`, or repair the harness under task-scoped `maintain-verification-skill`.
-- When this task touches covered code of an existing formal check, invoke `maintain-formal-verification-skill` with action `apply` and task-scoped coverage. Invoke `create-formal-verification-skill` only for an express formal target. Follow [formal verification](../../references/formal-verification.md).
 - A product defect keeps its expected behavior. Do not rewrite the oracle to match the bug.
 - Do not start a full audit from this workflow.
 
