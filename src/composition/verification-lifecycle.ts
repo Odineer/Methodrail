@@ -32,7 +32,7 @@ export function staticVerificationContract(root: string): string[] {
     join(root, "skills/methodrail-init/references/control-maintenance.md"),
     "utf8",
   );
-  const architecture = readFileSync(join(root, "skills/improve-codebase-architecture/SKILL.md"), "utf8");
+  const architecture = readFileSync(join(root, "skills/architecture-survey/SKILL.md"), "utf8");
   const developVerification = section(develop, "Verification");
 
   for (const [id, action] of [

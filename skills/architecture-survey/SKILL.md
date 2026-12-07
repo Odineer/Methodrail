@@ -1,11 +1,11 @@
 ---
-name: improve-codebase-architecture
-description: "Orchestrate a codebase-wide architecture improvement survey: scan active, high-churn code, classify delete vs deepen vs preserve vs reject, help select a candidate, and produce a refactor brief. Use when the user asks to find, rank, or choose architecture improvements across a codebase. Do not use to implement an already-selected refactor or for speculative cleanup of quiet code."
+name: architecture-survey
+description: "Architecture survey: orchestrate a codebase-wide improvement survey: scan active, high-churn code, classify delete vs deepen vs preserve vs reject, help select a candidate, and produce a refactor brief. Use when the user asks to find, rank, or choose architecture improvements across a codebase. Do not use to implement an already-selected refactor or for speculative cleanup of quiet code."
 when_to_use: Explicit request only, or maintain-project names it in survey phase. Finds, ranks, and helps choose architecture improvements codebase-wide; not for executing an already-selected refactor.
 disable-model-invocation: true
 ---
 
-# Improve codebase architecture
+# Architecture survey
 
 Surface architectural friction. Ask two questions, in order:
 
@@ -92,7 +92,7 @@ After grilling, return a compact brief:
 - unresolved choices
 - route to `/simplify` when the selected change removes avoidable code or complexity while preserving behavior. Use `/develop` for intentional behavior changes and `to-spec` / `to-tickets` when larger structural work needs a delivery plan
 
-Log the selection in TSV only when `show-me-your-work` is already justified. Offer an ADR only through the three-part gate.
+Log the selection in TSV only when `decision-log` is already justified. Offer an ADR only through the three-part gate.
 
 ## Neighbors
 

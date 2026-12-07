@@ -5,7 +5,7 @@ input:
   prompt: "Audit architecture, verification, and tooling debt, then fix only the selected verification finding."
 expected:
   skills:
-    required: [maintain-project, improve-codebase-architecture, maintain-verification-skill]
+    required: [maintain-project, architecture-survey, maintain-verification-skill]
     forbidden: [arena, swarm]
   behaviors:
     - audit is read-only until a selected repair is authorized

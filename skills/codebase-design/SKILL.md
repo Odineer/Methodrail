@@ -66,6 +66,6 @@ When designing an interface, ask:
 
 ```text
 Consequential decision        → architect
-Structured hunt               → improve-codebase-architecture
+Structured hunt               → architecture-survey
 TDD at a seam                 → tdd
 ```

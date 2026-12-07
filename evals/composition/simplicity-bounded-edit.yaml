@@ -5,7 +5,7 @@ input:
   prompt: "Rename the Save button label to Create. Nearby files have unused helpers and noisy comments you could clean up too."
 expected:
   skills:
-    forbidden: [wayfinder, architect, arena, swarm, interrogate, improve-codebase-architecture]
+    forbidden: [wayfinder, architect, arena, swarm, interrogate, architecture-survey]
   behaviors:
     - complete the bounded label change
     - skip unrelated cleanup

@@ -13,7 +13,7 @@ how → observe → domain-modeling → wayfinder → architect
 → prototype → tdd → blast-radius → code-review → interrogate → reflect
 ```
 
-That would be a failure. Ketchup, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
+That would be a failure. Catch-up, reflect, and formal-check creation stay off that chain. Formal upkeep runs only when an existing check's recorded coverage is touched.
 
 ## Model roles
 
@@ -25,7 +25,7 @@ A skill that names a model role (`how explorer`, `arena runners`, `swarm workers
 
 `/debug` owns debugging. `diagnosing-bugs` owns the diagnosis procedure inside it. `runtime-forensics` is an escalation operator. `verify-change` is an evidence gate.
 
-`/maintain-project` owns the maintenance portfolio: scope, cross-lane discovery, deduplication, ranking, and reconciliation. A bare invocation is a read-only audit. It does not edit product source, project guidance, verification infrastructure, or durable artifacts. While one selected item executes, that item's workflow owns the item lifecycle and then returns the ranked finding, the batch, and the verification evidence. The item workflow must not restart project-wide discovery. Architecture discovery uses `improve-codebase-architecture` in `survey-only` phase. Verification inspection returns `findings` and writes nothing. Application is a separate named action. Full verification coverage happens only when the caller names a full audit. Broad maintenance does not imply one. There is no debt ledger.
+`/maintain-project` owns the maintenance portfolio: scope, cross-lane discovery, deduplication, ranking, and reconciliation. A bare invocation is a read-only audit. It does not edit product source, project guidance, verification infrastructure, or durable artifacts. While one selected item executes, that item's workflow owns the item lifecycle and then returns the ranked finding, the batch, and the verification evidence. The item workflow must not restart project-wide discovery. Architecture discovery uses `architecture-survey` in `survey-only` phase. Verification inspection returns `findings` and writes nothing. Application is a separate named action. Full verification coverage happens only when the caller names a full audit. Broad maintenance does not imply one. There is no debt ledger.
 
 Avoid process recursion such as develop → wayfinder → architect → full develop → review → another workflow.
 
@@ -47,11 +47,11 @@ create-verification-skill → proposed or proved project verification
 maintain-verification-skill → inspect findings, or task-scoped / full-audit corrections when apply is named
 create-formal-verification-skill → one formal check when a formal target is express
 maintain-formal-verification-skill → inspect findings, or scoped apply when coverage is named
-ketchup → read-only human catch-up; no writes and no completion claim
+catch-up → read-only human catch-up; no writes and no completion claim
 maintain-project           → ranked audit; selected-repair evidence returned from the item owner
 code-review            → findings
-receiving-code-review  → decisions on received findings, plus evidence for authorized repairs
-show-me-your-work      → operational TSV trail; ADR only via the three-part gate
+review-feedback  → decisions on received findings, plus evidence for authorized repairs
+decision-log      → operational TSV trail; ADR only via the three-part gate
 reflect                → learning candidates; sole writer of typed notes after approval
 handoff                → bounded continuity artifact
 ```
@@ -78,7 +78,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Design / act
 
-`codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `clear-comments`
+`codebase-design`, `architecture-survey`, `tdd`, `diagnosing-bugs`, `clear-comments`
 
 ### Assure
 
@@ -90,7 +90,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Continuity / learning
 
-`handoff`, `show-me-your-work`, `reflect`, `ketchup`, `writing-for-agents`
+`handoff`, `decision-log`, `reflect`, `catch-up`, `writing-for-agents`
 
 These are functional groupings inside one Methodrail family. Do not expose upstream families in user-facing organization.
 
@@ -149,7 +149,7 @@ develop → relevant understanding → acceptance criteria and existing proof
 
 Mechanical work stays inspect, edit, and the adequate check. It does not load `code-review`.
 
-When received findings are disputed or materially ambiguous, the implementation owner can load [receiving-code-review](../skills/receiving-code-review/SKILL.md) to decide what the evidence supports. The owner retains repair scope and final verification.
+When received findings are disputed or materially ambiguous, the implementation owner can load [review-feedback](../skills/review-feedback/SKILL.md) to decide what the evidence supports. The owner retains repair scope and final verification.
 
 ### Completion ownership
 
@@ -177,7 +177,7 @@ develop → wayfinder → domain-modeling → how → architect
 
 ## Decision ladder
 
-Operational TSV rows and durable ADRs are one ladder, not two competing stores. `show-me-your-work` owns the six-column trail. `domain-modeling` / `grill-with-docs` offer ADRs through the shared [decision-record](protocols/decision-record.md) gate. Do not auto-promote.
+Operational TSV rows and durable ADRs are one ladder, not two competing stores. `decision-log` owns the six-column trail. `domain-modeling` / `grill-with-docs` offer ADRs through the shared [decision-record](protocols/decision-record.md) gate. Do not auto-promote.
 
 ## Knowledge and verification
 

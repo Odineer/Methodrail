@@ -95,9 +95,9 @@ Do not file tracker issues unless the user asks. Do not treat Methodrail global 
 ## Neighbors
 
 ```text
-Existing decision trail       → show-me-your-work
+Existing decision trail       → decision-log
 Continuity artifact           → handoff
-Human catch-up               → ketchup (explicit; does not mine lessons)
+Human catch-up               → catch-up (explicit; does not mine lessons)
 ```
 
 Do not auto-promote candidates.

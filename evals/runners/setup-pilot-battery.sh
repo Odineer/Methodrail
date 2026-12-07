@@ -159,7 +159,7 @@ add_v09_guidance() {
     decision-ladder)
       cp "$ROOT/references/decision-frontier.md" "$dest/references/decision-frontier.md"
       cp "$ROOT/references/protocols/decision-record.md" "$dest/references/protocols/decision-record.md"
-      cp -R "$ROOT/skills/show-me-your-work" "$dest/skills/show-me-your-work"
+      cp -R "$ROOT/skills/decision-log" "$dest/skills/decision-log"
       ;;
     knowledge-reconciliation-v0.9)
       cp "$ROOT/references/knowledge/reuse.md" "$dest/references/knowledge/reuse.md"
@@ -169,7 +169,7 @@ add_v09_guidance() {
       cp -R "$ROOT/skills/reflect" "$dest/skills/reflect"
       ;;
     architecture-deepening)
-      cp -R "$ROOT/skills/improve-codebase-architecture" "$dest/skills/improve-codebase-architecture"
+      cp -R "$ROOT/skills/architecture-survey" "$dest/skills/architecture-survey"
       cp -R "$ROOT/skills/codebase-design" "$dest/skills/codebase-design"
       ;;
   esac

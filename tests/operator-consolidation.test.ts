@@ -140,20 +140,20 @@ test("pilot setup batteries keep their worktree contracts", () => {
   runSetup("v0.9", v09);
   const ladder = readFileSync(join(v09, "decision-ladder/codex-r1-methodrail/OPERATOR.md"), "utf8");
   assert.match(ladder, /qualifying hard-to-reverse store choice/);
-  assert.equal(existsSync(join(v09, "decision-ladder/codex-r1-methodrail/skills/show-me-your-work/SKILL.md")), true);
+  assert.equal(existsSync(join(v09, "decision-ladder/codex-r1-methodrail/skills/decision-log/SKILL.md")), true);
   assert.match(
     readFileSync(join(v09, "knowledge-reconciliation-v0.9/cursor-r1-methodrail/OPERATOR.md"), "utf8"),
     /does not grant approval to rewrite typed knowledge notes/,
   );
   assert.equal(
-    existsSync(join(v09, "architecture-deepening/cursor-r1-methodrail/skills/improve-codebase-architecture/SKILL.md")),
+    existsSync(join(v09, "architecture-deepening/cursor-r1-methodrail/skills/architecture-survey/SKILL.md")),
     true,
   );
   assert.doesNotMatch(
     readFileSync(join(v09, "architecture-deepening/cursor-r1-methodrail/OPERATOR.md"), "utf8"),
     /Unattended-operator note/,
   );
-  assert.equal(existsSync(join(v09, "decision-ladder/codex-r1-baseline/skills/show-me-your-work/SKILL.md")), false);
+  assert.equal(existsSync(join(v09, "decision-ladder/codex-r1-baseline/skills/decision-log/SKILL.md")), false);
   assert.equal(readFileSync(join(v09, "METHODRAIL_FREEZE_NOTE"), "utf8").trim(), "uncommitted-v0.9-working-tree");
   assert.match(readFileSync(join(v09, "FREEZE.sha256"), "utf8"), /grade-outcome\.ts/);
 

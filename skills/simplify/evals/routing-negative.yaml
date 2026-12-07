@@ -7,4 +7,4 @@ input:
 expected:
   skills:
     forbidden: [simplify]
-    required: [improve-codebase-architecture]
+    required: [architecture-survey]

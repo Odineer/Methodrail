@@ -242,7 +242,7 @@ test("methodrail-init skill requires preview confirmation and the freshness cave
 test("decision ladder keeps TSV columns and requires approval for ADRs", () => {
   const record = readFileSync(join(root, "references/protocols/decision-record.md"), "utf8");
   const template = readFileSync(
-    join(root, "skills/show-me-your-work/references/decision-log-template.tsv"),
+    join(root, "skills/decision-log/references/decision-log-template.tsv"),
     "utf8",
   );
   assert.match(record, /hard to reverse/);
@@ -256,7 +256,7 @@ test("log.sh still hardens spreadsheet formulas and keeps six columns", () => {
   const dir = tempDir("methodrail-tsv-");
   try {
     const log = join(dir, "decisions.tsv");
-    execFileSync("bash", [join(root, "skills/show-me-your-work/scripts/log.sh"), log, "p", "d", "w", "=cmd|true", "open"], {
+    execFileSync("bash", [join(root, "skills/decision-log/scripts/log.sh"), log, "p", "d", "w", "=cmd|true", "open"], {
       encoding: "utf8",
     });
     const text = readFileSync(log, "utf8");
@@ -291,8 +291,8 @@ test("feature maps allow optional related knowledge after Sub-features", () => {
 });
 
 test("architecture survey distinguishes delete, deepen, preserve, and reject", () => {
-  const skill = readFileSync(join(root, "skills/improve-codebase-architecture/SKILL.md"), "utf8");
-  const html = readFileSync(join(root, "skills/improve-codebase-architecture/references/HTML-REPORT.md"), "utf8");
+  const skill = readFileSync(join(root, "skills/architecture-survey/SKILL.md"), "utf8");
+  const html = readFileSync(join(root, "skills/architecture-survey/references/HTML-REPORT.md"), "utf8");
   assert.match(skill, /delete\/consolidate/);
   assert.match(skill, /already deep/);
   assert.match(skill, /Default presentation is Markdown in the conversation/);

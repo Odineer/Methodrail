@@ -27,7 +27,7 @@ test("maintain-project is a native explicit workflow with audit and repair branc
 
 test("standalone architecture and verification defaults stay compatible", () => {
   assert.deepEqual(staticVerificationContract(root), []);
-  const architecture = read("skills/improve-codebase-architecture/SKILL.md");
+  const architecture = read("skills/architecture-survey/SKILL.md");
   const maintain = read("skills/maintain-verification-skill/SKILL.md");
   const develop = read("skills/develop/SKILL.md");
   assert.match(architecture, /survey-only/);

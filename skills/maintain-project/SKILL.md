@@ -75,6 +75,6 @@ This skill owns the portfolio. Each selected workflow owns its assigned work and
 ```text
 Usually follows:              a human maintenance request
 Often produces:               ranked audit; selected-repair evidence
-Escalate to:                  improve-codebase-architecture, maintain-verification-skill, simplify, debug, develop
+Escalate to:                  architecture-survey, maintain-verification-skill, simplify, debug, develop
 Avoid combining automatically with: ordinary edits, standalone debug, review, a standalone architecture survey, a standalone verification audit
 ```

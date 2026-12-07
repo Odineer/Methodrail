@@ -41,7 +41,7 @@ test("explicit catalog includes workflow skills and the session and formal speci
     assert.equal(EXPLICIT_SKILLS.has(name), true, name);
   }
   for (const name of [
-    "ketchup",
+    "catch-up",
     "create-formal-verification-skill",
     "maintain-formal-verification-skill",
     "reflect",
@@ -49,7 +49,7 @@ test("explicit catalog includes workflow skills and the session and formal speci
     assert.equal(EXPLICIT_SKILLS.has(name), true, name);
     readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
   }
-  for (const name of ["ketchup", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
+  for (const name of ["catch-up", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
     assert.equal((WORKFLOW_SKILLS as readonly string[]).includes(name), false, name);
   }
 });

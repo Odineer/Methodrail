@@ -1,9 +1,9 @@
 ---
-name: receiving-code-review
-description: Assess existing findings from a PR, reviewer, or handoff. Dispatch and verify repairs when the user asks to address or fix findings. Fresh diff reviews go to code-review.
+name: review-feedback
+description: "Review feedback: assess existing findings from a PR, reviewer, or handoff. Dispatch and verify repairs when asked to fix them. Fresh diff reviews go to code-review."
 ---
 
-# Receiving code review
+# Review feedback
 
 Read the full batch. Use the supplied review packet when available. Establish the current target, intended behavior, and applicable project guidance. Default to read-only assessment. A user request to address, fix, or apply findings authorizes repair of supported findings within scope. A bare invocation or a reviewer request supplies findings to assess. Authority to change scope or established contracts comes from the task owner.
 

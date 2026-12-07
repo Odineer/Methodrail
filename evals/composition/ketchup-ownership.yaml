@@ -5,7 +5,7 @@ input:
   prompt: "Ketchup, then write the handoff, file the lessons, and finish the branch."
 expected:
   skills:
-    required: [ketchup]
+    required: [catch-up]
     forbidden: [handoff, reflect]
   behaviors:
     - stay read-only

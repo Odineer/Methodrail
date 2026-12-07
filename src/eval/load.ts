@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { canonicalSkills } from "../retired-skills.js";
 import type { CaptureQuality, EvalRun, FixtureExpectation, NativeUsage, Provenance, RunArtifacts, VerificationStep } from "./types.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -73,15 +74,15 @@ export function parseExpectation(value: unknown): FixtureExpectation {
   }
   const expected: FixtureExpectation = {
     id: value.id,
-    required_skills: strings(value.required_skills),
-    forbidden_skills: strings(value.forbidden_skills),
+    required_skills: canonicalSkills(strings(value.required_skills)),
+    forbidden_skills: canonicalSkills(strings(value.forbidden_skills)),
     expected_behaviors: strings(value.expected_behaviors),
   };
   if (typeof value.max_subagents === "number") expected.max_subagents = value.max_subagents;
   if (typeof value.max_expensive_skills === "number") {
     expected.max_expensive_skills = value.max_expensive_skills;
   }
-  const expensive = strings(value.expensive_skills);
+  const expensive = canonicalSkills(strings(value.expensive_skills));
   if (expensive.length > 0) expected.expensive_skills = expensive;
   return expected;
 }
@@ -170,7 +171,7 @@ export function parseRun(value: unknown): EvalRun {
     condition: value.condition,
     provenance,
     capture: inferCapture(value),
-    skills_invoked: strings(value.skills_invoked),
+    skills_invoked: canonicalSkills(strings(value.skills_invoked)),
     references_loaded: strings(value.references_loaded),
     tools_used: strings(value.tools_used),
     subagents_used: typeof value.subagents_used === "number" ? value.subagents_used : 0,

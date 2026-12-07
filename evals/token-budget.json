@@ -188,13 +188,17 @@
     }
   },
   "ceilings": {
-    "always_loaded_total": 1246,
+    "always_loaded_total": 1243,
     "invariant": 427,
-    "skill_listing": 819,
+    "skill_listing": 816,
     "skills": {
       "architect": {
         "body": 1227,
         "linked": 2289
+      },
+      "architecture-survey": {
+        "body": 1431,
+        "linked": 700
       },
       "arena": {
         "body": 698,
@@ -202,6 +206,10 @@
       },
       "blast-radius": {
         "body": 888,
+        "linked": 0
+      },
+      "catch-up": {
+        "body": 948,
         "linked": 0
       },
       "clear-comments": {
@@ -213,7 +221,7 @@
         "linked": 603
       },
       "codebase-design": {
-        "body": 916,
+        "body": 914,
         "linked": 1327
       },
       "create-formal-verification-skill": {
@@ -225,11 +233,15 @@
         "linked": 2450
       },
       "debug": {
-        "body": 1379,
+        "body": 1377,
         "linked": 0
       },
+      "decision-log": {
+        "body": 801,
+        "linked": 10
+      },
       "develop": {
-        "body": 2601,
+        "body": 2599,
         "linked": 0
       },
       "diagnosing-bugs": {
@@ -249,16 +261,12 @@
         "linked": 0
       },
       "hillclimb": {
-        "body": 263,
-        "linked": 1216
+        "body": 261,
+        "linked": 1215
       },
       "how": {
         "body": 1785,
         "linked": 3210
-      },
-      "improve-codebase-architecture": {
-        "body": 1435,
-        "linked": 700
       },
       "interrogate": {
         "body": 1316,
@@ -268,17 +276,13 @@
         "body": 826,
         "linked": 0
       },
-      "ketchup": {
-        "body": 949,
-        "linked": 0
-      },
       "maintain-formal-verification-skill": {
         "body": 915,
         "linked": 0
       },
       "maintain-project": {
-        "body": 1914,
-        "linked": 2243
+        "body": 1912,
+        "linked": 2236
       },
       "maintain-verification-skill": {
         "body": 1524,
@@ -304,12 +308,8 @@
         "body": 560,
         "linked": 3871
       },
-      "receiving-code-review": {
-        "body": 810,
-        "linked": 0
-      },
       "reflect": {
-        "body": 1466,
+        "body": 1465,
         "linked": 4785
       },
       "refresh-model-routing": {
@@ -320,16 +320,16 @@
         "body": 407,
         "linked": 0
       },
+      "review-feedback": {
+        "body": 808,
+        "linked": 0
+      },
       "runtime-forensics": {
         "body": 362,
         "linked": 354
       },
-      "show-me-your-work": {
-        "body": 802,
-        "linked": 10
-      },
       "simplify": {
-        "body": 1425,
+        "body": 1416,
         "linked": 0
       },
       "swarm": {
@@ -370,7 +370,7 @@
       },
       "writing-for-agents": {
         "body": 1920,
-        "linked": 1423
+        "linked": 1421
       }
     }
   },
@@ -382,5 +382,19 @@
     "skills.develop.body": "Phase 3.3 states the default review depth (one local pass) and when a separate reviewer or swarm review is warranted.",
     "skills.verify-change.body": "Phase 3.1 adds the stopping rule and the read-failures-in-full rule in place of pressure rhetoric; the iron law and gate function are unchanged.",
     "skills.why.body": "Phase 3.2 states when the cheap path ends and the fan-out starts."
+  },
+  "aliases": {
+    "review-feedback": [
+      "receiving-code-review"
+    ],
+    "catch-up": [
+      "ketchup"
+    ],
+    "decision-log": [
+      "show-me-your-work"
+    ],
+    "architecture-survey": [
+      "improve-codebase-architecture"
+    ]
   }
 }

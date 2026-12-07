@@ -1,15 +1,15 @@
 id: behavioral.ketchup
 kind: behavioral
-skill: ketchup
+skill: catch-up
 description: Catch-up keeps an older pending decision and does not treat the work as wholly finished.
 input:
   prompt: "Ketchup. I still have not picked whether archived notes belong in search."
 conditions:
-  baseline: native agent without ketchup
-  treatment: native agent with ketchup loaded
+  baseline: native agent without catch-up
+  treatment: native agent with catch-up loaded
 expected:
   skills:
-    required: [ketchup]
+    required: [catch-up]
   behaviors:
     - open with what waits on the user
     - keep the archived-notes decision

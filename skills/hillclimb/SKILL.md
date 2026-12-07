@@ -19,7 +19,7 @@ Follow [playbook.md](references/playbook.md). Summary:
 
 1. Ground the workload with `how`. Fix one metric, the better direction, and a checkable stop predicate.
 2. Build the measurement harness, prove its sensitivity, freeze it. Record the baseline and a green regression gate before any change.
-3. Open a decision log via `show-me-your-work`. One row per attempt.
+3. Open a decision log via `decision-log`. One row per attempt.
 4. Each hypothesis names a specific mechanism.
 5. Loop: one change, measure, keep only if the metric moves past noise and the gate stays green; otherwise revert in full.
 6. Push past the first plateau. Don't relax the predicate to declare victory.
@@ -28,6 +28,6 @@ Follow [playbook.md](references/playbook.md). Summary:
 ## Neighbors
 
 ```text
-Trail                         → show-me-your-work
+Trail                         → decision-log
 Must not                      → optimize without a metric
 ```

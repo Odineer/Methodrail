@@ -25,7 +25,7 @@ Use these as situational cues, not as a second workflow or a checklist to recite
 | --- | --- | --- |
 | laziness-protocol | [simplicity](simplicity.md) | A change can be solved by removing or simplifying existing behavior. |
 | foundational-thinking | [architect](../skills/architect/SKILL.md), [domain-modeling](../skills/domain-modeling/SKILL.md) | Choosing core data structures, ownership, or sequencing foundational work. |
-| redesign-from-first-principles | [architect](../skills/architect/SKILL.md), [improve-codebase-architecture](../skills/improve-codebase-architecture/SKILL.md) | A requirement is foundational and the current design has accumulated bolted-on fixes. |
+| redesign-from-first-principles | [architect](../skills/architect/SKILL.md), [architecture-survey](../skills/architecture-survey/SKILL.md) | A requirement is foundational and the current design has accumulated bolted-on fixes. |
 | attack-the-premise | [decision frontier](decision-frontier.md), [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | Multiple fixes based on the same assumption have failed. |
 | subtract-before-you-add | [simplicity](simplicity.md), [simplify](../skills/simplify/SKILL.md) | Existing dead weight or duplication is making the requested change harder. |
 | minimize-reader-load | [context economics](context-economics.md), [writing-for-agents](../skills/writing-for-agents/SKILL.md) | A design or instruction makes readers hold unnecessary layers or hidden state. |
@@ -41,7 +41,7 @@ Use these as situational cues, not as a second workflow or a checklist to recite
 | separate-before-serializing-shared-state | [architect](../skills/architect/SKILL.md) | Multiple actors may write shared state; remove contention before adding coordination when feasible. |
 | prove-it-works | [verify-change](../skills/verify-change/SKILL.md), [evidence](evidence.md) | Before completion; verify the real artifact and report what the evidence proves. |
 | fix-root-causes | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) | A symptom has a reproducible causal chain that can be fixed at its owner. |
-| sequence-verifiable-units | [rigor](rigor.md), [show-me-your-work](../skills/show-me-your-work/SKILL.md) | Work has multiple edits, phases, or deliveries that should each end in a checkable state. |
+| sequence-verifiable-units | [rigor](rigor.md), [decision-log](../skills/decision-log/SKILL.md) | Work has multiple edits, phases, or deliveries that should each end in a checkable state. |
 | test-behavior-not-implementation | [tdd](../skills/tdd/SKILL.md), [verify-change](../skills/verify-change/SKILL.md) | Adding or changing tests; assert the result visible at the relevant seam. |
 | guard-the-context-window | [context economics](context-economics.md), [context management](context-management.md) | Raw material is large; reduce or delegate it while keeping decision-ready findings in the main context. |
 | never-block-on-the-human | [decision frontier](decision-frontier.md) | Work is reversible and a reasonable assumption lets progress continue. Ask for consequential unresolved preferences and approval for irreversible actions. |

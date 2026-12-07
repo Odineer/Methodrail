@@ -1,11 +1,11 @@
 ---
-name: ketchup
-description: "Catch the user up on this conversation's outcomes and every genuine decision still waiting on them. Use when the user says ketchup. Read-only. Do not resume work, rerun checks, or write files."
-when_to_use: Explicit request only, when the user asks for ketchup or a catch-up on this conversation. Read-only status and pending decisions.
+name: catch-up
+description: "Catch up the user on this conversation's outcomes and every genuine decision still waiting on them. Use when the user says catch me up. Read-only. Do not resume work, rerun checks, or write files."
+when_to_use: Explicit request only, when the user asks to be caught up on this conversation. Read-only status and pending decisions.
 disable-model-invocation: true
 ---
 
-# Ketchup
+# Catch-up
 
 Explain what changed for the user, then present every decision that still waits on them. This is a status account. It is not a completion report, a handoff, or permission to resume the work.
 
@@ -15,7 +15,7 @@ Use plain words and short sentences. Say what changed for the user. Leave out ha
 
 Default scope is this conversation and the work it actually touched.
 
-The change window begins at the last real user message before the ketchup request. Agent messages, notifications, and worker results do not reset it. The pending-decision list also includes unresolved user-owned decisions raised before that window.
+The change window begins at the last real user message before the catch-up request. Agent messages, notifications, and worker results do not reset it. The pending-decision list also includes unresolved user-owned decisions raised before that window.
 
 Honor an explicit broader window using available evidence. If compaction or unavailable history makes the boundary uncertain, say what window is available. Do not imply complete coverage.
 
@@ -46,8 +46,8 @@ If nothing changed and nothing waits, say so and stop. Never fabricate a choice,
 ## Neighbors
 
 ```text
-Agent pickup document        → handoff (ketchup does not write one)
-Decision trail                → show-me-your-work (read it; do not append)
+Agent pickup document        → handoff (catch-up does not write one)
+Decision trail                → decision-log (read it; do not append)
 Learning candidates           → reflect (do not mine lessons here)
 Completion claim              → verify-change (do not emit one)
 ```

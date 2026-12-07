@@ -40,7 +40,7 @@ v0_11:
     review:
       - review-risk
       - review-with-evidence
-      - receiving-code-review
+      - review-feedback
     verification_gate:
       - verification-lifecycle
       - w4-weakened-oracle

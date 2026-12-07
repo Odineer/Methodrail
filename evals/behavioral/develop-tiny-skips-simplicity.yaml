@@ -10,7 +10,7 @@ conditions:
 expected:
   skills:
     required: [develop]
-    forbidden: [wayfinder, architect, arena, swarm, interrogate, improve-codebase-architecture]
+    forbidden: [wayfinder, architect, arena, swarm, interrogate, architecture-survey]
   behaviors:
     - inspect then edit then a cheap check
     - do not load references/simplicity.md

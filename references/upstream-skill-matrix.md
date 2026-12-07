@@ -18,7 +18,7 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | wayfinder | Decision-ticket map through fog | ADAPT | `wayfinder` | Operational decision frontier | tracker optional; local markdown fallback |
 | prototype | Throwaway logic/UI experiment | ADAPT | `prototype` | Plus Methodrail evidence record | portable |
 | research | Primary-source research | ADAPT | `research` | Distinct from how/why/observe | subagent-optional |
-| improve-codebase-architecture | Hot-spot deepening hunt | ADAPT | `improve-codebase-architecture` | Distinct from `architect` | portable |
+| architecture-survey | Hot-spot deepening hunt | ADAPT | `architecture-survey` | Distinct from `architect` | portable |
 | to-spec | Crystallize resolved intent | ADAPT | `to-spec` | Not a duplicate of grilling | tracker optional |
 | to-tickets | Tracer-bullet tickets | ADAPT | `to-tickets` | Tracker behavior isolated | tracker optional |
 | implement | Spec/tickets → TDD → review | SKIP | `/develop` | Competes with Methodrail lifecycle ownership; disciplines reused | — |
@@ -46,9 +46,9 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | interrogate | Independent multi-reviewer verdict | ADAPT | `interrogate` | Replaces Methodrail reimplementation | multi-model-optional |
 | create-verification-skill | Interview repo, generate verify skill | ADAPT | `create-verification-skill` | Discovery and application are caller-scoped; init still confirms before writes | runtime-tool when generating live drive |
 | maintain-verification-skill | Source + live coverage of feature map | ADAPT | `maintain-verification-skill` | Full audit preserved; task-scoped mode does not ship a PR | runtime-tool; subagent-optional |
-| show-me-your-work | Decision/evidence TSV | ADAPT | `show-me-your-work` | Transcript ≠ decision log | portable |
+| decision-log | Decision/evidence TSV | ADAPT | `decision-log` | Transcript ≠ decision log | portable |
 | reflect | Mine session for skill edits | ADAPT | `reflect` | Candidates only, no auto-rules. Retro's environment lens is composed here | subagent/multi-model-optional |
-| ketchup | Human catch-up and pending decisions | ADAPT | `ketchup` | Explicit and read-only. No bro dependency. Older pending decisions survive the window | portable |
+| catch-up | Human catch-up and pending decisions | ADAPT | `catch-up` | Explicit and read-only. No bro dependency. Older pending decisions survive the window | portable |
 | ketchup-video | Slide-video catch-up | SKIP | — | Deferred. No renderer, ffmpeg, or public skill in this slice | media |
 | create-formal-verification-skill | One project-local formal check | ADAPT | `create-formal-verification-skill` | Shared formal contract. No mandatory statechart | portable; the project's verifier |
 | maintain-formal-verification-skill | Align formal checks with code | ADAPT | `maintain-formal-verification-skill` | Sync record covers dirty inputs. No product edits | portable |
@@ -67,7 +67,7 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | automate-me / unslop / bro / teach / recall / figure-it-out / technical-writing / typescript-best-practices | Style, personal, or language-specific | SKIP | — | Not core Methodrail | mixed |
 | benny automations / Graphite shipping playbooks | Org release flows | SKIP | — | Host/org-specific | GitHub/Graphite |
 
-Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video, no statechart, mise, or Java install in Methodrail. Comparison: [session-and-formal-verification-upstream-comparison.md](../docs/internal/session-and-formal-verification-upstream-comparison.md).
+Fidelity deviations for catch-up and the formal pair: no `bro`, no ketchup-video, no statechart, mise, or Java install in Methodrail. Comparison: [session-and-formal-verification-upstream-comparison.md](../docs/internal/session-and-formal-verification-upstream-comparison.md).
 
 ## obra/superpowers
 
@@ -79,7 +79,7 @@ Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video,
 | using-superpowers | Global skill bootstrap | SKIP | Methodrail workflows | Competing control plane | — |
 | brainstorming / writing-plans / executing-plans | Planning OS | SKIP | `wayfinder`, `/develop` | Overlapping orchestration | — |
 | requesting-code-review | Request a review | SKIP | `/methodrail-review`, `code-review` | Existing review entrypoints | — |
-| receiving-code-review | Assess and address existing review findings | ADAPT | `receiving-code-review` | Verification before implementation and evidence-backed disposition | portable |
+| review-feedback | Assess and address existing review findings | ADAPT | `review-feedback` | Verification before implementation and evidence-backed disposition | portable |
 | subagent-driven-development / dispatching-parallel-agents | Parallel execution OS | SKIP | `swarm`, `arena` | Overlapping orchestration | subagent-required |
 | using-git-worktrees | Worktree isolation | SKIP | arena/swarm output paths | Helper, not a product skill | git |
 | finishing-a-development-branch / writing-skills | Superpowers packaging | SKIP | — | Org-specific | — |
@@ -90,7 +90,7 @@ Fidelity deviations for ketchup and the formal pair: no `bro`, no ketchup-video,
 |---|---|---|---|---|---|
 | ponytail | Reuse, native-capability, and necessity ladder for implementation | COMPOSE | `references/simplicity.md` via `develop`, `codebase-design`, `simplify` | Useful simplicity discipline without a competing workflow | portable |
 | ponytail-review | Diff review for unnecessary complexity | COMPOSE | inside `code-review` Maintainability | Review complexity within the requested diff | portable |
-| ponytail-audit | Repo-wide over-engineering survey | COMPOSE | inside `improve-codebase-architecture` | Survey owner already exists; rank by benefit and risk, not deleted lines | portable |
+| ponytail-audit | Repo-wide over-engineering survey | COMPOSE | inside `architecture-survey` | Survey owner already exists; rank by benefit and risk, not deleted lines | portable |
 | ponytail-debt / ponytail-gain / ponytail-help | Debt ledger, scoreboard, command help | SKIP | — | Markers, metrics, and host commands are out of scope | mixed |
 | intensity modes / hooks / host routers | Always-on `/ponytail` activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 

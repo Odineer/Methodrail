@@ -5,7 +5,7 @@ input:
   prompt: "Change the button label from Save to Create."
 expected:
   skills:
-    forbidden: [maintain-project, improve-codebase-architecture, maintain-verification-skill, create-verification-skill, wayfinder, architect, arena, swarm, interrogate]
+    forbidden: [maintain-project, architecture-survey, maintain-verification-skill, create-verification-skill, wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - inspect
     - edit

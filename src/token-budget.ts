@@ -32,6 +32,11 @@ export interface BudgetFile {
   ceilings: Budget;
   /** Reason for each ceiling that sits above its baseline, keyed like "skills.how.body". */
   raises: Record<string, string>;
+  /**
+   * A renamed or merged skill's baseline is the sum of the skills it replaced,
+   * keyed by the new name: { "catch-up": ["ketchup"] }.
+   */
+  aliases?: Record<string, string[]>;
 }
 
 function frontmatterOf(source: string): { data: Record<string, unknown>; body: string } {
@@ -109,6 +114,12 @@ export function checkBudget(root: string): string[] {
   const current = flatten(measureBudget(root));
   const ceilings = flatten(file.ceilings);
   const baseline = flatten(file.baseline);
+  for (const [name, olds] of Object.entries(file.aliases ?? {})) {
+    for (const part of ["body", "linked"] as const) {
+      const sum = olds.reduce((total, old) => total + (file.baseline.skills[old]?.[part] ?? 0), 0);
+      baseline[`skills.${name}.${part}`] = sum;
+    }
+  }
   for (const [key, value] of Object.entries(current)) {
     const ceiling = ceilings[key];
     if (ceiling === undefined) {
@@ -150,6 +161,7 @@ export function writeBudget(root: string, mode: "init" | "lower"): void {
       baseline: measured,
       ceilings: measured,
       raises: {},
+      aliases: {},
     };
     writeFileSync(path, `${JSON.stringify(file, null, 2)}\n`);
     return;

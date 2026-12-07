@@ -2,7 +2,7 @@
 
 Do not force every small choice into an ADR.
 
-Operational choices live in the compact TSV trail owned by `show-me-your-work`. Durable ADRs are the second rung.
+Operational choices live in the compact TSV trail owned by `decision-log`. Durable ADRs are the second rung.
 
 ## When to offer an ADR
 

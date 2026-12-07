@@ -103,7 +103,7 @@ test("swarm partitions slices and arena competes on one artifact", () => {
 });
 
 test("writing workflows compose swarm through per-slice review before integration", () => {
-  for (const name of ["develop", "simplify", "maintain-project", "receiving-code-review"]) {
+  for (const name of ["develop", "simplify", "maintain-project", "review-feedback"]) {
     const skill = readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
     assert.match(skill, /\.\.\/swarm\/SKILL\.md#implementation-slices/, name);
   }
@@ -224,7 +224,7 @@ test("maintain-project stays explicit and off ordinary tiny work", () => {
 });
 
 test("session catch-up and formal checks stay explicit and off the cheap path", () => {
-  for (const name of ["ketchup", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
+  for (const name of ["catch-up", "create-formal-verification-skill", "maintain-formal-verification-skill"]) {
     assert.equal(EXPLICIT_SKILLS.has(name), true, name);
     assert.equal((WORKFLOW_SKILLS as readonly string[]).includes(name), false, name);
     const skill = readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
@@ -233,11 +233,11 @@ test("session catch-up and formal checks stay explicit and off the cheap path", 
   }
   const develop = readFileSync(join(root, "skills/develop/SKILL.md"), "utf8");
   const verify = readFileSync(join(root, "skills/verify-change/SKILL.md"), "utf8");
-  const ketchup = readFileSync(join(root, "skills/ketchup/SKILL.md"), "utf8");
+  const catchUp = readFileSync(join(root, "skills/catch-up/SKILL.md"), "utf8");
   assert.match(develop, /expressly names a formal check or proof target/);
   assert.match(develop, /does not invoke `code-review`, `create-verification-skill`, `create-formal-verification-skill`/);
   assert.match(verify, /Do not invoke `create-formal-verification-skill`/);
-  assert.match(ketchup, /Do not start tests/);
+  assert.match(catchUp, /Do not start tests/);
 });
 
 test("knowledge reuse refuses retired notes and does not pick a dispute winner", () => {
