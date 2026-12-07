@@ -8,6 +8,7 @@ import { EXPLICIT_SKILLS, SUGGEST_ONLY_SKILLS } from "./skill-invocation.js";
 import { walkFiles } from "./fs-walk.js";
 import { evaluateRepositoryKnowledge } from "./knowledge/report.js";
 import { evaluateProjectMd, evaluateProjectMdFile } from "./project-md.js";
+import { BUDGET_FILE, checkBudget } from "./token-budget.js";
 
 export { EXPLICIT_SKILLS, SUGGEST_ONLY_SKILLS };
 
@@ -921,6 +922,11 @@ function validateFamilyInvariant(root: string): ValidationIssue[] {
   return issues;
 }
 
+function validateTokenBudget(root: string): ValidationIssue[] {
+  if (!existsSync(join(root, "skills")) || !existsSync(join(root, "references", "methodrail-family-invariant.md"))) return [];
+  return checkBudget(root).map((message) => issue(join(root, BUDGET_FILE), message));
+}
+
 function validateObsoleteTerms(root: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const banned = ["control adapter", "result packet", "runtime adapter"];
@@ -1033,6 +1039,7 @@ export function validateRepository(root: string): ValidationResult {
   issues.push(...validatePlugin(absoluteRoot));
   issues.push(...validateHooks(absoluteRoot));
   issues.push(...validateGlobalRules(absoluteRoot));
+  issues.push(...validateTokenBudget(absoluteRoot));
   issues.push(...validateMethodrailStructure(absoluteRoot, skillPaths));
   issues.push(...validateEvalIds(absoluteRoot));
   issues.push(...validateEvalSkillNames(absoluteRoot, skillPaths));

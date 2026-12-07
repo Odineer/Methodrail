@@ -1,0 +1,378 @@
+{
+  "note": "Token ceilings (characters / 4). Lower them as text shrinks. Raising one needs a reason in raises. baseline is never edited.",
+  "baseline": {
+    "always_loaded_total": 1818,
+    "invariant": 427,
+    "skill_listing": 1391,
+    "skills": {
+      "architect": {
+        "body": 1241,
+        "linked": 2289
+      },
+      "arena": {
+        "body": 749,
+        "linked": 0
+      },
+      "blast-radius": {
+        "body": 888,
+        "linked": 0
+      },
+      "clear-comments": {
+        "body": 1283,
+        "linked": 550
+      },
+      "code-review": {
+        "body": 2474,
+        "linked": 0
+      },
+      "codebase-design": {
+        "body": 916,
+        "linked": 1327
+      },
+      "create-formal-verification-skill": {
+        "body": 780,
+        "linked": 0
+      },
+      "create-verification-skill": {
+        "body": 1527,
+        "linked": 2450
+      },
+      "debug": {
+        "body": 1420,
+        "linked": 0
+      },
+      "develop": {
+        "body": 2596,
+        "linked": 0
+      },
+      "diagnosing-bugs": {
+        "body": 1755,
+        "linked": 3114
+      },
+      "domain-modeling": {
+        "body": 1186,
+        "linked": 1441
+      },
+      "grill-with-docs": {
+        "body": 519,
+        "linked": 587
+      },
+      "handoff": {
+        "body": 602,
+        "linked": 0
+      },
+      "hillclimb": {
+        "body": 263,
+        "linked": 1241
+      },
+      "how": {
+        "body": 2204,
+        "linked": 2820
+      },
+      "improve-codebase-architecture": {
+        "body": 1435,
+        "linked": 700
+      },
+      "interrogate": {
+        "body": 1338,
+        "linked": 4434
+      },
+      "investigate": {
+        "body": 835,
+        "linked": 0
+      },
+      "ketchup": {
+        "body": 949,
+        "linked": 0
+      },
+      "maintain-formal-verification-skill": {
+        "body": 915,
+        "linked": 0
+      },
+      "maintain-project": {
+        "body": 1914,
+        "linked": 2243
+      },
+      "maintain-verification-skill": {
+        "body": 1524,
+        "linked": 0
+      },
+      "methodrail-init": {
+        "body": 2740,
+        "linked": 7633
+      },
+      "methodrail-review": {
+        "body": 1001,
+        "linked": 0
+      },
+      "observe": {
+        "body": 762,
+        "linked": 0
+      },
+      "performance": {
+        "body": 328,
+        "linked": 1009
+      },
+      "prototype": {
+        "body": 560,
+        "linked": 3871
+      },
+      "receiving-code-review": {
+        "body": 810,
+        "linked": 0
+      },
+      "reflect": {
+        "body": 1473,
+        "linked": 4785
+      },
+      "refresh-model-routing": {
+        "body": 1102,
+        "linked": 540
+      },
+      "research": {
+        "body": 407,
+        "linked": 0
+      },
+      "runtime-forensics": {
+        "body": 362,
+        "linked": 354
+      },
+      "show-me-your-work": {
+        "body": 802,
+        "linked": 10
+      },
+      "simplify": {
+        "body": 1433,
+        "linked": 0
+      },
+      "swarm": {
+        "body": 1224,
+        "linked": 0
+      },
+      "tdd": {
+        "body": 1137,
+        "linked": 2978
+      },
+      "to-spec": {
+        "body": 701,
+        "linked": 0
+      },
+      "to-tickets": {
+        "body": 1045,
+        "linked": 0
+      },
+      "trace-forensics": {
+        "body": 239,
+        "linked": 520
+      },
+      "verify-change": {
+        "body": 1480,
+        "linked": 900
+      },
+      "visual-parity": {
+        "body": 244,
+        "linked": 337
+      },
+      "wayfinder": {
+        "body": 1679,
+        "linked": 0
+      },
+      "why": {
+        "body": 1869,
+        "linked": 13945
+      },
+      "writing-for-agents": {
+        "body": 1938,
+        "linked": 1429
+      }
+    }
+  },
+  "ceilings": {
+    "always_loaded_total": 1818,
+    "invariant": 427,
+    "skill_listing": 1391,
+    "skills": {
+      "architect": {
+        "body": 1241,
+        "linked": 2289
+      },
+      "arena": {
+        "body": 749,
+        "linked": 0
+      },
+      "blast-radius": {
+        "body": 888,
+        "linked": 0
+      },
+      "clear-comments": {
+        "body": 1283,
+        "linked": 550
+      },
+      "code-review": {
+        "body": 2474,
+        "linked": 0
+      },
+      "codebase-design": {
+        "body": 916,
+        "linked": 1327
+      },
+      "create-formal-verification-skill": {
+        "body": 780,
+        "linked": 0
+      },
+      "create-verification-skill": {
+        "body": 1527,
+        "linked": 2450
+      },
+      "debug": {
+        "body": 1420,
+        "linked": 0
+      },
+      "develop": {
+        "body": 2596,
+        "linked": 0
+      },
+      "diagnosing-bugs": {
+        "body": 1755,
+        "linked": 3114
+      },
+      "domain-modeling": {
+        "body": 1186,
+        "linked": 1441
+      },
+      "grill-with-docs": {
+        "body": 519,
+        "linked": 587
+      },
+      "handoff": {
+        "body": 602,
+        "linked": 0
+      },
+      "hillclimb": {
+        "body": 263,
+        "linked": 1241
+      },
+      "how": {
+        "body": 2204,
+        "linked": 2820
+      },
+      "improve-codebase-architecture": {
+        "body": 1435,
+        "linked": 700
+      },
+      "interrogate": {
+        "body": 1338,
+        "linked": 4434
+      },
+      "investigate": {
+        "body": 835,
+        "linked": 0
+      },
+      "ketchup": {
+        "body": 949,
+        "linked": 0
+      },
+      "maintain-formal-verification-skill": {
+        "body": 915,
+        "linked": 0
+      },
+      "maintain-project": {
+        "body": 1914,
+        "linked": 2243
+      },
+      "maintain-verification-skill": {
+        "body": 1524,
+        "linked": 0
+      },
+      "methodrail-init": {
+        "body": 2740,
+        "linked": 7633
+      },
+      "methodrail-review": {
+        "body": 1001,
+        "linked": 0
+      },
+      "observe": {
+        "body": 762,
+        "linked": 0
+      },
+      "performance": {
+        "body": 328,
+        "linked": 1009
+      },
+      "prototype": {
+        "body": 560,
+        "linked": 3871
+      },
+      "receiving-code-review": {
+        "body": 810,
+        "linked": 0
+      },
+      "reflect": {
+        "body": 1473,
+        "linked": 4785
+      },
+      "refresh-model-routing": {
+        "body": 1102,
+        "linked": 540
+      },
+      "research": {
+        "body": 407,
+        "linked": 0
+      },
+      "runtime-forensics": {
+        "body": 362,
+        "linked": 354
+      },
+      "show-me-your-work": {
+        "body": 802,
+        "linked": 10
+      },
+      "simplify": {
+        "body": 1433,
+        "linked": 0
+      },
+      "swarm": {
+        "body": 1224,
+        "linked": 0
+      },
+      "tdd": {
+        "body": 1137,
+        "linked": 2978
+      },
+      "to-spec": {
+        "body": 701,
+        "linked": 0
+      },
+      "to-tickets": {
+        "body": 1045,
+        "linked": 0
+      },
+      "trace-forensics": {
+        "body": 239,
+        "linked": 520
+      },
+      "verify-change": {
+        "body": 1480,
+        "linked": 900
+      },
+      "visual-parity": {
+        "body": 244,
+        "linked": 337
+      },
+      "wayfinder": {
+        "body": 1679,
+        "linked": 0
+      },
+      "why": {
+        "body": 1869,
+        "linked": 13945
+      },
+      "writing-for-agents": {
+        "body": 1938,
+        "linked": 1429
+      }
+    }
+  },
+  "raises": {}
+}

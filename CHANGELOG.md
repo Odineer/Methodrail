@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Measure the skill portfolio before changing it (v0.11 Phase 0). No skill text changes.
+
+- `npm run ledger -- usage` reports, per skill, the consumer conversations that loaded it and mean resident tokens. It cannot separate a manual slash command from an automatic load: the only Cursor hook that exposes the submitted prompt can block it, and Methodrail hooks stay observational
+- `evals/token-budget.json` and `npm run budget` hold ceilings for the always-loaded layer and each skill's body and linked references. `validate` fails when text grows past a ceiling; a ceiling above its baseline needs a reason in `raises`
+- `tests/capability-inventory.test.ts` and `evals/capability-inventory.yaml` keep every pre-v0.11 capability mapped to an existing owner and procedure anchor; a move or removal needs a reasoned entry
+- `evals/release-policy.yaml` declares the v0.11 policy before any live battery. The paired baseline battery is blocked: no host access or budget in this build, and no result is claimed. See `evals/reports/v0.11-baseline.md`
+
 Add `clear-comments` and tighten the comment rule.
 
 - `references/simplicity.md` now names a comment keep-list: legal headers and directives, public-contract docstrings, behavior forced by something the project cannot change, and links to an issue, RFC, or decision record. Other prose moves to the code, a check, or a decision record. `develop`, `code-review`, and `simplify` apply it through the existing comment rule

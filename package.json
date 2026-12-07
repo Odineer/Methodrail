@@ -17,6 +17,7 @@
     "check": "tsc --noEmit && npm test && npm run validate && npm run eval",
     "check-upstreams": "node scripts/check-upstreams.mjs",
     "ledger": "tsx evals/runners/ledger.ts",
+    "budget": "tsx src/token-budget-cli.ts",
     "knowledge-snapshot": "tsx evals/runners/knowledge-snapshot.ts"
   },
   "repository": {
