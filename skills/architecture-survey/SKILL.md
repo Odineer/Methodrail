@@ -12,9 +12,9 @@ Surface architectural friction. Ask two questions, in order:
 1. Does the module earn existence? If deleted, does complexity vanish or reappear across callers?
 2. If it earns existence, is it deep enough?
 
-Call `codebase-design` for the vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**). Do not copy that glossary here. Use the project's canonical glossary for domain names.
+Call [codebase-design](../codebase-design/SKILL.md) for the vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**). Do not copy that glossary here. Use the project's canonical glossary for domain names.
 
-This skill owns portfolio-level discovery and selection across the codebase. `/simplify` executes authorized reductions from this survey, including selected batches.
+This skill owns portfolio-level discovery and selection across the codebase. [/simplify](../simplify/SKILL.md) executes authorized reductions from this survey, including selected batches.
 
 ## Parent phase
 
@@ -22,7 +22,7 @@ Standalone invocation keeps the process below: survey, candidate selection, gril
 
 A parent may request `survey-only`. Run Explore and the four-way classification, return the candidates and their evidence, and stop. Do not ask which candidate to explore. Do not start the grilling loop, a refactor brief, or implementation.
 
-An already-selected complex structural item may use `grill-with-docs`, `domain-modeling`, and `codebase-design` when the seam or the verification path is still uncertain. A local obvious repair does not restart this survey or the grilling loop.
+An already-selected complex structural item may use [grill-with-docs](../grill-with-docs/SKILL.md), [domain-modeling](../domain-modeling/SKILL.md), and `codebase-design` when the seam or the verification path is still uncertain. A local obvious repair does not restart this survey or the grilling loop.
 
 ## Process
 
@@ -90,9 +90,9 @@ After grilling, return a compact brief:
 - baseline verification route and missing characterization
 - related ADRs, typed notes, and feature-map entries
 - unresolved choices
-- route to `/simplify` when the selected change removes avoidable code or complexity while preserving behavior. Use `/develop` for intentional behavior changes and `to-spec` / `to-tickets` when larger structural work needs a delivery plan
+- route to `/simplify` when the selected change removes avoidable code or complexity while preserving behavior. Use [/develop](../develop/SKILL.md) for intentional behavior changes and [to-spec](../to-spec/SKILL.md) / [to-tickets](../to-tickets/SKILL.md) when larger structural work needs a delivery plan
 
-Log the selection in TSV only when `decision-log` is already justified. Offer an ADR only through the three-part gate.
+Log the selection in TSV only when [decision-log](../decision-log/SKILL.md) is already justified. Offer an ADR only through the three-part gate.
 
 ## Neighbors
 

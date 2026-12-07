@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Diagnose and fix broken, failing, flaking, or slow code, including network symptoms (packet loss, resets, timeouts) and failures first seen in a manual live run. Build a red-capable feedback loop before hypothesising. Not for feature work or pure how-questions."
+description: "Debug broken, failing, flaking, or slow code, including network symptoms (packet loss, resets, timeouts) and failures first seen in a manual live run. Build a red-capable feedback loop before hypothesising. Not for feature work or pure how-questions."
 ---
 
 # Debug
@@ -85,13 +85,13 @@ Each probe maps to a specific prediction. Change one variable at a time.
 2. Targeted logs at hypothesis boundaries, tagged `[DEBUG-<id>]`
 3. Never "log everything and grep"
 
-**Perf branch.** Establish a baseline measurement first. If the live mechanism is unclear, escalate to `observe` or the live-instrumentation mode of [measure](../measure/SKILL.md). If a capture already exists, use its captured-artifact mode. If the work is metric-driven iteration, use its iterative-optimization mode.
+**Perf branch.** Establish a baseline measurement first. If the live mechanism is unclear, escalate to [observe](../observe/SKILL.md) or the live-instrumentation mode of [measure](../measure/SKILL.md). If a capture already exists, use its captured-artifact mode. If the work is metric-driven iteration, use its iterative-optimization mode.
 
 When the error is deep in a call stack, use [root-cause-tracing.md](references/root-cause-tracing.md).
 
 ## Phase 5: Fix + regression test
 
-Write the regression test **before the fix** when a correct seam exists. Use `tdd` for that seam. If no correct seam exists, that itself is the finding.
+Write the regression test **before the fix** when a correct seam exists. Use [tdd](../tdd/SKILL.md) for that seam. If no correct seam exists, that itself is the finding.
 
 1. Turn the minimised repro into a failing test
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
@@ -99,17 +99,17 @@ Write the regression test **before the fix** when a correct seam exists. Use `td
 4. Watch it pass
 5. Re-run the Phase 1 loop against the original scenario
 6. Remove imports, variables, and private helpers this fix made unused. Leave unrelated dead code. Do not start another diagnosis cycle. See [change-created cleanup](../../references/simplicity.md#change-created-cleanup) when the remaining-use check is not obvious.
-7. If the fix reveals that a project-specific term, ownership rule, lifecycle, or invariant has changed, invoke `domain-modeling` and update the canonical glossary from the verified behavior. Do not rewrite the glossary to excuse a defect against an unchanged domain contract. If the fix adds, changes, or removes user-facing behavior an existing map represents or should represent, invoke `maintain-verification-skill` in task-scoped mode and rerun the affected checks.
+7. If the fix reveals that a project-specific term, ownership rule, lifecycle, or invariant has changed, invoke [domain-modeling](../domain-modeling/SKILL.md) and update the canonical glossary from the verified behavior. Do not rewrite the glossary to excuse a defect against an unchanged domain contract. If the fix adds, changes, or removes user-facing behavior an existing map represents or should represent, invoke [maintain-verification-skill](../maintain-verification-skill/SKILL.md) in task-scoped mode and rerun the affected checks.
 8. Complete the scope, review, and final verification below before claiming the bug is fixed.
 
 Do not shotgun-edit. No bundled refactoring. See [defense-in-depth.md](references/defense-in-depth.md) after the root cause is known, and [condition-based-waiting.md](references/condition-based-waiting.md) when the bug was a race against a timeout.
 
 ## Phase 6: Scope, review, cleanup, and final verification
 
-- Assess both scopes before review: **failure scope** — where else the supported root cause can occur; **fix scope** — which callers, behaviors, or invariants the fix could disturb. Invoke `blast-radius` when the fix touches shared behavior, crosses a boundary, or its impact remains uncertain. For a clearly isolated fix, a brief check citing code or existing test evidence is enough. Use the assessment to select proportionate regression checks and keep unproven safety assumptions explicit.
-- For a substantive production-code fix, run `methodrail-review` at the depth [rigor](../../references/rigor.md) selects. Rigor's review selection decides what is substantive. Diff size does not: a one-line fix can be substantive. Use `review-feedback` when received findings are disputed or materially ambiguous. Repair material findings here and reassess scope if those repairs change the impact. Do not restart diagnosis for an optional suggestion.
+- Assess both scopes before review: **failure scope** — where else the supported root cause can occur; **fix scope** — which callers, behaviors, or invariants the fix could disturb. Invoke [blast-radius](../blast-radius/SKILL.md) when the fix touches shared behavior, crosses a boundary, or its impact remains uncertain. For a clearly isolated fix, a brief check citing code or existing test evidence is enough. Use the assessment to select proportionate regression checks and keep unproven safety assumptions explicit.
+- For a substantive production-code fix, run [methodrail-review](../methodrail-review/SKILL.md) at the depth [rigor](../../references/rigor.md) selects. Rigor's review selection decides what is substantive. Diff size does not: a one-line fix can be substantive. Use [review-feedback](../review-feedback/SKILL.md) when received findings are disputed or materially ambiguous. Repair material findings here and reassess scope if those repairs change the impact. Do not restart diagnosis for an optional suggestion.
 - Remove all `[DEBUG-...]` instrumentation and throwaway prototypes.
-- Run `verify-change` on the final tree, including the original reproduction and checks selected by the scope assessment. Ask only under the [human-decision rule](../../references/decision-frontier.md#consequential-assumptions), or when authority or a concrete input is actually missing.
+- Run [verify-change](../verify-change/SKILL.md) on the final tree, including the original reproduction and checks selected by the scope assessment. Ask only under the [human-decision rule](../../references/decision-frontier.md#consequential-assumptions), or when authority or a concrete input is actually missing.
 - If later edits change relevant state, rerun the affected verification before claiming completion.
 - State the correct hypothesis in the commit / PR message.
 - Report reproduction, root cause, change, failure and fix scope, evidence, and residual uncertainty. A recurring failure mode may be a known-failure, regression test, or lint candidate. Do not auto-promote it.
@@ -119,7 +119,7 @@ Do not shotgun-edit. No bundled refactoring. See [defense-in-depth.md](reference
 Follow [verification lifecycle](../../references/verification-lifecycle.md), including its [formal-check rules](../../references/verification-lifecycle.md#formal-checks-in-implementation-workflows). Decisions used here: `adequate-existing`, `missing-path`, `mapped-change`, `stale`.
 
 - Reproduce with the existing verification procedure when it can drive the symptom.
-- A failure to drive or inspect working behavior is a harness defect. Invoke `create-verification-skill` in application phase only for decision `missing-path`, or repair the harness under task-scoped `maintain-verification-skill`.
+- A failure to drive or inspect working behavior is a harness defect. Invoke [create-verification-skill](../create-verification-skill/SKILL.md) in application phase only for decision `missing-path`, or repair the harness under task-scoped `maintain-verification-skill`.
 - A product defect keeps its expected behavior. Do not rewrite the oracle to match the bug.
 - Do not start a full audit from this workflow.
 

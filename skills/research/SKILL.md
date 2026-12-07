@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Investigate a question against high-trust primary sources and return cited findings in chat. Use for external docs, specs, APIs, or first-party references. Do not use for current-codebase how, historical why, or live observe. Do not write a file unless the user asks to persist."
+description: "Research a question against high-trust primary sources and return cited findings in chat. Use for external docs, specs, APIs, or first-party references. Do not use for current-codebase how, historical why, or live observe. Do not write a file unless the user asks to persist."
 ---
 
 # Research
@@ -22,7 +22,7 @@ If the question is narrow and one primary source is obvious, investigate it in t
 2. Return the cited findings in this conversation.
 3. Persist a Markdown file only when the user asks to save the findings. Use the project's existing notes location (`docs/`, `specs/`, `.scratch/`). If none exists, ask where to put it. Even then, do not write `.methodrail/knowledge/`.
 
-Findings may become a knowledge candidate in the answer. Do not promote them to standing rules. Typed notes go through `reflect` after approval. See [knowledge lifecycle](../../references/knowledge/lifecycle.md).
+Findings may become a knowledge candidate in the answer. Do not promote them to standing rules. Typed notes go through [reflect](../reflect/SKILL.md) after approval. See [knowledge lifecycle](../../references/knowledge/lifecycle.md).
 
 ## Neighbors
 

@@ -31,7 +31,7 @@ Supported installs (marketplace once listed, local plugin surfaces, Claude Code 
 1. Install this repository as a Cursor Plugin.
 2. Open a project in Cursor.
 3. Run `/methodrail-init`.
-4. Use `/develop`, `/debug`, `/simplify`, or `/methodrail-review`. Ask a question about the existing system and `how` answers it.
+4. Use `/develop`, `/debug`, `/simplify`, or `/methodrail-review`. On Claude Code the plugin skills are namespaced and Claude Code bundles its own `simplify`, so type `/methodrail:simplify`. Ask a question about the existing system and `how` answers it.
 
 For local plugin development, clone this repository anywhere, then copy only the Cursor plugin surfaces:
 

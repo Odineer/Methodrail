@@ -5,7 +5,7 @@ description: "Shared vocabulary for designing deep modules. Use when designing o
 
 # Codebase design
 
-Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. This is reusable design discipline, not an architecture decision workshop. Use `architect` when a consequential architecture choice exists.
+Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. This is reusable design discipline, not an architecture decision workshop. Use [architect](../architect/SKILL.md) when a consequential architecture choice exists.
 
 ## Glossary
 

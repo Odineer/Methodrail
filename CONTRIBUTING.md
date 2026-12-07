@@ -39,6 +39,8 @@ Reject skills that are generic advice, long reference manuals, personality text,
 
 Each skill directory requires `SKILL.md` with standard Agent Skills frontmatter. Use `disable-model-invocation: true` for explicit workflow skills and expensive procedures. Put detailed material in directly linked `references/` files.
 
+Name skills by the [naming rules](skills/writing-for-agents/SKILL-MECHANICS.md#naming-rules); validation enforces them.
+
 Do not add Methodrail-specific metadata when native skill metadata expresses the same intent. Do not expose two skills for the same base capability.
 
 ## Architecture boundary

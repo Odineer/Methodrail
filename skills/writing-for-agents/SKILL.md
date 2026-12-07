@@ -9,7 +9,7 @@ Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / 
 
 When the document is a Methodrail skill, also read [SKILL-MECHANICS.md](SKILL-MECHANICS.md) and Methodrail [skill authoring](../../references/skill-authoring.md). Use Methodrail behavioral evals before shipping a new or changed skill.
 
-Use this skill whenever Methodrail generates agent-facing harness content, especially `methodrail-init`.
+Use this skill whenever Methodrail generates agent-facing harness content, especially [methodrail-init](../methodrail-init/SKILL.md).
 
 Do not create a second public skill named `writing-great-skills`. This skill subsumes that earlier concept.
 

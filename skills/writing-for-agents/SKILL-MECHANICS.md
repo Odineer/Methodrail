@@ -41,6 +41,18 @@ Shared reference that two explicit skills both need can live in neither. Push it
 
 Split off a model-invoked skill when you have a distinct leading word that should trigger it from mixed intent. You pay context load for the new always-loaded description, so that independent host discovery has to be worth it. Parent composition does not require flipping a skill to model-invoked.
 
+## Naming rules
+
+Enforced by `src/skill-naming.ts` and `npm run validate`.
+
+1. **Plain names by default.** Use the `methodrail-` prefix only when a host without namespacing reserves the plain name (today only `review` on Cursor, hence `methodrail-review`), or when the skill operates on Methodrail itself (`methodrail-init`). Claude Code already shows every skill as `methodrail:<name>`. An allowlist in code records the reason for each prefixed name.
+2. **The name is the intent word.** It is the word a user or agent would use for the intent, and a model-invocable description starts with that word or names it in its first clause. A crowded listing can drop the description and leave only the name. Keep a model-invocable description at 300 characters or less.
+3. **No near-synonyms among model-invocable skills.** Similar names misroute more than a large catalogue does.
+4. **Keep established upstream terms that carry meaning:** tdd, blast-radius, wayfinder, grill-with-docs, arena, swarm, interrogate.
+5. **Short enough to type:** 20 characters at most. The verification family and `refresh-model-routing` are over by recorded decision; new names are not.
+6. **Don't prefix to avoid third-party collisions.** Rely on host namespacing where it exists, and document overlaps. A shipped name that a non-namespaced host reserves fails validation. On a namespaced host (Claude Code) a collision is a documentation requirement: `docs/install.md` must show the `/methodrail:<name>` form. The per-host list is in [host capabilities](../../references/host-capabilities.md#reserved-skill-names).
+7. **A skill's first prose mention of another skill is a relative link,** `[swarm](../swarm/SKILL.md)`, so any agent on any host can open it, including an explicit-only skill the Skill tool refuses. Later mentions stay plain names. Fenced blocks and headings do not count as mentions.
+
 ## Router skills
 
 When explicit skills multiply past what a human can remember, a **router skill** names the others and when to reach for each. Methodrail's routers are the native workflow skills: `methodrail-init`, `develop`, `debug`, `simplify`, `methodrail-review`, `maintain-project`.

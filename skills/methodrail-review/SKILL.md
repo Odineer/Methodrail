@@ -13,7 +13,7 @@ Review the requested range since a fixed point, including uncommitted work when 
 
 Keep the axes distinct. Use local passes for bounded changes; one local pass over the three axes is the default review. Assign a separate reviewer only at [rigor](../../references/rigor.md) 3 or higher, on the user's request, or for a substantial independent slice, and only when the host supports it.
 
-Review independently of the implementation and stay read-only unless the user asks for fixes. A standalone review also follows [Standalone review](#standalone-review). Do not load `interrogate` from this skill; name it and wait.
+Review independently of the implementation and stay read-only unless the user asks for fixes. A standalone review also follows [Standalone review](#standalone-review). Do not load [interrogate](../interrogate/SKILL.md) from this skill; name it and wait.
 
 Give reviewers a [review packet](../../references/protocols/review-packet.md) when one exists. A composed reviewer uses the packet's base, spec, and diff and does not ask the user to supply them again. Standalone review resolves the range from the request and repository before seeking missing human input.
 
@@ -53,7 +53,7 @@ Search the repo for every file that documents how code should be written. When `
 
 ### 4. Review each axis
 
-When two or more read-only review assignments have enough independent work to justify parallel passes, or the user asks for parallel review and the scope supports it, follow [parallel review](references/parallel-review.md), which uses `swarm`. Otherwise run the passes locally.
+When two or more read-only review assignments have enough independent work to justify parallel passes, or the user asks for parallel review and the scope supports it, follow [parallel review](references/parallel-review.md), which uses [swarm](../swarm/SKILL.md). Otherwise run the passes locally.
 
 Scope security, performance, architecture, and test-effectiveness checks to the portions of the change they affect. Report each issue once, on the axis that best explains it.
 
@@ -96,8 +96,8 @@ When the user asks for a review (`/methodrail-review`), also:
 
 1. Establish the target, base revision, request, acceptance criteria, and repository guidance, and assemble the [review packet](../../references/protocols/review-packet.md) with review depth from [rigor](../../references/rigor.md). If a knowledge pointer is relevant, follow [knowledge reuse](../../references/knowledge/reuse.md). Consume existing verification evidence rather than rerunning unrelated exploration, and label supplied evidence as supplied. It is not a claim that this review ran it.
 2. Inspect the complete requested range, including staged, unstaged, and untracked work when the worktree is dirty, with the three axes above.
-3. Use `blast-radius` when boundaries, schemas, or public contracts changed, or when a small diff is untrusted. Keep it read-only: existing checks or temp probes, not repository writes.
-4. Do not substitute review for verification. Note verification gaps; run or request `verify-change` when claims of correctness lack fresh evidence. Follow [verification lifecycle](../../references/verification-lifecycle.md). Report stale or missing guidance. Do not invoke `create-verification-skill` or `maintain-verification-skill` unless the user asked for fixes.
+3. Use [blast-radius](../blast-radius/SKILL.md) when boundaries, schemas, or public contracts changed, or when a small diff is untrusted. Keep it read-only: existing checks or temp probes, not repository writes.
+4. Do not substitute review for verification. Note verification gaps; run or request [verify-change](../verify-change/SKILL.md) when claims of correctness lack fresh evidence. Follow [verification lifecycle](../../references/verification-lifecycle.md). Report stale or missing guidance. Do not invoke [create-verification-skill](../create-verification-skill/SKILL.md) or [maintain-verification-skill](../maintain-verification-skill/SKILL.md) unless the user asked for fixes.
 5. Classify findings by impact. Critical findings include data loss, security, and unusable core behavior. Important findings include likely incorrect behavior, serious regressions, contract risk, and material avoidable growth demonstrated by this review. Minor findings are optional.
 6. Converge: critical → fix; important → fix or explicitly adjudicate; minor → record; the same disputed issue repeatedly → escalate rather than loop.
 7. Present one prioritized result with each finding's axis label, citing paths and lines. If there are no findings, say so and list material verification gaps. Do not edit code unless asked to apply fixes, and do not report style preferences as defects unless they violate an established standard. Name `interrogate` and wait when rigor is high, architecture is consequential, review is contested, or failure cost is high.

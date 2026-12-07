@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use for \"how does X work\", investigating a question about the existing system, code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from actual implementation. Can critique architecture. Use why for historical motivation and observe for live behavior."
+description: "Use for \"how does X work\", investigating the existing system, code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from the implementation; can critique it. Use why for history and observe for live behavior."
 ---
 
 # How
@@ -140,7 +140,7 @@ Not the default. Use it when existing structure is questionable, architectural c
 - Read-only. No production code changes.
 - Do not infer architecture from filenames alone.
 - Keep summaries scoped to the question unless a repository summary is requested.
-- Runtime evidence is out of scope unless you escalate to `observe`.
+- Runtime evidence is out of scope unless you escalate to [observe](../observe/SKILL.md).
 
 ## Neighbors
 
@@ -158,7 +158,7 @@ Need change consequences      → blast-radius
 Need domain vocabulary        → domain-modeling
 ```
 
-Complexity alone is not a reason to invoke `architect`. This skill is a leaf. It must not restart `/develop`.
+Complexity alone is not a reason to invoke [architect](../architect/SKILL.md). This skill is a leaf. It must not restart [/develop](../develop/SKILL.md).
 
 May produce a knowledge candidate when a stable, surprising ownership or flow rule would be expensive to rediscover. Do not persist ordinary source summaries.
 

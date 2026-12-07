@@ -28,9 +28,9 @@ Pick one mode, then follow its playbook. Switch modes only when the evidence say
 ## One-off measured fix
 
 1. Capture a baseline trace or timing.
-2. Use `how` to ground hypotheses. Try these mantras in order, cheapest first. A mantra earns an attempt only when the trace shows its signal. When an earlier mantra meets the target, stop: don't do it (elimination), don't do it again (caching), do it less (divide and conquer; batching is less overhead), do it later (lazy evaluation), do it when they're not looking (scheduling), do it concurrently (redundancy), do it cheaper (indirection).
-3. Plan the fix from the trace. If it changes a public contract, module boundary, or ownership, `architect` first. Crossing a function is not enough.
-4. Capture a post-fix trace and verify each attempt before the next (`verify-change`).
+2. Use [how](../how/SKILL.md) to ground hypotheses. Try these mantras in order, cheapest first. A mantra earns an attempt only when the trace shows its signal. When an earlier mantra meets the target, stop: don't do it (elimination), don't do it again (caching), do it less (divide and conquer; batching is less overhead), do it later (lazy evaluation), do it when they're not looking (scheduling), do it concurrently (redundancy), do it cheaper (indirection).
+3. Plan the fix from the trace. If it changes a public contract, module boundary, or ownership, [architect](../architect/SKILL.md) first. Crossing a function is not enough.
+4. Capture a post-fix trace and verify each attempt before the next ([verify-change](../verify-change/SKILL.md)).
 
 ## Iterative optimization
 
@@ -48,7 +48,7 @@ Never stack untested changes. Never optimize without a metric.
 
 ## Live instrumentation
 
-Use when `debug` cannot explain the mechanism from source and tests. Distinct from the captured-artifact mode (the capture already exists) and `observe` (exercise a user path and record what happened).
+Use when [debug](../debug/SKILL.md) cannot explain the mechanism from source and tests. Distinct from the captured-artifact mode (the capture already exists) and [observe](../observe/SKILL.md) (exercise a user path and record what happened).
 
 1. Capture the live signal on the matching surface: CPU profile, heap snapshot, CDP trace. A real artifact, not a guess.
 2. Reduce the artifact to the smoking gun. Parse large artifacts in a subagent when available; keep the reduced finding in the main thread.

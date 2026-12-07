@@ -15,7 +15,7 @@ arena        = compete on the same work
 interrogate  = independent adversarial review
 ```
 
-If the user asks to compete on one artifact, use `arena` instead.
+If the user asks to compete on one artifact, use [arena](../arena/SKILL.md) instead.
 
 ## Start
 

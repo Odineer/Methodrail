@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Architect
 
-Design before implementing when jumping to code would lock in the wrong shape. This is an explicit architecture decision exercise. `codebase-design` is the reusable design vocabulary; this skill is the decision workshop.
+Design before implementing when jumping to code would lock in the wrong shape. This is an explicit architecture decision exercise. [codebase-design](../codebase-design/SKILL.md) is the reusable design vocabulary; this skill is the decision workshop.
 
 Use [rigor](../../references/rigor.md) and the [decision frontier](../../references/decision-frontier.md) to decide whether this ceremony is justified. Skip for trivial local changes.
 
@@ -17,9 +17,9 @@ Track phases so they don't silently disappear: Ground, Sketch, Agree, Implement,
 
 ## Phase A: Ground the problem
 
-Build a real mental model of every system the new code touches. Reuse grounding the caller already supplied. Run `how` only for facts that packet does not establish, or when the relevant state has changed. Critique mode if existing structure is the constraint.
+Build a real mental model of every system the new code touches. Reuse grounding the caller already supplied. Run [how](../how/SKILL.md) only for facts that packet does not establish, or when the relevant state has changed. Critique mode if existing structure is the constraint.
 
-Naming a file isn't grounding. If the design redefines ownership or layering and the rationale is not already in the packet, also run `why` on the existing shape so the rationale is a constraint, not a guess.
+Naming a file isn't grounding. If the design redefines ownership or layering and the rationale is not already in the packet, also run [why](../why/SKILL.md) on the existing shape so the rationale is a constraint, not a guess.
 
 Skip Phase A only when the work is genuinely greenfield with no surrounding system.
 
@@ -27,7 +27,7 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Produce at least two structurally distinct candidates before synthesis. Whole-shape alternatives, not point fixes inside one shape.
 
-Sketch at least two structurally distinct alternatives in this context by default. Use `arena` only when the user asks or when consequence, ambiguity, and independent exploration justify the cost. Host support alone is not enough. See [rigor](../../references/rigor.md). When arena runs, pass `architect runners` rather than `arena runners` ([model roles](../../references/skill-composition.md#model-roles)). Each candidate produces a design package per [runner-prompt.md](references/runner-prompt.md) and [rationale-template.md](references/rationale-template.md). Omit `model` when the host cannot choose one. If the host cannot isolate candidates, sketch both alternatives here and say so.
+Sketch at least two structurally distinct alternatives in this context by default. Use [arena](../arena/SKILL.md) only when the user asks or when consequence, ambiguity, and independent exploration justify the cost. Host support alone is not enough. See [rigor](../../references/rigor.md). When arena runs, pass `architect runners` rather than `arena runners` ([model roles](../../references/skill-composition.md#model-roles)). Each candidate produces a design package per [runner-prompt.md](references/runner-prompt.md) and [rationale-template.md](references/rationale-template.md). Omit `model` when the host cannot choose one. If the host cannot isolate candidates, sketch both alternatives here and say so.
 
 Screen every candidate against [design-red-flags.md](references/design-red-flags.md). Reject shallow modules, information leakage, temporal decomposition, pass-through methods, split ownership, two ways to do one task, importable internals, and hand-synced lists. Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Prefer the design where a change that looks right from one file is right for the whole repo.
 
@@ -43,9 +43,9 @@ Compare viable candidates on:
 
 ## Phase C: Agree
 
-When `develop` invoked this skill, stop here. Return the alternatives, the recommendation, and unresolved questions. Do not implement. The parent still owns prototyping, the decision, and implementation.
+When [develop](../develop/SKILL.md) invoked this skill, stop here. Return the alternatives, the recommendation, and unresolved questions. Do not implement. The parent still owns prototyping, the decision, and implementation.
 
-Standalone implementation is opt-in. Proceed to Phase D only when the user invoked `architect` directly and standalone implementation was requested. For adversarial pressure before implementing, name `interrogate` and wait for the user to invoke it.
+Standalone implementation is opt-in. Proceed to Phase D only when the user invoked `architect` directly and standalone implementation was requested. For adversarial pressure before implementing, name [interrogate](../interrogate/SKILL.md) and wait for the user to invoke it.
 
 ## Phase D: Implement against the sketch
 

@@ -1,6 +1,6 @@
 ---
 name: observe
-description: Establish a baseline, exercise a real user/client path, and record runtime evidence. Use when behavior is in question and observation is reasonably cheap.
+description: Observe live behavior. Establish a baseline, exercise a real user/client path, and record runtime evidence. Use when behavior is in question and observation is reasonably cheap.
 ---
 
 # Observe

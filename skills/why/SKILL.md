@@ -7,7 +7,7 @@ description: "Use for 'why does X work this way', 'why we picked Y', design rati
 
 Investigate the motivation and intent behind code. Why was it built this way? What alternatives were rejected, and why?
 
-Companion to `how`. `how` answers what the code does. `why` answers what forces led to its shape. See [provenance](../../references/knowledge/provenance.md).
+Companion to [how](../how/SKILL.md). `how` answers what the code does. `why` answers what forces led to its shape. See [provenance](../../references/knowledge/provenance.md).
 
 If `.methodrail/` already records the rationale and that note is still [fresh](../../references/knowledge/freshness.md), reuse it and say so. Otherwise search primary historical sources.
 

@@ -1,6 +1,6 @@
 ---
 name: verify-change
-description: "Use when about to claim work is complete, fixed, or passing. Requires fresh verification evidence before any success claim. Do not use as an investigation skill."
+description: "Verify a change before claiming work is complete, fixed, or passing. Requires fresh verification evidence before any success claim. Do not use as an investigation skill."
 ---
 
 # Verify change
@@ -50,7 +50,7 @@ Follow the harness pointers to a project-local verify skill, a formal check, `.m
 
 If any of those exist, reuse them. Judge a formal result by its recorded bounds and whether the requested properties completed. A stale sync record or a missing formal procedure is a gap. Do not rediscover launch, readiness, drive, reset, or the local test workflow. Do not write a generic test-pyramid essay instead of running the check this repository already has.
 
-If the procedure is missing or broken, return that gap to the owning workflow. Do not invoke `create-verification-skill` or start a `maintain-verification-skill` audit from this gate. Do not invoke `create-formal-verification-skill` or start a `maintain-formal-verification-skill` audit from this gate. See [verification lifecycle](../../references/verification-lifecycle.md) and [formal verification](../../references/formal-verification.md).
+If the procedure is missing or broken, return that gap to the owning workflow. Do not invoke [create-verification-skill](../create-verification-skill/SKILL.md) or start a [maintain-verification-skill](../maintain-verification-skill/SKILL.md) audit from this gate. Do not invoke [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md) or start a [maintain-formal-verification-skill](../maintain-formal-verification-skill/SKILL.md) audit from this gate. See [verification lifecycle](../../references/verification-lifecycle.md) and [formal verification](../../references/formal-verification.md).
 
 Then apply the iron law to that reused path. Fresh evidence is still required. Reuse does not weaken the gate.
 
@@ -64,7 +64,7 @@ Match the evidence to the claim:
 - static analysis / typechecking / compilation
 - benchmarks
 - visual baselines
-- runtime observation (`observe`)
+- runtime observation ([observe](../observe/SKILL.md))
 - migration dry runs
 - invariant / property tests
 

@@ -15,6 +15,10 @@ Cursor ships its own first-party `/review` skill (a Bugbot/Security dispatcher),
 
 Until it is listed, use the local plugin surfaces below. Submission is a maintainer action at https://cursor.com/marketplace/publish — see the checklist at the end of this page.
 
+## Plugin overlap
+
+Methodrail adapts skills that other plugins also ship under the same names: `how`, `why`, `tdd`, `blast-radius`, `arena`, `swarm`, `interrogate`, `architect`, `grill-with-docs`, `to-spec`, and `to-tickets` (pstack and mattpocock/skills). Methodrail replaces them, so install one source per name. Claude Code's namespacing keeps both reachable as `methodrail:<name>` and `<plugin>:<name>`; other hosts may shadow one of them.
+
 ## 2. Local plugin surfaces (maintainers)
 
 Clone or already have this repository anywhere outside `~/.cursor/plugins/local`, then from the checkout:

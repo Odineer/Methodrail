@@ -1,13 +1,13 @@
 ---
 name: tdd
-description: "Test-driven development with a red-green loop. Use when building features or fixes test-first, or when implementation should proceed in vertical slices at agreed seams. Not for throwaway prototypes or generated code."
+description: "TDD: test-driven development with a red-green loop. Use when building features or fixes test-first, or when implementation should proceed in vertical slices at agreed seams. Not for throwaway prototypes or generated code."
 ---
 
 # Test-driven development
 
 TDD is the red → green loop. This skill makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop.
 
-TDD is Methodrail's strong default for appropriate behavior-changing production-code changes. It is not the only verification technique. Characterization tests, runtime observation, typechecking, and other strategies remain valid when they are the honest match for the claim. The universal law is in `verify-change`: every meaningful change requires a falsifiable verification strategy.
+TDD is Methodrail's strong default for appropriate behavior-changing production-code changes. It is not the only verification technique. Characterization tests, runtime observation, typechecking, and other strategies remain valid when they are the honest match for the claim. The universal law is in [verify-change](../verify-change/SKILL.md): every meaningful change requires a falsifiable verification strategy.
 
 When exploring the codebase, read the canonical domain glossary so test names match project language, and respect ADRs in the area you're touching.
 
@@ -23,7 +23,7 @@ See [tests.md](references/tests.md) for examples, [mocking.md](references/mockin
 
 A **seam** is the public boundary you test at. Tests live at seams, never against internals.
 
-Before writing any test, write down the seams under test. Give each proposed seam a one-line note on what it catches and what it misses. Prefer agreeing them with the user when the interface shape is itself in question. Use `codebase-design` for the vocabulary of module, interface, depth, seam, adapter, leverage, and locality.
+Before writing any test, write down the seams under test. Give each proposed seam a one-line note on what it catches and what it misses. Prefer agreeing them with the user when the interface shape is itself in question. Use [codebase-design](../codebase-design/SKILL.md) for the vocabulary of module, interface, depth, seam, adapter, leverage, and locality.
 
 ## Anti-patterns
 
@@ -39,7 +39,7 @@ Before writing any test, write down the seams under test. Give each proposed sea
 - **Implement only what the current test requires.**
 - After green, `verify-change` before claiming the slice done.
 
-Refactoring of production structure is not a substitute for the loop. Local cleanup after green is fine; broad restructuring belongs to `/simplify`.
+Refactoring of production structure is not a substitute for the loop. Local cleanup after green is fine; broad restructuring belongs to [/simplify](../simplify/SKILL.md).
 
 ## Pressure resistance
 
@@ -49,7 +49,7 @@ Discard production code written before its test, and implement from the failing 
 
 ## Bug fixes
 
-Write a failing test that reproduces the bug, then follow the loop. The test proves the fix and prevents regression. Coordinate with `debug`: the loop from diagnosis often *is* the red test.
+Write a failing test that reproduces the bug, then follow the loop. The test proves the fix and prevents regression. Coordinate with [debug](../debug/SKILL.md): the loop from diagnosis often *is* the red test.
 
 ## Neighbors
 

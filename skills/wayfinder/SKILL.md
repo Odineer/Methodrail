@@ -32,7 +32,7 @@ The map is an **index**, not a store. Decisions live in their tickets. The map g
 .scratch/<effort-slug>/wayfinder/tickets/<nn>-<slug>.md
 ```
 
-On a real tracker, the only labels are `wayfinder:map` on the map and `wayfinder:<type>` on each ticket (`research`, `prototype`, `grilling`, `task`). Those labels are decisions, not implementation work. Do not apply a triage label such as `ready-for-agent`. Locally, the MAP.md file *is* the map and tickets carry no labels. Do not require a setup skill.
+On a real tracker, the only labels are `wayfinder:map` on the map and `wayfinder:<type>` on each ticket ([research](../research/SKILL.md), [prototype](../prototype/SKILL.md), `grilling`, `task`). Those labels are decisions, not implementation work. Do not apply a triage label such as `ready-for-agent`. Locally, the MAP.md file *is* the map and tickets carry no labels. Do not require a setup skill.
 
 ### The map body
 
@@ -84,7 +84,7 @@ Types: `research`, `prototype`, `grilling`, `task`.
 
 - **Research**: call `research` when the question needs external or primary sources. The subagent's task is to persist the cited findings on a throwaway `research/<ticket-slug>` branch, point the ticket at that branch, and push the branch. Open no pull request. The branch is never merged.
 - **Prototype**: call `prototype` when the question is empirical. A safe, reversible experiment inside current authority does not require a human interruption.
-- **Grilling**: call `grill-with-docs` only when the question is a qualifying human decision under the [decision frontier](../../references/decision-frontier.md). Do not default to grilling because the next step is unclear.
+- **Grilling**: call [grill-with-docs](../grill-with-docs/SKILL.md) only when the question is a qualifying human decision under the [decision frontier](../../references/decision-frontier.md). Do not default to grilling because the next step is unclear.
 - **Task**: manual work that unblocks a decision, not delivery of the destination.
 
 When creating a ticket, classify the question and record that type before choosing a method. A ticket is **unblocked** when every blocker is closed. The **frontier** is open, unblocked children. Continue resolving unblocked tickets in the current context while the work stays bounded, the evidence is available, and no qualifying human decision blocks the next step. Use [isolate or handoff](../../references/context-management.md) when context size or decision independence warrants it. A new session is that choice, not a decision quota.
@@ -126,7 +126,7 @@ Empirical claims              → prototype
 Consequential shape           → architect after the map is clear
 ```
 
-Do not restart `/develop`. A composed call returns the decisions, the remaining frontier, and the evidence to the parent. Chart-only authority does not implement the feature.
+Do not restart [/develop](../develop/SKILL.md). A composed call returns the decisions, the remaining frontier, and the evidence to the parent. Chart-only authority does not implement the feature.
 
 ## Done when
 

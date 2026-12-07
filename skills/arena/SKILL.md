@@ -48,7 +48,7 @@ Walk each loser and port one or two things worth keeping. Fold by hand so the re
 
 ## Phase F: Verify
 
-The synthesized artifact has to hold up under `verify-change`. The arena does not earn a pass.
+The synthesized artifact has to hold up under [verify-change](../verify-change/SKILL.md). The arena does not earn a pass.
 
 ## Outputs
 

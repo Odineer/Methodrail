@@ -7,9 +7,9 @@ disable-model-invocation: true
 
 # Grill with docs
 
-Resolve uncertainty. This is not `to-spec` (which crystallizes already-resolved intent) and not routine development.
+Resolve uncertainty. This is not [to-spec](../to-spec/SKILL.md) (which crystallizes already-resolved intent) and not routine development.
 
-Activate only when the user asks to grill, or when a workflow entry skill (`/develop`, `wayfinder`) hits consequential ambiguity that documents and a human can jointly settle. Do not auto-trigger an interview for ordinary coding.
+Activate only when the user asks to grill, or when a workflow entry skill ([/develop](../develop/SKILL.md), [wayfinder](../wayfinder/SKILL.md)) hits consequential ambiguity that documents and a human can jointly settle. Do not auto-trigger an interview for ordinary coding.
 
 ## Method
 
@@ -23,7 +23,7 @@ Run the grilling procedure in [grilling.md](references/grilling.md):
 - When the caller already has authority and the qualifying decisions are resolved, report the understanding and return. Do not add another approval of those decisions
 - A standalone interview stops when the frontier is empty and ends with its synthesis. That synthesis does not authorize implementation
 
-At the same time, run `domain-modeling`:
+At the same time, run [domain-modeling](../domain-modeling/SKILL.md):
 
 - Challenge terms against the canonical glossary
 - Stress-test with scenarios

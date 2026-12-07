@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { unlinkSkillMentions } from "../src/skill-text.js";
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -262,8 +263,8 @@ test("MODELS.yaml is model policy rather than typed knowledge or a plan", () => 
 });
 
 test("init composes refresh in discovery and the checker does not write", () => {
-  const init = readFileSync(join(root, "skills/methodrail-init/SKILL.md"), "utf8");
-  const refresh = readFileSync(join(root, "skills/refresh-model-routing/SKILL.md"), "utf8");
+  const init = unlinkSkillMentions(readFileSync(join(root, "skills/methodrail-init/SKILL.md"), "utf8"));
+  const refresh = unlinkSkillMentions(readFileSync(join(root, "skills/refresh-model-routing/SKILL.md"), "utf8"));
   const checker = readFileSync(script, "utf8");
   assert.match(init, /refresh-model-routing` in discovery mode/);
   assert.match(init, /does not write it/);

@@ -114,6 +114,17 @@ Kimi Code loads `skills/` from this plugin through `.kimi-plugin/plugin.json`; p
 | Skill names | Plugin skills are qualified `methodrail:<name>` and run through `/skill:methodrail:<name>`; a bare name never resolves to a plugin skill. |
 | Session ledger | Cursor hook only (`hooks/cursor.json`). |
 
+## Reserved skill names
+
+First-party skill names a shipped Methodrail skill must not take, kept in `src/skill-naming.ts` and checked by `npm run validate`.
+
+| Host | Namespaced | Observed first-party names | Rule |
+|---|---|---|---|
+| Cursor | no | `review` | A shipped skill with the name fails validation. |
+| Claude Code | yes (`methodrail:<name>`) | `simplify`, `code-review`, `init`, `security-review`, `loop`, `schedule`, `run`, `steward` | A shipped skill with the name needs the `/methodrail:<name>` form in `docs/install.md`. Only `simplify` collides today. |
+
+`debug` and `measure` are not in the Claude Code list observed in a live session. They are not verified against Cursor's first-party list: if Cursor reserves either, rename the skill.
+
 ## Cursor
 
 Cursor ships first-party skills under reserved names (observed: `review`, its Bugbot/Security dispatcher). A plugin skill with the same name is shadowed and unreachable by that slash name, so shipped skill names must avoid host first-party names — hence `methodrail-review`, not `review`. Validation rejects the observed reserved names.
