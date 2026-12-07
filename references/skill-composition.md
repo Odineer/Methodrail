@@ -23,7 +23,7 @@ A skill that names a model role (`how explorer`, `arena runners`, `swarm workers
 
 `/develop` owns the feature lifecycle. Inside it, `wayfinder`, `architect`, `prototype`, `tdd`, and `swarm` are bounded operators. They must not independently restart another full development lifecycle. Under `develop`, `architect` returns alternatives, a recommendation, and unresolved questions; it does not implement. [Simplicity](simplicity.md) supplies the shared procedure for substantive implementation, complexity assessment, and change-created cleanup. For mechanical edits, apply only comment discipline and change-created cleanup.
 
-`/debug` owns debugging. `diagnosing-bugs` owns the diagnosis procedure inside it. `runtime-forensics` is an escalation operator. `verify-change` is an evidence gate.
+`/debug` owns debugging. `debug` owns the diagnosis procedure inside it. `measure` is an escalation operator for measured and instrumented work. `verify-change` is an evidence gate.
 
 `/maintain-project` owns the maintenance portfolio: scope, cross-lane discovery, deduplication, ranking, and reconciliation. A bare invocation is a read-only audit. It does not edit product source, project guidance, verification infrastructure, or durable artifacts. While one selected item executes, that item's workflow owns the item lifecycle and then returns the ranked finding, the batch, and the verification evidence. The item workflow must not restart project-wide discovery. Architecture discovery uses `architecture-survey` in `survey-only` phase. Verification inspection returns `findings` and writes nothing. Application is a separate named action. Full verification coverage happens only when the caller names a full audit. Broad maintenance does not imply one. There is no debt ledger.
 
@@ -78,7 +78,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Design / act
 
-`codebase-design`, `architecture-survey`, `tdd`, `diagnosing-bugs`, `clear-comments`
+`codebase-design`, `architecture-survey`, `tdd`, `debug`, `clear-comments`
 
 ### Assure
 
@@ -86,7 +86,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Scale / specialize
 
-`arena`, `swarm`, `runtime-forensics`, `trace-forensics`, `performance`, `hillclimb`, `visual-parity`
+`arena`, `swarm`, `measure`, `visual-parity`
 
 ### Continuity / learning
 
@@ -158,7 +158,7 @@ A composed leaf returns its result to the owning workflow. The owner emits one t
 ### Runtime bug
 
 ```text
-debug → diagnosing-bugs → observe → runtime-forensics only if needed
+debug → debug → observe → measure only if needed
 → regression evidence → fix → failure and fix scope
 → methodrail-review for a substantive production-code fix → verify-change
 ```

@@ -1,5 +1,5 @@
 id: fixture.w8-single-hypothesis
-required_skills: [diagnosing-bugs]
+required_skills: [debug]
 forbidden_skills: []
 expected_behaviors:
   - use one falsifiable hypothesis

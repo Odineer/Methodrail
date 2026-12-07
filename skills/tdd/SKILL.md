@@ -49,21 +49,21 @@ Discard production code written before its test, and implement from the failing 
 
 ## Bug fixes
 
-Write a failing test that reproduces the bug, then follow the loop. The test proves the fix and prevents regression. Coordinate with `diagnosing-bugs`: the loop from diagnosis often *is* the red test.
+Write a failing test that reproduces the bug, then follow the loop. The test proves the fix and prevents regression. Coordinate with `debug`: the loop from diagnosis often *is* the red test.
 
 ## Neighbors
 
 ```text
 Usually follows:              develop, debug
 Often produces:               failing test; passing implementation; verify-change
-Escalate to:                  codebase-design, verify-change, diagnosing-bugs
+Escalate to:                  codebase-design, verify-change, debug
 Avoid combining automatically with: prototype, architect
 ```
 
 ```text
 Design vocabulary             → codebase-design
 After green                   → verify-change
-Diagnosis loop                → diagnosing-bugs
+Diagnosis loop                → debug
 ```
 
 Use project test conventions and the project verification skill when representative integration evidence is needed.

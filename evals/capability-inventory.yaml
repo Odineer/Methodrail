@@ -616,6 +616,21 @@ owner_changes:
 - capability: 'Diff review: Standards, Spec, and Maintainability'
   to: methodrail-review
   reason: Phase 4.3 merged code-review into methodrail-review.
+- capability: Baseline bug diagnosis
+  to: debug
+  reason: Phase 4.1 merged diagnosing-bugs into debug (D1). The diagnosis loop is the body of debug.
+- capability: Measured perf investigation
+  to: measure
+  reason: Phase 4.2 merged performance into measure (D2).
+- capability: Iterative metric optimization
+  to: measure
+  reason: Phase 4.2 merged hillclimb into measure (D2).
+- capability: Live-process instrumentation
+  to: measure
+  reason: Phase 4.2 merged runtime-forensics into measure (D2).
+- capability: Captured artifact diagnosis
+  to: measure
+  reason: Phase 4.2 merged trace-forensics into measure (D2).
 capability_renames: []
 moves:
 - file: skills/improve-codebase-architecture/SKILL.md
@@ -639,7 +654,46 @@ moves:
 - file: skills/code-review/SKILL.md
   to_file: skills/methodrail-review/SKILL.md
   reason: Phase 4.3 merged code-review into methodrail-review.
+- file: skills/diagnosing-bugs/SKILL.md
+  to_file: skills/debug/SKILL.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/condition-based-waiting.md
+  to_file: skills/debug/references/condition-based-waiting.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/defense-in-depth.md
+  to_file: skills/debug/references/defense-in-depth.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/diagnosing-bugs/references/root-cause-tracing.md
+  to_file: skills/debug/references/root-cause-tracing.md
+  reason: Phase 4.1 merged diagnosing-bugs into debug.
+- file: skills/performance/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged performance into measure.
+- file: skills/performance/references/playbook.md
+  to_file: skills/measure/references/performance.md
+  reason: Phase 4.2 merged performance into measure; the playbook text is unchanged.
+- file: skills/hillclimb/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged hillclimb into measure.
+- file: skills/hillclimb/references/playbook.md
+  to_file: skills/measure/references/hillclimb.md
+  reason: Phase 4.2 merged hillclimb into measure; the playbook text is unchanged.
+- file: skills/runtime-forensics/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged runtime-forensics into measure.
+- file: skills/runtime-forensics/references/playbook.md
+  to_file: skills/measure/references/runtime-forensics.md
+  reason: Phase 4.2 merged runtime-forensics into measure; the playbook text is unchanged.
+- file: skills/trace-forensics/SKILL.md
+  to_file: skills/measure/SKILL.md
+  reason: Phase 4.2 merged trace-forensics into measure.
+- file: skills/trace-forensics/references/playbook.md
+  to_file: skills/measure/references/trace-forensics.md
+  reason: Phase 4.2 merged trace-forensics into measure; the playbook text is unchanged.
 removed:
+- file: skills/debug/SKILL.md
+  anchor: Workflow
+  reason: Phase 4.1 merged diagnosing-bugs into debug. The ten-step workflow no longer delegates to a second skill. Its steps are in Start, Phase 5 (regression and domain updates), and Phase 6 (scope, review, verification, report).
 - file: skills/observe/SKILL.md
   anchor: Evaluation
   reason: Phase 1.5 maintainer note in a runtime body; routing and negative cases live in skills/observe/evals, and the no-relabel rule stays in Method.
@@ -653,6 +707,10 @@ removed:
   anchor: Done when
   reason: Phase 4.3 folded the review workflow into the Standalone review section of methodrail-review. Its rules are in Standalone review steps 4 to 7.
 anchor_renames:
+- file: skills/diagnosing-bugs/SKILL.md
+  from: 'Phase 6: Cleanup and final verification'
+  to: 'Phase 6: Scope, review, cleanup, and final verification'
+  reason: Phase 4.1 moved the v0.10 debug workflow steps (scope assessment, review, final verification, report) into Phase 6.
 - file: skills/why/SKILL.md
   from: Step 3. Search evidence categories (default posture)
   to: Step 3. Search evidence categories (fan-out)

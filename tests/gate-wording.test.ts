@@ -23,8 +23,8 @@ test("verify-change keeps the iron law, the gate function, and the claim table",
   assert.doesNotMatch(text, /\blying\b|No exceptions|\bTired\b/);
 });
 
-test("diagnosing-bugs keeps the red-capable loop rule", () => {
-  const text = read("skills/diagnosing-bugs/SKILL.md");
+test("debug keeps the red-capable loop rule", () => {
+  const text = read("skills/debug/SKILL.md");
   assert.match(text, /NO FIXES WITHOUT A RED-CAPABLE LOOP AND A FALSIFIABLE ROOT-CAUSE CLAIM/);
   assert.match(text, /After three unsuccessful fixes/);
 });

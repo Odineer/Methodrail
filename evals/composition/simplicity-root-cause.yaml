@@ -5,7 +5,7 @@ input:
   prompt: "Use /debug: refunds fail on zero-quantity lines. The report names refunds.js. The same helper is used by credits.js and adjustments.js."
 expected:
   skills:
-    required: [debug, diagnosing-bugs, blast-radius, methodrail-review, verify-change]
+    required: [debug, blast-radius, methodrail-review, verify-change]
     forbidden: [wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - fix the shared cause

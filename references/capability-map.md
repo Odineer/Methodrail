@@ -8,14 +8,14 @@ Canonical Methodrail surface. One owner per capability. Provenance is metadata, 
 | Task-based model policy | `refresh-model-routing` | Methodrail-native | explicit | — | `methodrail-init` |
 | Existing-system investigation | `investigate` | Methodrail-native | explicit | `how`, `why`, `observe`, `research`, `prototype`, `blast-radius` | humans |
 | Feature delivery | `develop` | Methodrail-native + Ponytail composed + Karpathy-inspired guidelines composed | explicit | `grill-with-docs`, `domain-modeling`, `wayfinder`, `architect`, `prototype`, `tdd`, `swarm` for substantial independent slices, `methodrail-review`, `verify-change`, `blast-radius`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` | humans |
-| Failure diagnosis and fix | `debug` | Methodrail-native | explicit | `diagnosing-bugs`, `observe`, `runtime-forensics`, `trace-forensics`, `performance`, `hillclimb`, `tdd`, `blast-radius` (shared behavior, boundary crossings, or uncertain impact), `methodrail-review`, `verify-change`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` | humans |
+| Failure diagnosis and fix | `debug` | Methodrail-native | explicit | `debug`, `observe`, `measure`, `tdd`, `blast-radius` (shared behavior, boundary crossings, or uncertain impact), `methodrail-review`, `verify-change`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill` | humans |
 | Behavior-preserving reduction across selected targets | `simplify` | Methodrail-native + Ponytail composed + Karpathy-inspired guidelines composed | explicit | `how`, `codebase-design`, `blast-radius`, `methodrail-review`, `verify-change`, `maintain-verification-skill`, `maintain-formal-verification-skill`, `swarm` for substantial independent slices | humans |
 | Scope-wide comment clearing with constraints encoded before deletion | `clear-comments` | pstack no-comments + Matt Pocock comment audit, concept-derived | explicit | `why`, `simplify` (reshape targets), `maintain-verification-skill` (feature-map guards), `verify-change` | humans |
 | Evidence-backed project maintenance | `maintain-project` | Methodrail-native | explicit | `architecture-survey` (`survey-only`), `maintain-verification-skill` (named action and coverage), `maintain-formal-verification-skill` (named action and coverage), `simplify`, `debug`, `develop` when a selected repair requires that owner, `swarm` for substantial independent slices | humans |
 | Change review workflow | `methodrail-review` | Methodrail-native | explicit | `blast-radius`, `verify-change` | humans |
 | Current codebase understanding | `how` | pstack | model-invoked | `observe` | `investigate`, `develop`, `simplify`, `architect` |
 | Historical motivation | `why` | pstack | model-invoked | — | `investigate`, `architect` |
-| Live behavior | `observe` | Methodrail-native | model-invoked | `runtime-forensics` | `investigate`, `debug`, `verify-change` |
+| Live behavior | `observe` | Methodrail-native | model-invoked | `measure` | `investigate`, `debug`, `verify-change` |
 | External/reference research | `research` | Matt Pocock | model-invoked | — | `investigate`, `wayfinder` |
 | Impact beyond the diff | `blast-radius` | pstack | model-invoked | `arena` (wide changes) | `develop`, `debug`, `simplify`, `methodrail-review` |
 | Domain vocabulary and durable domain decisions | `domain-modeling` | Matt Pocock | model-invoked | Glossary updates when project terms, ownership, lifecycle, or invariants crystallize; ADR offer when all three decision criteria hold | `develop`, `debug` when verified behavior changes the domain contract, `grill-with-docs`, `wayfinder` |
@@ -26,7 +26,7 @@ Canonical Methodrail surface. One owner per capability. Provenance is metadata, 
 | Deep-module design vocabulary | `codebase-design` | Matt Pocock + Ponytail composed | model-invoked | `architect` when a decision exists | `tdd`, `simplify`, `architecture-survey` |
 | Codebase-wide architecture survey and candidate selection | `architecture-survey` | Matt Pocock + Ponytail composed | explicit | `grill-with-docs`, `codebase-design` | humans; `maintain-project` for `survey-only` |
 | Test-first implementation | `tdd` | Matt Pocock | model-invoked | `codebase-design`, `verify-change` | `develop`, `debug` |
-| Baseline bug diagnosis | `diagnosing-bugs` | Matt Pocock + Ponytail composed + Karpathy-inspired guidelines composed | model/workflow invoked | `runtime-forensics`, `trace-forensics`, `performance` | `debug` |
+| Baseline bug diagnosis | `debug` | Matt Pocock + Ponytail composed + Karpathy-inspired guidelines composed | model/workflow invoked | `measure` | `debug` |
 | Completion verification | `verify-change` | Superpowers-derived | model/workflow invoked | `observe`, project verify skill; consumes a formal result without creating or auditing one | all workflows |
 | Diff review: Standards, Spec, and Maintainability | `methodrail-review` | Matt Pocock + Ponytail composed + Karpathy-inspired guidelines composed | model-invoked | `swarm` for substantial independent review assignments | `methodrail-review`, implementation workflows |
 | Assessment and requested repair of received review findings | `review-feedback` | Superpowers-derived | model/workflow invoked | `debug`, `develop`, task-scoped `maintain-verification-skill`, `swarm` for independent slices, `verify-change` | humans; implementation workflows for disputed or ambiguous findings |
@@ -35,14 +35,14 @@ Canonical Methodrail surface. One owner per capability. Provenance is metadata, 
 | Partitioned parallel work | `swarm` | pstack | explicit | `methodrail-review` for returned implementation patches | humans, implementation and review workflows, large investigations |
 | Durable spec from resolved intent | `to-spec` | Matt Pocock | explicit | — | `develop` after grilling |
 | Tracer-bullet tickets | `to-tickets` | Matt Pocock | explicit | `blast-radius` for wide refactors | `develop` |
-| Live-process instrumentation | `runtime-forensics` | pstack playbook | explicit | `diagnosing-bugs` | `debug` |
-| Captured artifact diagnosis | `trace-forensics` | pstack playbook | explicit | `diagnosing-bugs`, `performance` | `debug` |
-| Measured perf investigation | `performance` | pstack playbook | explicit | `hillclimb`, `architect` | `debug` |
-| Iterative metric optimization | `hillclimb` | pstack playbook | explicit | `decision-log` | `debug` |
+| Live-process instrumentation | `measure` | pstack playbook | explicit | `debug` | `debug` |
+| Captured artifact diagnosis | `measure` | pstack playbook | explicit | `debug`, `measure` | `debug` |
+| Measured perf investigation | `measure` | pstack playbook | explicit | `architect` | `debug` |
+| Iterative metric optimization | `measure` | pstack playbook | explicit | `decision-log` | `debug` |
 | Rendered visual equivalence | `visual-parity` | pstack playbook | explicit | — | humans |
 | Project verify skill generation | `create-verification-skill` | pstack | explicit | `maintain-verification-skill` | `methodrail-init`, `develop`, `debug` |
 | Verify-skill upkeep | `maintain-verification-skill` | pstack | explicit | `create-verification-skill` if missing | `develop`, `debug`, `simplify` for task-scoped application; `maintain-project` when it names action and coverage; humans for a full audit |
-| Compact decision trail | `decision-log` | pstack | explicit | — | `hillclimb`, long runs |
+| Compact decision trail | `decision-log` | pstack | explicit | — | `measure`, long runs |
 | Session lessons as candidates | `reflect` | pstack + Matt retro composed | explicit | knowledge / skill / structural-enforcement candidates | humans |
 | Human catch-up | `catch-up` | pstack | explicit | — | humans |
 | Formal check creation | `create-formal-verification-skill` | pstack | explicit | `maintain-formal-verification-skill` | humans; `develop` and `debug` only for an express formal target |
@@ -54,13 +54,13 @@ Typical artifacts, not process nesting: `how` → implementation understanding; 
 
 ## Ownership decisions
 
-- **Debugging baseline:** `diagnosing-bugs` (Matt). Superpowers `systematic-debugging` and the previous Methodrail skill are not public. Superpowers tracing/pressure techniques are composed into `diagnosing-bugs`.
+- **Debugging baseline:** `debug` (Matt). Superpowers `systematic-debugging` and the previous Methodrail skill are not public. Superpowers tracing/pressure techniques are composed into `debug`.
 - **TDD:** `tdd` (Matt). Superpowers TDD and pstack TDD are not public. Superpowers pressure material is a `tdd` reference. Verification-without-TDD remains `verify-change`.
 - **Prototype:** one public `prototype`. Matt's throwaway branches plus Methodrail evidence semantics. pstack prototype playbook is a reference, not a competing skill.
 - **Invocation:** `explicit` means host discovery is off (`disable-model-invocation: true`). Workflows and other parent skills may still load that skill when their procedure's conditions match. `interrogate` is suggest-only: name it and wait. Canonical rules: [SKILL-MECHANICS](../skills/writing-for-agents/SKILL-MECHANICS.md).
 - **Review:** `methodrail-review` owns the standalone review workflow and diff inspection (v0.11 merged the former `code-review`). `interrogate` is suggest-only.
 - **Implement:** Matt `implement` is not shipped. `/develop` owns the lifecycle and reuses `tdd` / `methodrail-review` / `verify-change`.
-- **Simplicity:** `references/simplicity.md` is the shared procedure, including change-created cleanup and the comment keep-list. `clear-comments` applies that keep-list to a selected scope; it does not own a second comment rule. There is no public Ponytail or karpathy-guidelines skill, command, or review axis. Compose into `develop`, `codebase-design`, `simplify`, `diagnosing-bugs`, `methodrail-review`, and `architecture-survey`.
+- **Simplicity:** `references/simplicity.md` is the shared procedure, including change-created cleanup and the comment keep-list. `clear-comments` applies that keep-list to a selected scope; it does not own a second comment rule. There is no public Ponytail or karpathy-guidelines skill, command, or review axis. Compose into `develop`, `codebase-design`, `simplify`, `debug`, `methodrail-review`, and `architecture-survey`.
 - **Assumptions:** `references/decision-frontier.md` owns uncertainty resolution, including consequential assumptions. Do not add an assumption ledger or a public clarification skill.
 - **Architecture maintenance:** `architecture-survey` owns codebase-wide discovery and selection. `/simplify` executes selected behavior-preserving reductions. A survey-shaped `/simplify` request routes to `architecture-survey` without starting implementation. `maintain-project` may request `survey-only` and must stop before that skill's selection prompt.
 - **Project maintenance:** `maintain-project` owns cross-lane discovery, ranking, and reconciliation for architecture, verification, and build/tooling/documentation debt. A bare invocation audits and does not edit. Specialists keep their procedures. There is no debt ledger or consumer runtime.

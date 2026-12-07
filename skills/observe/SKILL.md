@@ -66,7 +66,7 @@ Reproduction steps, observed outcomes, confidence labels. Discard raw logs unles
 ```text
 Need current implementation   → how
 Need project drive/repro      → project verify skill
-Need live instrumentation     → runtime-forensics
+Need live instrumentation     → measure
 ```
 
 Reuse documented start/drive/reset procedures. Do not relaunch the app independently when the project harness already knows how.

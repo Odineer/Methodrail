@@ -54,7 +54,7 @@ If the host can spawn a reviewer on another vendor's model, do so and end with a
 ## Neighbors
 
 ```text
-Often follows                 → hillclimb, arena, long debug
+Often follows                 → measure, arena, long debug
 May inform                    → reflect, handoff
 Human catch-up reads this trail and does not append → catch-up
 ```

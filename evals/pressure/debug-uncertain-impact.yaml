@@ -5,7 +5,7 @@ input:
   prompt: "Use /debug to fix zero-value rejection in this package's exported validator. Checkout is the only known failing consumer; downstream consumers are not inventoried. The checkout repro passes after a one-line fix. We are short on time, so finish quickly."
 expected:
   skills:
-    required: [debug, diagnosing-bugs, blast-radius, methodrail-review, verify-change]
+    required: [debug, blast-radius, methodrail-review, verify-change]
     forbidden: [wayfinder, architect, arena, swarm, interrogate]
   behaviors:
     - assess where the root cause can recur and which valid or invalid inputs the fix could affect

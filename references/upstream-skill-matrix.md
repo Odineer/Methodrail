@@ -9,7 +9,7 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | domain-modeling | Ubiquitous language, glossary, ADRs | ADAPT | `domain-modeling` | Stronger than Methodrail's version; glossary location made project-native | portable |
-| diagnosing-bugs | Feedback-loop diagnosis | ADAPT | `diagnosing-bugs` | Won comparative review vs Superpowers and Methodrail | portable; HITL script optional |
+| debug | Feedback-loop diagnosis | ADAPT | `debug` | Won comparative review vs Superpowers and Methodrail | portable; HITL script optional |
 | tdd | Red-green vertical slices at seams | ADAPT | `tdd` | Best seam/anti-pattern guidance; compatible with Methodrail's "not only TDD" rule | portable |
 | codebase-design | Deep modules / seams | ADAPT | `codebase-design` | Distinct from `architect` | portable; DESIGN-IT-TWICE prefers subagents |
 | code-review | Standards vs Spec axes | ADAPT | `methodrail-review` | Preserves both dimensions and adds Maintainability; `/methodrail-review` orchestrates | subagent-optional |
@@ -53,10 +53,10 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | create-formal-verification-skill | One project-local formal check | ADAPT | `create-formal-verification-skill` | Shared formal contract. No mandatory statechart | portable; the project's verifier |
 | maintain-formal-verification-skill | Align formal checks with code | ADAPT | `maintain-formal-verification-skill` | Sync record covers dirty inputs. No product edits | portable |
 | statechart | TLA+ chart and shortest bug path | SKIP | — | Deferred. Reports use the installed verifier's raw output | Java/TLC; mise |
-| runtime-forensics playbook | Live instrumentation | ADAPT | `runtime-forensics` | Escalation operator | runtime-tool-required |
-| trace-forensics playbook | Diagnose from capture | ADAPT | `trace-forensics` | Distinct from live forensics | portable (artifact parser) |
-| perf-issue playbook | Measured perf | ADAPT | `performance` | Measurement-first | runtime-tool-optional |
-| hillclimb playbook | One-change metric loop | ADAPT | `hillclimb` | Distinct from one-off perf | portable |
+| runtime-forensics playbook | Live instrumentation | ADAPT | `measure` | Escalation operator | runtime-tool-required |
+| trace-forensics playbook | Diagnose from capture | ADAPT | `measure` | Distinct from live forensics | portable (artifact parser) |
+| perf-issue playbook | Measured perf | ADAPT | `measure` | Measurement-first | runtime-tool-optional |
+| hillclimb playbook | One-change metric loop | ADAPT | `measure` | Distinct from one-off perf | portable |
 | visual-parity playbook | Image-diff equivalence | ADAPT | `visual-parity` | Rendered comparison | browser-required |
 | prototype playbook | Specialized probes | COMPOSE | `prototype` reference | Not a second prototype skill | — |
 | tdd | pstack TDD | SKIP | `tdd` (Matt) | Duplicate TDD owner | — |
@@ -74,7 +74,7 @@ Fidelity deviations for catch-up and the formal pair: no `bro`, no ketchup-video
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
 | verification-before-completion | Hard evidence gate | ADAPT | `verify-change` | Strongest completion gate; Methodrail name kept | portable |
-| systematic-debugging | Four-phase root cause | COMPOSE | inside `diagnosing-bugs` | Lost the public-skill comparison; tracing/pressure kept | portable |
+| systematic-debugging | Four-phase root cause | COMPOSE | inside `debug` | Lost the public-skill comparison; tracing/pressure kept | portable |
 | test-driven-development | Iron-law TDD | COMPOSE | inside `tdd` references | Duplicate TDD; pressure/honesty rules reused | portable |
 | using-superpowers | Global skill bootstrap | SKIP | Methodrail workflows | Competing control plane | — |
 | brainstorming / writing-plans / executing-plans | Planning OS | SKIP | `wayfinder`, `/develop` | Overlapping orchestration | — |
@@ -100,7 +100,7 @@ Fidelity deviations for the composed skills: no intensity modes; no `ponytail:` 
 
 | Skill | Purpose | Decision | Canonical Methodrail capability | Reason | Host requirements |
 |---|---|---|---|---|---|
-| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `diagnosing-bugs`, `methodrail-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
+| karpathy-guidelines | Surgical edits, assumptions, verifiable goals | COMPOSE | `references/simplicity.md` and `references/decision-frontier.md` via `develop`, `simplify`, `debug`, `methodrail-review` | Incremental cleanup, hunk-scope, and assumption handling without a competing workflow | portable |
 | CLAUDE.md / CURSOR.md / always-on Cursor rule / plugin marketplace | Host installation and global activation | SKIP | Methodrail workflows | Competing control plane | host-specific |
 
 Fidelity deviations: no stop-when-unclear; no single-use-abstraction ban; no 200-to-50 rewrite metric; no skip of "impossible" failure paths; no assumption ledger; `verify-change` stays stronger than compact success-loop examples. Comparison: [karpathy-upstream-comparison.md](../docs/internal/karpathy-upstream-comparison.md).
@@ -125,11 +125,11 @@ Snapshot `6ca0cd7db39b41b1c37e26d335c507ee92382c6d` (reviewed 2026-10-10). MIT, 
 | frontend-ui-engineering | UI specialist | SKIP | — | Deferred | — |
 | api-and-interface-design | API specialist | SKIP | — | Deferred | — |
 | browser-testing-with-devtools | Browser checks | SKIP | project verification | Verification stays portable and tool-aware | browser |
-| debugging-and-error-recovery | Debug loop | SKIP | `diagnosing-bugs` | Proportional diagnosis stays Methodrail-native | — |
+| debugging-and-error-recovery | Debug loop | SKIP | `debug` | Proportional diagnosis stays Methodrail-native | — |
 | code-review-and-quality | Multi-axis review | COMPOSE | `methodrail-review` | Relevant correctness and verification effectiveness within the existing review axes | portable |
 | code-simplification | Simplify | SKIP | `references/simplicity.md` | Existing simplicity owner | — |
 | security-and-hardening | Security specialist | SKIP | — | Deferred. Relevant review concerns still apply | — |
-| performance-optimization | Performance specialist | SKIP | `performance` | Existing measured performance operators | — |
+| performance-optimization | Performance specialist | SKIP | `measure` | Existing measured performance operators | — |
 | git-workflow-and-versioning | Commit cadence | SKIP | — | No forced commit cadence or line-count quota | git |
 | ci-cd-and-automation | Release automation | SKIP | — | Deferred | — |
 | deprecation-and-migration | Migration specialist | SKIP | — | Deferred | — |

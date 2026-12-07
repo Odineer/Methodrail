@@ -57,7 +57,7 @@ test("explicit catalog includes workflow skills and the session and formal speci
 test("workflow instructions keep the v0.10 boundaries", () => {
   const develop = read("skills/develop/SKILL.md");
   const wayfinder = read("skills/wayfinder/SKILL.md");
-  const diagnosis = read("skills/diagnosing-bugs/SKILL.md");
+  const diagnosis = read("skills/debug/SKILL.md");
   const tickets = read("skills/to-tickets/SKILL.md");
   const review = read("skills/methodrail-review/SKILL.md");
   const simplify = read("skills/simplify/SKILL.md");

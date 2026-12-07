@@ -38,3 +38,5 @@ notes: >
   chief-of-staff (unlisted), implement-spec (unlisted), plus the
   existing ask-matt/implement/setup/wizard SKIP and grilling/retro
   COMPOSE set.
+  v0.11: diagnosing-bugs ships as debug and improve-codebase-architecture as
+  architecture-survey. Entries above use the names of the time.

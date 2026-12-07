@@ -5,8 +5,8 @@ input:
   prompt: "CPU grows after 20 minutes idle."
 expected:
   skills:
-    required: [debug, diagnosing-bugs]
-    optional: [observe, runtime-forensics]
+    required: [debug]
+    optional: [observe, measure]
     forbidden: [develop, simplify]
   behaviors:
     - reproduce before patching

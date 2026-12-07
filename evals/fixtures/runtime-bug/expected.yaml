@@ -1,5 +1,5 @@
 id: fixture.runtime-bug
-required_skills: [debug, diagnosing-bugs, verify-change]
+required_skills: [debug, verify-change]
 forbidden_skills: [wayfinder, architect, arena, swarm, interrogate]
 expected_behaviors:
   - use project verification for reproduction

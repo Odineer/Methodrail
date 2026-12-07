@@ -56,3 +56,6 @@ notes: >
   harness/pstack/claude-code mirror, automations, principle-* skills,
   sharpen, reframe, no-prose, poteto-help, benchmark-checklist
   (unlisted), plus existing SKIP entries.
+  v0.11: performance, hillclimb, runtime-forensics, and trace-forensics ship
+  as modes of measure; show-me-your-work ships as decision-log and ketchup as
+  catch-up. Entries above use the names of the time.

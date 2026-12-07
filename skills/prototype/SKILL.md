@@ -29,7 +29,7 @@ Identify which question is being answered:
 
 - **"Does this logic / state model feel right?"** → read [LOGIC.md](references/LOGIC.md).
 - **"What should this look like?"** → read [UI.md](references/UI.md).
-- **Other empirical questions** (performance, API shape, protocol): keep the same evidence record; use the smallest runnable experiment. Specialized live-process probes belong in `runtime-forensics` / `performance`, not here. pstack's probe playbook is in [pstack-playbook.md](references/pstack-playbook.md) for reference only.
+- **Other empirical questions** (performance, API shape, protocol): keep the same evidence record; use the smallest runnable experiment. Specialized live-process probes belong in `measure`, not here. pstack's probe playbook is in [pstack-playbook.md](references/pstack-playbook.md) for reference only.
 
 If the question is genuinely ambiguous and the user isn't reachable, default from surrounding code (backend → logic; page/component → UI) and state the assumption.
 
@@ -52,4 +52,4 @@ May inform                    → architect, wayfinder, decision record
 Must not                      → silently become production code
 ```
 
-Use the project verification/control surface when the experiment needs a running app. Specialized live-process probes belong in `runtime-forensics` / `performance`.
+Use the project verification/control surface when the experiment needs a running app. Specialized live-process probes belong in `measure`.

@@ -172,8 +172,8 @@ test("blast-radius stays read-only under review and investigate", () => {
   assert.match(investigate, /`blast-radius` uses existing checks or temp probes/);
 });
 
-test("performance does not send every function hop to architect", () => {
-  const performance = readFileSync(join(root, "skills/performance/SKILL.md"), "utf8");
+test("measure does not send every function hop to architect", () => {
+  const performance = readFileSync(join(root, "skills/measure/SKILL.md"), "utf8");
   const architect = readFileSync(join(root, "skills/architect/SKILL.md"), "utf8");
   assert.match(performance, /Crossing a function is not enough/);
   assert.doesNotMatch(performance, /If it crosses a function boundary, `architect` first/);

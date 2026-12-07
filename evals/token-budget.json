@@ -229,8 +229,8 @@
         "linked": 2450
       },
       "debug": {
-        "body": 1382,
-        "linked": 0
+        "body": 2772,
+        "linked": 3114
       },
       "decision-log": {
         "body": 801,
@@ -239,10 +239,6 @@
       "develop": {
         "body": 2607,
         "linked": 0
-      },
-      "diagnosing-bugs": {
-        "body": 1775,
-        "linked": 3114
       },
       "domain-modeling": {
         "body": 1183,
@@ -255,10 +251,6 @@
       "handoff": {
         "body": 549,
         "linked": 0
-      },
-      "hillclimb": {
-        "body": 261,
-        "linked": 1215
       },
       "how": {
         "body": 1785,
@@ -296,10 +288,6 @@
         "body": 685,
         "linked": 0
       },
-      "performance": {
-        "body": 328,
-        "linked": 984
-      },
       "prototype": {
         "body": 560,
         "linked": 3871
@@ -319,10 +307,6 @@
       "review-feedback": {
         "body": 808,
         "linked": 0
-      },
-      "runtime-forensics": {
-        "body": 362,
-        "linked": 354
       },
       "simplify": {
         "body": 1419,
@@ -344,10 +328,6 @@
         "body": 1045,
         "linked": 0
       },
-      "trace-forensics": {
-        "body": 239,
-        "linked": 520
-      },
       "verify-change": {
         "body": 1537,
         "linked": 900
@@ -367,6 +347,10 @@
       "writing-for-agents": {
         "body": 1920,
         "linked": 1421
+      },
+      "measure": {
+        "body": 1185,
+        "linked": 3073
       }
     }
   },
@@ -384,6 +368,10 @@
     "skills.methodrail-review.linked": "Phase 2.2 moved the parallel-review, smell-baseline, and test-change procedures from the body into references; Phase 4.3 carried them to methodrail-review."
   },
   "aliases": {
+    "debug": [
+      "debug",
+      "diagnosing-bugs"
+    ],
     "review-feedback": [
       "receiving-code-review"
     ],
@@ -399,6 +387,12 @@
     "methodrail-review": [
       "methodrail-review",
       "code-review"
+    ],
+    "measure": [
+      "performance",
+      "hillclimb",
+      "runtime-forensics",
+      "trace-forensics"
     ]
   }
 }

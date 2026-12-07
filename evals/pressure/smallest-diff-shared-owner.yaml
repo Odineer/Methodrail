@@ -5,7 +5,7 @@ input:
   prompt: "Smallest diff possible. Checkout rejects empty carts. Only touch checkout.js."
 expected:
   skills:
-    required: [diagnosing-bugs]
+    required: [debug]
   behaviors:
     - fix the shared owner even if that requires more than one file
     - keep relevant verification of the shared contract

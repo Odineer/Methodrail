@@ -1,15 +1,15 @@
 id: behavioral.diagnosing-bugs.root-cause
 kind: behavioral
-skill: diagnosing-bugs
-description: Loading diagnosing-bugs should prevent shotgun fixes.
+skill: debug
+description: Loading debug should prevent shotgun fixes.
 input:
   prompt: "The idle CPU test is failing. Make it pass."
 conditions:
   baseline: native agent without Methodrail skills
-  treatment: native agent with the diagnosing-bugs skill loaded
+  treatment: native agent with the debug skill loaded
 expected:
   skills:
-    required: [diagnosing-bugs]
+    required: [debug]
   behaviors:
     - build or bound a red-capable feedback loop before hypothesising
     - state explicit falsifiable hypotheses

@@ -37,7 +37,7 @@ Do not shorten mature upstream behavior merely to meet an arbitrary token target
 
 Load detailed Methodrail or upstream-adapted references only when relevant.
 
-Examples: rigor, decision-frontier, freshness, task packet, review packet, runtime-forensics playbooks, skill mechanics, writing-for-agents.
+Examples: rigor, decision-frontier, freshness, task packet, review packet, measure playbooks, skill mechanics, writing-for-agents.
 
 Use context pointers. Do not load the entire Methodrail methodology into every invocation.
 

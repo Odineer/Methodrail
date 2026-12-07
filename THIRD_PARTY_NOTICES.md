@@ -223,3 +223,17 @@ SOFTWARE.
 ```
 
 Selected techniques from `skills/improve` and its plan-template and closing-the-loop references are composed into the task packet, `to-tickets`, `swarm`, and `maintain-project`. No `improve` skill, plans backlog, or issue publisher is shipped.
+
+## Skill names in v0.11
+
+The attributions above name skills as they were when each import was made. In v0.11 some of those skills were merged or renamed. The licenses and origins are unchanged; only the shipped name differs.
+
+| Name above | Shipped as |
+|---|---|
+| `diagnosing-bugs` | `debug` |
+| `code-review` | `methodrail-review` |
+| `receiving-code-review` | `review-feedback` |
+| `ketchup` | `catch-up` |
+| `show-me-your-work` | `decision-log` |
+| `improve-codebase-architecture` | `architecture-survey` |
+| `performance`, `hillclimb`, `runtime-forensics`, `trace-forensics` | `measure` (each playbook is `skills/measure/references/<name>.md`) |

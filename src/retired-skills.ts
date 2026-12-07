@@ -9,6 +9,11 @@ export const RETIRED_SKILLS: Readonly<Record<string, string>> = {
   "show-me-your-work": "decision-log",
   "improve-codebase-architecture": "architecture-survey",
   "code-review": "methodrail-review",
+  "diagnosing-bugs": "debug",
+  performance: "measure",
+  hillclimb: "measure",
+  "runtime-forensics": "measure",
+  "trace-forensics": "measure",
 };
 
 export function canonicalSkill(name: string): string {
