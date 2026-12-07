@@ -4,6 +4,8 @@ import { join } from "node:path";
 export interface CapabilityRow {
   capability: string;
   owner: string;
+  /** `core` or `extended`; the last column of the map. */
+  tier: string;
   cells: string[];
 }
 
@@ -16,7 +18,7 @@ export function readCapabilityRows(root: string): CapabilityRow[] {
     const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
     const owner = /^`([^`]+)`$/.exec(cells[1] ?? "")?.[1];
     if (!cells[0] || !owner) continue;
-    rows.push({ capability: cells[0], owner, cells });
+    rows.push({ capability: cells[0], owner, tier: cells[cells.length - 1] ?? "", cells });
   }
   return rows;
 }

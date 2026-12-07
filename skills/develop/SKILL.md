@@ -99,6 +99,6 @@ Acceptance criteria are met, each delegated implementation was reviewed before i
 ```text
 Usually follows:              how
 Often produces:               implementation; tdd cycle; verify-change
-Escalate to:                  how, architect, prototype, wayfinder, create-verification-skill, maintain-verification-skill
+Escalate to:                  how, create-verification-skill, maintain-verification-skill
 Avoid combining automatically with: arena, interrogate
 ```
