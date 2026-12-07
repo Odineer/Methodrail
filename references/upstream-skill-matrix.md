@@ -57,7 +57,7 @@ Inspected revisions: [matt-pocock.yaml](../upstreams/matt-pocock.yaml), [pstack.
 | trace-forensics playbook | Diagnose from capture | ADAPT | `measure` | Distinct from live forensics | portable (artifact parser) |
 | perf-issue playbook | Measured perf | ADAPT | `measure` | Measurement-first | runtime-tool-optional |
 | hillclimb playbook | One-change metric loop | ADAPT | `measure` | Distinct from one-off perf | portable |
-| visual-parity playbook | Image-diff equivalence | ADAPT | `visual-parity` | Rendered comparison | browser-required |
+| visual-parity playbook | Image-diff equivalence | ADAPT | `verify-change` | Rendered comparison | browser-required |
 | prototype playbook | Specialized probes | COMPOSE | `prototype` reference | Not a second prototype skill | — |
 | tdd | pstack TDD | SKIP | `tdd` (Matt) | Duplicate TDD owner | — |
 | poteto-mode | Global router + playbooks | SKIP | Methodrail workflows | Competing control plane | Cursor-specific |

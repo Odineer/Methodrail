@@ -1,0 +1,9 @@
+id: skill.verify-change.visual-routing-negative
+kind: routing
+skill: verify-change
+description: "A how-question is not a visual claim."
+input:
+  prompt: "How does authentication refresh currently work?"
+expected:
+  skills:
+    forbidden: [verify-change]

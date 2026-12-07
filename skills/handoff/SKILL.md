@@ -51,7 +51,7 @@ A fresh agent can continue from the document plus the referenced artifacts, with
 ## Neighbors
 
 ```text
-Usually follows:              develop, debug, investigate, prototype
+Usually follows:              develop, debug, prototype
 Often produces:               continuity artifact for a fresh agent
 Escalate to:                  reflect when lessons are in scope
 Human catch-up in this chat   → catch-up; this document is for the next agent

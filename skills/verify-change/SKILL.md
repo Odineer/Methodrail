@@ -72,6 +72,10 @@ TDD is the preferred default for normal behavior-changing production code, but n
 
 Distinguish **passed** verification from **merely executed** verification.
 
+## Visual claims
+
+For "make X match Y exactly" or any pixel-equivalence claim, follow [visual-claims.md](references/visual-claims.md). Establish the baseline first. Verify by image diff, not by eye. Never edit the baseline or the harness to make a diff pass. If the host cannot capture and diff rendered images, state the limitation and stop; do not claim parity by inspection. See [host capabilities](../../references/host-capabilities.md).
+
 ## Common failures
 
 | Claim | Requires | Not sufficient |
@@ -112,14 +116,14 @@ Always before any variation of success/completion claims, satisfaction, commit/P
 ```text
 Usually follows:              develop, debug, simplify, tdd
 Often produces:               fresh evidence record; pass/fail status
-Escalate to:                  observe, project verify skill, performance, visual-parity
+Escalate to:                  observe, project verify skill, measure
 Avoid combining automatically with: how, architect, wayfinder
 ```
 
 ```text
 Behavioral claim              → observe / project verify skill
-Performance claim             → performance
-Visual claim                  → visual-parity
+Performance claim             → measure
+Visual claim                  → Visual claims above
 ```
 
 This skill is a leaf gate, not a workflow. Prefer the project-local verify skill when present. Do not weaken this gate to save tokens. Evidence method should be proportional to the claim. When composed, return the judged claim, evidence, and gaps to the owner. Do not emit a second terminal completion report. A standalone invocation ends with the [completion report](../../references/protocols/completion-report.md) block; keep it proportional.

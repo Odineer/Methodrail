@@ -86,7 +86,7 @@ Usually not: ordinary source summaries, one-off local variable behavior, tempora
 
 ### Scale / specialize
 
-`arena`, `swarm`, `measure`, `visual-parity`
+`arena`, `swarm`, `measure`
 
 ### Continuity / learning
 
@@ -183,7 +183,7 @@ Operational TSV rows and durable ADRs are one ladder, not two competing stores. 
 
 Feature maps may link canonical project knowledge. They do not copy claims and they do not write notes. Fresh verification evidence may feed `reflect`; it never crosses the durable knowledge boundary automatically.
 
-Create, maintain, and verify are separate bounded operations. Decisions live in [verification lifecycle](verification-lifecycle.md). Owning workflows select them. `verify-change` does not start creation or an audit. Review and investigate report gaps and stay read-only.
+Create, maintain, and verify are separate bounded operations. Decisions live in [verification lifecycle](verification-lifecycle.md). Owning workflows select them. `verify-change` does not start creation or an audit. Review and investigation report gaps and stay read-only.
 
 ## Control planes
 

@@ -10,6 +10,8 @@ export const RETIRED_SKILLS: Readonly<Record<string, string>> = {
   "improve-codebase-architecture": "architecture-survey",
   "code-review": "methodrail-review",
   "diagnosing-bugs": "debug",
+  investigate: "how",
+  "visual-parity": "verify-change",
   performance: "measure",
   hillclimb: "measure",
   "runtime-forensics": "measure",

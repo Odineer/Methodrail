@@ -123,7 +123,7 @@ test("methodrail-review uses swarm for read-only review assignments", () => {
 
 test("research returns findings in chat and does not write knowledge by default", () => {
   const research = readFileSync(join(root, "skills/research/SKILL.md"), "utf8");
-  const investigate = readFileSync(join(root, "skills/investigate/SKILL.md"), "utf8");
+  const investigate = readFileSync(join(root, "references/investigation.md"), "utf8");
   assert.match(research, /Return the cited findings in this conversation/);
   assert.match(research, /only when the user asks/);
   assert.doesNotMatch(research, /Write the findings to a single Markdown file/);
@@ -163,7 +163,7 @@ test("durable knowledge writes go through reflect or existing decision records",
 test("blast-radius stays read-only under review and investigate", () => {
   const blast = readFileSync(join(root, "skills/blast-radius/SKILL.md"), "utf8");
   const review = readFileSync(join(root, "skills/methodrail-review/SKILL.md"), "utf8");
-  const investigate = readFileSync(join(root, "skills/investigate/SKILL.md"), "utf8");
+  const investigate = readFileSync(join(root, "references/investigation.md"), "utf8");
   assert.match(blast, /\*\*Read-only parent\*\*/);
   assert.match(blast, /temp file outside the repository/);
   assert.match(blast, /Do not add tests, scripts, or product files/);

@@ -188,9 +188,9 @@
     }
   },
   "ceilings": {
-    "always_loaded_total": 1245,
+    "always_loaded_total": 1236,
     "invariant": 427,
-    "skill_listing": 818,
+    "skill_listing": 811,
     "skills": {
       "architect": {
         "body": 1227,
@@ -229,7 +229,7 @@
         "linked": 2450
       },
       "debug": {
-        "body": 2772,
+        "body": 2770,
         "linked": 3114
       },
       "decision-log": {
@@ -237,7 +237,7 @@
         "linked": 10
       },
       "develop": {
-        "body": 2607,
+        "body": 2605,
         "linked": 0
       },
       "domain-modeling": {
@@ -253,16 +253,12 @@
         "linked": 0
       },
       "how": {
-        "body": 1785,
+        "body": 1845,
         "linked": 3210
       },
       "interrogate": {
         "body": 1316,
         "linked": 4434
-      },
-      "investigate": {
-        "body": 826,
-        "linked": 0
       },
       "maintain-formal-verification-skill": {
         "body": 915,
@@ -329,12 +325,8 @@
         "linked": 0
       },
       "verify-change": {
-        "body": 1537,
-        "linked": 900
-      },
-      "visual-parity": {
-        "body": 244,
-        "linked": 337
+        "body": 1643,
+        "linked": 1237
       },
       "wayfinder": {
         "body": 1678,
@@ -358,14 +350,15 @@
     "skills.diagnosing-bugs.body": "Phase 1.2 moved the known-environmental-failure clause from the always-loaded description into the body; the always-loaded cost fell by more than the body grew.",
     "skills.how.linked": "Phase 2.1 moved critique mode from the body into references/critique-mode.md; it loads only on the critique branch.",
     "skills.develop.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
-    "skills.verify-change.body": "Phase 3.1 adds the stopping rule and the read-failures-in-full rule in place of pressure rhetoric; the iron law and gate function are unchanged.",
+    "skills.verify-change.body": "Phase 4.5 added a Visual claims section to verify-change; the total is below the two skills' baselines.",
     "skills.why.body": "Phase 3.2 states when the cheap path ends and the fan-out starts.",
     "skills.debug.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
     "skills.simplify.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
     "skills.swarm.body": "Phase 4.3 renamed `code-review` to `methodrail-review` in cross-references; the longer name costs a few tokens per mention.",
-    "always_loaded_total": "Phase 4.3 made methodrail-review model-invocable; its listing entry replaces the code-review entry at a slightly longer description.",
+    "always_loaded_total": "Phase 4.4 and 4.3 moved listing entries (investigate and visual-parity retired, methodrail-review added); the total stays far below the baseline.",
     "skill_listing": "Phase 4.3 made methodrail-review model-invocable; its listing entry replaces the code-review entry at a slightly longer description.",
-    "skills.methodrail-review.linked": "Phase 2.2 moved the parallel-review, smell-baseline, and test-change procedures from the body into references; Phase 4.3 carried them to methodrail-review."
+    "skills.methodrail-review.linked": "Phase 2.2 moved the parallel-review, smell-baseline, and test-change procedures from the body into references; Phase 4.3 carried them to methodrail-review.",
+    "skills.verify-change.linked": "Phase 4.5 moved the visual-parity playbook into verify-change references; the total equals the two skills' baselines."
   },
   "aliases": {
     "debug": [
@@ -393,6 +386,14 @@
       "hillclimb",
       "runtime-forensics",
       "trace-forensics"
+    ],
+    "verify-change": [
+      "verify-change",
+      "visual-parity"
+    ],
+    "how": [
+      "how",
+      "investigate"
     ]
   }
 }

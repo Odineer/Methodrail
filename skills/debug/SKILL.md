@@ -161,7 +161,7 @@ metric-driven optimization → measure (measured fix, iterative optimization)
 ## Neighbors
 
 ```text
-Usually follows:              investigate
+Usually follows:              how
 Often produces:               red-capable loop; named root cause; verify-change
 Escalate to:                  observe, measure, tdd, blast-radius, methodrail-review, verify-change, create-verification-skill, maintain-verification-skill
 Avoid combining automatically with: architect, wayfinder, arena

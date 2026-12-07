@@ -16,6 +16,7 @@ import {
   parseMatrix,
   parseOrigin,
   parseSkillOrigin,
+  parseSkillOrigins,
   recordAliases,
 } from "../scripts/upstream-preflight.mjs";
 
@@ -70,6 +71,28 @@ test("parseOrigin splits source and path on space-slash-space", () => {
     originPath: "poteto-mode/playbooks/visual-parity.md",
   });
   assert.equal(parseOrigin("Fidelity: methodrail-composed"), null);
+});
+
+test("a merged skill tracks one origin per UPSTREAM.md section", () => {
+  const source = [
+    "Merged note.",
+    "",
+    "## alpha (references/alpha.md)",
+    "Origin: pstack / poteto-mode/playbooks/alpha.md",
+    "Upstream revision: aaaaaaa",
+    "",
+    "## beta (references/beta.md)",
+    "Origin: pstack / poteto-mode/playbooks/beta.md",
+    "Upstream revision: bbbbbbb",
+  ].join("\n");
+  assert.deepEqual(
+    parseSkillOrigins("merged", source).map(({ name, originPath, sha }) => ({ name, originPath, sha })),
+    [
+      { name: "merged/alpha", originPath: "poteto-mode/playbooks/alpha.md", sha: "aaaaaaa" },
+      { name: "merged/beta", originPath: "poteto-mode/playbooks/beta.md", sha: "bbbbbbb" },
+    ],
+  );
+  assert.deepEqual(parseSkillOrigins("plain", "Origin: pstack / how\nUpstream revision: ccccccc\n").map((o) => o.name), ["plain"]);
 });
 
 test("record aliases include stem, yaml name, and GitHub slug", () => {

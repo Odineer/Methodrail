@@ -9,7 +9,7 @@ For code changes, look for the existing owner before adding code. Reuse or exten
 
 Check project context before rediscovering information. If `.methodrail/PROJECT.md` exists at the repository root, including through a repository-bound external link, read it before substantive work. Never select an unrelated workspace folder by proximity or name. Follow PROJECT.md pointers to knowledge and control guidance. Prefer those pointers over copying canonical docs into context. Treat stored notes as current only after a freshness check.
 
-Use deterministic tools for deterministic facts. Prefer git, compilers, tests, linters, and package managers over speculation.
+Use deterministic tools (git, compilers, tests, linters, package managers) for deterministic facts, not speculation.
 
 Distinguish inference from observation. Reading source is not runtime evidence. Label important claims as inferred, observed, test-confirmed, traced, historically-confirmed, or unknown.
 

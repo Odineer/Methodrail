@@ -9,7 +9,7 @@ methodrail-init
 ↓
     project harness
 ↓
-investigate / develop / debug / simplify / methodrail-review
+develop / debug / simplify / methodrail-review
 ```
 
 Methodrail does not replace Cursor, Claude Code, Codex, Z Code, Kilo Code, or Kimi Code. They are the runtime. Methodrail supplies the engineering methodology and the project-specific context those agents should use.
@@ -31,7 +31,7 @@ Supported installs (marketplace once listed, local plugin surfaces, Claude Code 
 1. Install this repository as a Cursor Plugin.
 2. Open a project in Cursor.
 3. Run `/methodrail-init`.
-4. Use `/investigate`, `/develop`, `/debug`, `/simplify`, or `/methodrail-review`.
+4. Use `/develop`, `/debug`, `/simplify`, or `/methodrail-review`. Ask a question about the existing system and `how` answers it.
 
 For local plugin development, clone this repository anywhere, then copy only the Cursor plugin surfaces:
 
@@ -78,11 +78,10 @@ Project source, manifests, configuration, tests, and existing instructions remai
 
 ## Skills
 
-Workflow entry skills are explicit:
+Workflow entry skills:
 
 - `/methodrail-init` — inspect a repository and safely create or refresh its harness, including an optional task model policy
 - `/refresh-model-routing` — update that policy when host models or cost/quality preference change; ordinary work does not run it
-- `/investigate` — answer existing-system questions with labeled evidence
 - `/develop` — understand, decide, implement, and verify proportionally
 - `/debug` — reproduce and find root cause before fixing
 - `/simplify` — reduce avoidable code and complexity across selected targets while preserving behavior

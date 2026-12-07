@@ -7,6 +7,11 @@ export function parseSkillOrigin(
   source: string,
 ): { name: string; originSource: string; originPath: string; sha: string } | null;
 
+export function parseSkillOrigins(
+  name: string,
+  source: string,
+): { name: string; originSource: string; originPath: string; sha: string }[];
+
 export function githubSlug(repository: string): string;
 
 export function recordAliases(record: {

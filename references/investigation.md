@@ -1,11 +1,7 @@
----
-name: investigate
-description: Investigate a codebase question with bounded, evidence-backed exploration. Run only when explicitly requested.
-when_to_use: Explicit request only (/investigate), or an active parent skill names it. Bounded, evidence-backed answers to existing-system questions.
-disable-model-invocation: true
----
 
-# Investigate
+# Investigation
+
+Procedure for answering a question about an existing system. `how` links it; there is no separate `investigate` skill.
 
 Answer the question without changing product code. Do not run every investigation skill.
 
@@ -28,7 +24,7 @@ optional durable learning
 ## Workflow
 
 1. Restate the question and define what evidence would answer it.
-2. Follow harness pointers only when relevant. Before relying on a stored note, follow [knowledge reuse](../../references/knowledge/reuse.md).
+2. Follow harness pointers only when relevant. Before relying on a stored note, follow [knowledge reuse](knowledge/reuse.md).
 3. Choose the cheapest reliable evidence source, then the matching leaf skill:
 
 ```text
@@ -61,14 +57,14 @@ Do not call source reading observed behavior.
 
 ## Constraints
 
-- Read-only unless the user explicitly authorizes a disposable prototype. `research` findings stay in chat unless the user asks to persist them. `blast-radius` uses existing checks or temp probes, not repository writes. Follow [verification lifecycle](../../references/verification-lifecycle.md): reuse verification procedures for evidence, and report missing infrastructure. Do not invoke `create-verification-skill` or `maintain-verification-skill` from this workflow.
+- Read-only unless the user explicitly authorizes a disposable prototype. `research` findings stay in chat unless the user asks to persist them. `blast-radius` uses existing checks or temp probes, not repository writes. Follow [verification lifecycle](verification-lifecycle.md): reuse verification procedures for evidence, and report missing infrastructure. Do not invoke `create-verification-skill` or `maintain-verification-skill` from this workflow.
 - Ask only for missing user intent or an input that is unavailable after a reasonable attempt. Do not ask the user for a fact the repository or environment can answer. An unknown technical fact goes to the next suitable evidence source, or is reported as a limit.
-- Do not turn an investigation into implementation. Discovery of a possible change does not authorize making it. Follow the [human-decision rule](../../references/decision-frontier.md#consequential-assumptions) when a real build choice appears. Do not add a spec, review, or verification-generation phase.
-- See [observation record](../../references/protocols/observation-record.md) and [skill composition](../../references/skill-composition.md).
+- Do not turn an investigation into implementation. Discovery of a possible change does not authorize making it. Follow the [human-decision rule](decision-frontier.md#consequential-assumptions) when a real build choice appears. Do not add a spec, review, or verification-generation phase.
+- See [observation record](protocols/observation-record.md) and [skill composition](skill-composition.md).
 
 ## Done when
 
-The original question has a direct evidence-backed answer, or the blocker and remaining uncertainty are explicit. Standalone investigation ends with one [completion report](../../references/protocols/completion-report.md). A composed call returns the answer and its limits.
+The original question has a direct evidence-backed answer, or the blocker and remaining uncertainty are explicit. Standalone investigation ends with one [completion report](protocols/completion-report.md). A composed call returns the answer and its limits.
 
 ## Neighbors
 

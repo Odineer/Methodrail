@@ -1,0 +1,9 @@
+id: skill.how.investigation-routing-positive
+kind: routing
+skill: how
+description: "An investigate-style question about an existing system activates how, which links the investigation procedure."
+input:
+  prompt: "Investigate how authentication state reaches the API client."
+expected:
+  skills:
+    required: [how]

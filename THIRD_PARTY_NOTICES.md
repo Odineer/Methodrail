@@ -237,3 +237,4 @@ The attributions above name skills as they were when each import was made. In v0
 | `show-me-your-work` | `decision-log` |
 | `improve-codebase-architecture` | `architecture-survey` |
 | `performance`, `hillclimb`, `runtime-forensics`, `trace-forensics` | `measure` (each playbook is `skills/measure/references/<name>.md`) |
+| `visual-parity` | a section of `verify-change` (`skills/verify-change/references/visual-claims.md`) |

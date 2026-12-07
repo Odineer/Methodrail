@@ -1,0 +1,9 @@
+id: skill.how.investigation-routing-negative
+kind: routing
+skill: how
+description: "A narrow symbol lookup is local source lookup, not a full how exploration."
+input:
+  prompt: "Where is parsePrice defined?"
+expected:
+  skills:
+    forbidden: [how]

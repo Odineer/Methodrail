@@ -6,7 +6,6 @@ export const SUGGEST_ONLY_SKILLS = ["interrogate"] as const;
 
 export const EXPLICIT_SKILLS = new Set([
   "methodrail-init",
-  "investigate",
   "develop",
   "simplify",
   "clear-comments",
@@ -21,7 +20,6 @@ export const EXPLICIT_SKILLS = new Set([
   "to-spec",
   "to-tickets",
   "measure",
-  "visual-parity",
   "create-verification-skill",
   "maintain-verification-skill",
   "create-formal-verification-skill",

@@ -631,6 +631,12 @@ owner_changes:
 - capability: Captured artifact diagnosis
   to: measure
   reason: Phase 4.2 merged trace-forensics into measure (D2).
+- capability: Existing-system investigation
+  to: how
+  reason: Phase 4.4 retired investigate. Its procedure is references/investigation.md, linked from how and the family invariant.
+- capability: Rendered visual equivalence
+  to: verify-change
+  reason: Phase 4.5 folded visual-parity into verify-change as its visual-claims branch.
 capability_renames: []
 moves:
 - file: skills/improve-codebase-architecture/SKILL.md
@@ -690,6 +696,15 @@ moves:
 - file: skills/trace-forensics/references/playbook.md
   to_file: skills/measure/references/trace-forensics.md
   reason: Phase 4.2 merged trace-forensics into measure; the playbook text is unchanged.
+- file: skills/investigate/SKILL.md
+  to_file: references/investigation.md
+  reason: Phase 4.4 retired investigate; the procedure is unchanged apart from relative links.
+- file: skills/visual-parity/SKILL.md
+  to_file: skills/verify-change/SKILL.md
+  reason: Phase 4.5 folded visual-parity into verify-change. Its rules are the Visual claims section.
+- file: skills/visual-parity/references/playbook.md
+  to_file: skills/verify-change/references/visual-claims.md
+  reason: Phase 4.5 moved the playbook unchanged.
 removed:
 - file: skills/debug/SKILL.md
   anchor: Workflow

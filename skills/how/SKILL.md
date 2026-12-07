@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from actual implementation. Can critique architecture. Use why for historical motivation and observe for live behavior."
+description: "Use for \"how does X work\", investigating a question about the existing system, code walkthroughs before changing something, and placement / ownership / layering questions. Explains subsystem architecture and runtime flow from actual implementation. Can critique architecture. Use why for historical motivation and observe for live behavior."
 ---
 
 # How
@@ -13,6 +13,10 @@ Two modes:
 2. **Critique.** Explain first, then independently identify architectural issues.
 
 Critique is not the default; keep ordinary exploration explanatory.
+
+## Investigating a question
+
+For an open question about an existing system, follow [investigation.md](../../references/investigation.md): choose the cheapest reliable evidence source, stay read-only, label every important claim, and stop when the question is answered.
 
 ## Before expensive exploration
 
@@ -141,7 +145,7 @@ Not the default. Use it when existing structure is questionable, architectural c
 ## Neighbors
 
 ```text
-Usually follows:              investigate, develop (understand)
+Usually follows:              develop (understand)
 Often produces:               explanation; optional critique; knowledge candidate
 Escalate to:                  observe, why, blast-radius, architect
 Avoid combining automatically with: architect, arena, interrogate
@@ -154,7 +158,7 @@ Need change consequences      → blast-radius
 Need domain vocabulary        → domain-modeling
 ```
 
-Complexity alone is not a reason to invoke `architect`. This skill is a leaf. It must not restart `/develop` or `/investigate`.
+Complexity alone is not a reason to invoke `architect`. This skill is a leaf. It must not restart `/develop`.
 
 May produce a knowledge candidate when a stable, surprising ownership or flow rule would be expensive to rediscover. Do not persist ordinary source summaries.
 

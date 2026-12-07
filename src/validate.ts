@@ -28,7 +28,6 @@ const MAX_SKILL_LINES = 500;
 const MAX_GLOBAL_RULE_LINES = 40;
 const REQUIRED_SKILLS = new Set([
   "methodrail-init",
-  "investigate",
   "develop",
   "debug",
   "simplify",
@@ -55,7 +54,6 @@ const REQUIRED_SKILLS = new Set([
   "to-spec",
   "to-tickets",
   "measure",
-  "visual-parity",
   "create-verification-skill",
   "maintain-verification-skill",
   "create-formal-verification-skill",
@@ -71,7 +69,6 @@ const REQUIRED_SKILLS = new Set([
 ]);
 export const WORKFLOW_SKILLS = [
   "methodrail-init",
-  "investigate",
   "develop",
   "simplify",
   "maintain-project",

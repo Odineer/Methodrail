@@ -11,3 +11,16 @@ Methodrail changes:
 - falsifiable verification strategy (not tests-only)
 - project control / verify-project integration
 - added Methodrail behavioral evals
+
+## visual-parity (references/visual-claims.md)
+
+Phase 4.5 merged the explicit `visual-parity` skill into verify-change as its visual-claims branch. The playbook text is unchanged.
+
+Origin: pstack / poteto-mode/playbooks/visual-parity.md
+Import mode: adapted
+Upstream revision: 46125561306434d8a1d7745d540d8932ab0cd2a2
+License: MIT (Copyright (c) 2026 Lauren Tan)
+
+Methodrail changes:
+- portable skill wrapper
+- browser/image-diff required; degrade by stating the limitation

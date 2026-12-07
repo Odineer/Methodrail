@@ -43,6 +43,20 @@ export function parseSkillOrigin(name, source) {
   return { name, originSource: origin.source, originPath: origin.originPath, sha };
 }
 
+// A merged skill keeps one section per origin in its UPSTREAM.md ("## name (ref)"),
+// so each upstream file stays tracked under "<skill>/<name>".
+export function parseSkillOrigins(name, source) {
+  const parts = source.split(/^## (\S+).*$/m);
+  const found = [];
+  const head = parseSkillOrigin(name, parts[0]);
+  if (head) found.push(head);
+  for (let i = 1; i < parts.length; i += 2) {
+    const section = parseSkillOrigin(`${name}/${parts[i]}`, parts[i + 1] ?? "");
+    if (section) found.push(section);
+  }
+  return found;
+}
+
 export function githubSlug(repository) {
   const match = /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\/?$/i.exec(repository.trim());
   return match ? match[1] : "";
@@ -100,8 +114,7 @@ export function loadSkillOrigins(root) {
   for (const name of readdirSync(skillsRoot)) {
     const path = join(skillsRoot, name, "UPSTREAM.md");
     if (!existsSync(path)) continue;
-    const parsed = parseSkillOrigin(name, readFileSync(path, "utf8"));
-    if (parsed) origins.push(parsed);
+    origins.push(...parseSkillOrigins(name, readFileSync(path, "utf8")));
   }
   return origins;
 }
