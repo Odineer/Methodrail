@@ -49,7 +49,7 @@ At the end of the run, check the log told the truth against the actual work. If 
 
 Do not edit or delete rows, even invented ones. Supersede a false or invented row with a new row that states what happened and a pointer that resolves. Add unlogged forks that shaped the work. Do not audit another run's rows unless this run's own work shows one is wrong; then supersede it the same way.
 
-If the host can spawn a reviewer on a different model family, do so and end with an Attention section. If not, self-audit and state that independent review was unavailable. See [host capabilities](../../references/host-capabilities.md).
+If the host can spawn a reviewer on another vendor's model, do so and end with an Attention section. If not, self-audit and state that independent review was unavailable. See [host capabilities](../../references/host-capabilities.md).
 
 ## Neighbors
 

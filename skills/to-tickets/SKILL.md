@@ -50,6 +50,8 @@ Local ticket body:
 ```markdown
 # NN: Ticket title
 
+**Parent:** the parent issue's title, then its tracker reference. Omit when there is no parent issue.
+
 **Outcome:** the bounded observable result.
 
 **Acceptance:** criteria this ticket satisfies, by reference when a spec exists.

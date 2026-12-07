@@ -77,7 +77,7 @@ End with a top recommendation. Ask which candidate to explore. Do not propose de
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, use `grill-with-docs` to walk constraints, the deepened or deleted module, the seam, and which tests survive. Use `domain-modeling` as terms crystallise. Use `codebase-design` / design-it-twice to explore alternative interfaces.
+Once the user picks a candidate, load `grill-with-docs` and `domain-modeling` together before the first question. Walk constraints, the deepened or deleted module, the seam, and which tests survive, updating the glossary as terms crystallise. Use `codebase-design` / design-it-twice to explore alternative interfaces.
 
 ### 4. Refactor brief
 

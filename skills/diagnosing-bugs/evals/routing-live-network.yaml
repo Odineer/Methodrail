@@ -1,0 +1,9 @@
+id: skill.diagnosing-bugs.routing-live-network
+kind: routing
+skill: diagnosing-bugs
+description: "Packet loss seen in a user-run live test activates diagnosing-bugs."
+input:
+  prompt: "The user connected the VPN for the live round and pings through the tunnel lose about 20%; some sites reset the connection"
+expected:
+  skills:
+    required: [diagnosing-bugs]

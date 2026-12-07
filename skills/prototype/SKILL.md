@@ -27,8 +27,8 @@ See [decision frontier](../../references/decision-frontier.md) when classifying 
 
 Identify which question is being answered:
 
-- **"Does this logic / state model feel right?"** → [LOGIC.md](references/LOGIC.md). A single shareable HTML file that pushes the state machine through cases that are hard to reason about on paper.
-- **"What should this look like?"** → [UI.md](references/UI.md). Several radically different UI variations, switchable.
+- **"Does this logic / state model feel right?"** → read [LOGIC.md](references/LOGIC.md).
+- **"What should this look like?"** → read [UI.md](references/UI.md).
 - **Other empirical questions** (performance, API shape, protocol): keep the same evidence record; use the smallest runnable experiment. Specialized live-process probes belong in `runtime-forensics` / `performance`, not here. pstack's probe playbook is in [pstack-playbook.md](references/pstack-playbook.md) for reference only.
 
 If the question is genuinely ambiguous and the user isn't reachable, default from surrounding code (backend → logic; page/component → UI) and state the assumption.

@@ -17,7 +17,7 @@ research = external/reference sources
 
 ## Method
 
-If the question is narrow and one primary source is obvious, investigate it in this context. If the host supports a background or child agent, spin one up only when several sources compete, the search is broad, or this context cannot wait. The child returns findings here; it does not write a repository file. Otherwise do the research here. See [host capabilities](../../references/host-capabilities.md).
+If the question is narrow and one primary source is obvious, investigate it in this context. If the host supports a background or child agent, spin one up only when several sources compete, the search is broad, or this context cannot wait. Start it with a fresh context, not a fork of this conversation. The child returns findings here; it does not write a repository file. Otherwise do the research here. See [host capabilities](../../references/host-capabilities.md).
 
 1. Investigate the question against **primary sources** (official docs, source of the dependency, specs, first-party APIs), not a secondary write-up. Follow every claim back to the source that owns it.
 2. Return the cited findings in this conversation.

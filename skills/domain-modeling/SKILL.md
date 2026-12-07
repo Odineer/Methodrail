@@ -18,7 +18,7 @@ Do not force a filename. Prefer the project's established source of truth, in th
 2. Existing `.methodrail/knowledge/domain.md` only when that file is already the glossary
 3. Create lazily as a project-native file (`docs/domain.md` or an existing convention such as `CONTEXT.md`) when the first term is actually resolved. Do not force `GLOSSARY.md`. Do not create a new untyped file under `.methodrail/knowledge/`.
 
-If a `CONTEXT-MAP.md`, `GLOSSARY-MAP.md`, or equivalent exists, the repo has multiple contexts. Follow that map. System-wide decisions may live in `docs/adr/` or `.methodrail/knowledge/decisions/`; context-specific decisions stay with that context. Durable typed notes still go through `reflect` after approval.
+If a `CONTEXT-MAP.md`, `GLOSSARY-MAP.md`, or equivalent exists, the repo has multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Follow that map. System-wide decisions may live in `docs/adr/` or `.methodrail/knowledge/decisions/`; context-specific decisions stay with that context. Durable typed notes still go through `reflect` after approval.
 
 If `.methodrail/PROJECT.md` exists, it should point at whichever glossary is canonical. Add or correct that pointer when creating or relocating the glossary; do not create a project harness just to hold a pointer, and do not copy the glossary into Methodrail-only duplicates. A later `methodrail-init` can adopt a project-native glossary that has no harness yet.
 

@@ -105,7 +105,7 @@ A chart-only request stays chart-only. Do not implement the destination.
 2. **Map the frontier**, breadth-first. If this surfaces no fog (the whole journey fits the current context), stop and return that. You don't need a map.
 3. **Create the map.**
 4. **Create the tickets you can specify now**, then wire blocking edges. In that wiring pass, write cross-references with the real ids those tickets received: a tracker issue id, or the local ticket path. Do not leave a placeholder `#<n>`. It auto-links to an unrelated issue.
-5. **Fire research subagents** for research tickets. Each follows the research type: throwaway `research/<ticket-slug>` branch, pushed, no pull request.
+5. **Fire research subagents** for research tickets, each with a fresh context, not a fork of this conversation. Each follows the research type: throwaway `research/<ticket-slug>` branch, pushed, no pull request.
 6. Stop. Charting hand-resolves nothing.
 
 ### Work through the map
