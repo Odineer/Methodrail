@@ -1,7 +1,7 @@
 ---
 name: diagnosing-bugs
 description: "Diagnosis loop for hard bugs and performance regressions. Use when something is broken, throwing, failing, flaking, or slow — including network symptoms (packet loss, resets, timeouts, leaks), a failure first seen in a manual or user-gated live run, and a test that is red in every run and about to be dismissed as environmental: check the project's documented known-environmental failures first. Build a red-capable feedback loop before hypothesising. Do not use for feature work or pure how-questions."
-when_to_use: Use when something is broken, throwing, failing, flaking, or slow (network loss, resets, timeouts and leaks included; also failures seen in a manual or user-gated live run), or when a recurring test failure is about to be written off as environmental. Build a red-capable loop before hypothesising. Not for feature work or pure how-questions.
+when_to_use: Use when something is broken, throwing, failing, flaking, or slow (network loss, resets, timeouts, leaks, and manual live-run failures included), or a recurring test failure is about to be written off as environmental. Build a red-capable loop first.
 ---
 
 # Diagnosing bugs
